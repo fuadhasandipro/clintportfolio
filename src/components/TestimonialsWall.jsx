@@ -3,7 +3,7 @@ import { testimonials, chatScreenshots } from '../data/content';
 import { Star, MessageSquare, Quote, ZoomIn, Play } from 'lucide-react';
 
 export default function TestimonialsWall({ onSelectImage, onPlayVideo }) {
-  const [activeTab, setActiveTab] = useState('written'); // 'written' | 'receipts'
+  const [activeTab, setActiveTab] = useState('receipts'); // 'receipts' first by default
   const [filter, setFilter] = useState('All');
 
   const categories = ['All', 'Sweat & Workouts', 'Hair Growth', 'Silk Press', 'NYC Traveler'];
@@ -37,8 +37,20 @@ export default function TestimonialsWall({ onSelectImage, onPlayVideo }) {
             Track athletes, busy mothers, daughters, and clients traveling from New York who sit in Clint's chair.
           </p>
 
-          {/* Toggle Buttons: Stories vs Text Receipts */}
+          {/* Toggle Buttons: Image Receipts First */}
           <div className="mt-8 flex items-center justify-center gap-3">
+            <button
+              onClick={() => setActiveTab('receipts')}
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
+                activeTab === 'receipts'
+                  ? 'bg-[#e05a85] text-white shadow-md'
+                  : 'bg-[#181416] text-[#a89b93] hover:text-white border border-white/10'
+              }`}
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>WhatsApp & Photo Receipts ({chatScreenshots.length})</span>
+            </button>
+
             <button
               onClick={() => setActiveTab('written')}
               className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
@@ -49,18 +61,6 @@ export default function TestimonialsWall({ onSelectImage, onPlayVideo }) {
             >
               <Quote className="w-4 h-4" />
               <span>Written Reviews ({testimonials.length})</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('receipts')}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
-                activeTab === 'receipts'
-                  ? 'bg-[#e05a85] text-white shadow-md'
-                  : 'bg-[#181416] text-[#a89b93] hover:text-white border border-white/10'
-              }`}
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>WhatsApp & SMS Receipts ({chatScreenshots.length})</span>
             </button>
           </div>
         </div>
