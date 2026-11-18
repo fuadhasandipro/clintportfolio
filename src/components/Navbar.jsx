@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageCircle, CreditCard, Menu, X, Sparkles, MapPin } from 'lucide-react';
+import { Phone, MessageCircle, CreditCard, Menu, X } from 'lucide-react';
 import { siteConfig } from '../data/content';
 
 export default function Navbar({ onOpenCard }) {
@@ -15,172 +15,152 @@ export default function Navbar({ onOpenCard }) {
   }, []);
 
   const navLinks = [
-    { name: 'The Struggle', href: '#struggle' },
-    { name: 'The Science', href: '#science' },
-    { name: 'Kids & Wash-n-Go', href: '#kids-wash-go' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Reviews', href: '#testimonials' },
+    { name: 'The Struggles', href: '#struggles' },
+    { name: 'Transformations', href: '#transformations' },
+    { name: 'Testimonials', href: '#testimonials' },
+    { name: 'Questionnaire', href: '#questionnaire' },
+    { name: 'What to Expect', href: '#expectations' },
     { name: 'FAQ', href: '#faq' },
   ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Top Announcement Bar */}
-      <div className="bg-[#141012] border-b border-[#d4af37]/20 text-xs py-1.5 px-4 text-center">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap">
-          <span className="flex items-center gap-1.5 text-[#e5c07b] font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#e05a85]" />
-            100% Formaldehyde-Free Glyoxylic Keratin
-          </span>
-          <span className="hidden sm:inline text-white/30">•</span>
-          <span className="hidden md:flex items-center gap-1 text-[#d6c8be]">
-            <MapPin className="w-3 h-3 text-[#d4af37]" />
-            Washington DC • Clients Travel Nationwide
-          </span>
-          <span className="text-white/30">•</span>
-          <a 
-            href={`tel:${siteConfig.phoneRaw}`} 
-            className="text-[#e05a85] hover:text-[#f27297] font-semibold transition-colors flex items-center gap-1"
-          >
-            <Phone className="w-3 h-3" />
-            Text/Call: {siteConfig.phone}
-          </a>
+      {/* Top Thin Alert / Contact Bar */}
+      <div className="bg-[#1c1917] text-[#f5f5f4] text-xs py-2 px-4 border-b border-black/10">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <span className="inline-block w-2 h-2 rounded-full bg-[#c99738] animate-pulse"></span>
+            <span className="font-medium text-stone-200">
+              100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC
+            </span>
+          </div>
+          <div className="flex items-center gap-4 text-xs font-semibold">
+            <a 
+              href={`tel:${siteConfig.phoneRaw}`} 
+              className="text-[#f5f5f4] hover:text-[#c99738] transition-colors flex items-center gap-1"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#c99738]" />
+              <span>Call: {siteConfig.phone}</span>
+            </a>
+            <span className="text-stone-600 hidden sm:inline">|</span>
+            <a 
+              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Clint,%20I'd%20like%20to%20learn%20more%20about%20your%20Keratin%20Treatment`} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[#c99738] hover:text-white transition-colors flex items-center gap-1"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
 
       {/* Main Navbar */}
       <nav className={`transition-all duration-300 px-4 sm:px-6 lg:px-8 ${
         scrolled 
-          ? 'bg-[#0e0c0d]/95 backdrop-blur-md py-2.5 shadow-2xl border-b border-[#d4af37]/15' 
-          : 'bg-[#0e0c0d]/85 backdrop-blur-sm py-3.5 border-b border-white/5'
+          ? 'bg-white/95 backdrop-blur-md py-2 shadow-md border-b border-stone-200' 
+          : 'bg-white/90 backdrop-blur-sm py-2.5 sm:py-3 border-b border-stone-100'
       }`}>
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           
-          {/* Clean Official Logo (Symbol + Name Intact) */}
-          <a href="#" className="flex items-center shrink-0">
+          {/* Official Transparent Logo */}
+          <a href="#" className="flex items-center group relative -top-1 sm:-top-1.5 py-0.5">
             <img 
-              src="/media/clint-logo-transparent.png" 
+              src="/media/clintportfolio-logo.png" 
               alt="Clint Portfolio" 
-              className="h-10 sm:h-12 w-auto object-contain transition-opacity hover:opacity-90"
+              className="h-12 sm:h-16 lg:h-18 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-2xs"
             />
           </a>
 
-          {/* Desktop Nav Links (Spaced, Single-Line, Never Wraps) */}
-          <div className="hidden xl:flex items-center gap-6">
+          {/* Desktop Navigation Links */}
+          <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700">
             {navLinks.map((link) => (
-              <a
-                key={link.name}
+              <a 
+                key={link.name} 
                 href={link.href}
-                className="text-xs sm:text-sm font-medium text-[#d6c8be] hover:text-[#e5c07b] transition-colors whitespace-nowrap py-1 relative group"
+                className="hover:text-[#991b1b] transition-colors relative py-1"
               >
                 {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#e5c07b] transition-all duration-200 group-hover:w-full"></span>
               </a>
             ))}
           </div>
 
-          {/* Desktop Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
-            {/* Digital Business Card */}
+          {/* Header Action Buttons */}
+          <div className="hidden sm:flex items-center gap-2.5">
             <button
               onClick={onOpenCard}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#e05a85]/40 bg-[#e05a85]/10 text-[#f27297] hover:bg-[#e05a85] hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap"
+              className="px-3 py-2 text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-lg transition-colors flex items-center gap-1.5 border border-stone-200"
+              title="View Clint's Digital Business Card"
             >
-              <CreditCard className="w-3.5 h-3.5" />
+              <CreditCard className="w-3.5 h-3.5 text-[#991b1b]" />
               <span>Digital Card</span>
             </button>
-
-            {/* WhatsApp */}
             <a
-              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Clint,%20I'm%20interested%20in%20a%20keratin%20treatment%20for%20my%20hair`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-black transition-all flex items-center gap-1.5 whitespace-nowrap"
+              href="#questionnaire"
+              className="px-4 py-2 text-xs font-bold text-white bg-[#991b1b] hover:bg-[#7f1d1d] rounded-lg shadow-sm transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
-            </a>
-
-            {/* Book Now */}
-            <a
-              href="#book"
-              className="px-4 py-1.5 text-xs font-bold rounded-lg bg-[#d4af37] text-black hover:bg-[#e5c07b] transition-all shadow-sm whitespace-nowrap"
-            >
-              Book Now
+              Take Questionnaire
             </a>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex items-center gap-2 xl:hidden">
-            <button
-              onClick={onOpenCard}
-              className="sm:hidden px-2.5 py-1 rounded-lg border border-[#e05a85]/40 text-[#f27297] text-xs font-semibold"
-            >
-              Card
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 text-[#d6c8be] hover:text-white"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-
+          {/* Mobile Menu Button */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 text-stone-700 hover:text-black rounded-lg"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile Drawer */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden mt-3 pt-3 pb-5 px-4 bg-[#141012] border-t border-[#d4af37]/20 rounded-2xl shadow-2xl flex flex-col gap-2 animate-in fade-in duration-200">
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-white border-b border-stone-200 px-6 py-6 shadow-xl space-y-4">
+          <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-[#f5efe6] hover:text-[#e5c07b] py-2 border-b border-white/5"
+                className="text-stone-800 hover:text-[#991b1b] font-medium py-1 text-base border-b border-stone-100"
               >
                 {link.name}
               </a>
             ))}
+          </div>
 
-            <div className="pt-3 flex flex-col gap-2">
-              <button
-                onClick={() => { setMobileMenuOpen(false); onOpenCard(); }}
-                className="w-full py-2.5 px-3 rounded-xl border border-[#e05a85]/50 bg-[#e05a85]/10 text-[#f27297] font-semibold text-xs flex items-center justify-center gap-2"
-              >
-                <CreditCard className="w-4 h-4" />
-                View Clint's Digital Business Card
-              </button>
-
-              <a
-                href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Clint,%20I'm%20interested%20in%20a%20keratin%20treatment%20for%20my%20hair`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-3 rounded-xl bg-[#25D366] text-black font-bold text-xs flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Chat on WhatsApp (+1 202-567-1190)
-              </a>
-
+          <div className="pt-2 flex flex-col gap-2.5">
+            <a
+              href="#questionnaire"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full text-center py-2.5 bg-[#991b1b] text-white font-bold text-sm rounded-lg"
+            >
+              Start Hair Questionnaire
+            </a>
+            <div className="grid grid-cols-2 gap-2">
               <a
                 href={`tel:${siteConfig.phoneRaw}`}
-                className="w-full py-2.5 px-3 rounded-xl border border-white/10 text-white font-semibold text-xs flex items-center justify-center gap-2"
+                className="py-2.5 text-center bg-stone-100 text-stone-900 font-semibold text-xs rounded-lg border border-stone-200 flex items-center justify-center gap-1.5"
               >
-                <Phone className="w-4 h-4 text-[#d4af37]" />
-                Call Clint: {siteConfig.phone}
+                <Phone className="w-3.5 h-3.5 text-[#991b1b]" />
+                Call Clint
               </a>
-
-              <a
-                href="#book"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#d4af37] text-black font-bold text-xs text-center"
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCard();
+                }}
+                className="py-2.5 text-center bg-stone-100 text-stone-900 font-semibold text-xs rounded-lg border border-stone-200 flex items-center justify-center gap-1.5"
               >
-                Book Your Consultation
-              </a>
+                <CreditCard className="w-3.5 h-3.5 text-[#c99738]" />
+                Digital Card
+              </button>
             </div>
           </div>
-        )}
-      </nav>
+        </div>
+      )}
     </header>
   );
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Video, CheckCircle2, Quote } from 'lucide-react';
+import { Play, Video, CheckCircle2 } from 'lucide-react';
 
 export default function VideoShowcase() {
   return (
@@ -41,7 +41,7 @@ export default function VideoShowcase() {
                   controls
                   playsInline
                   preload="metadata"
-                  poster="/media/portfolio-1.jpeg"
+                  poster="/media/adia-testimonial-thumb.jpg"
                   className="w-full max-h-[420px] object-cover mx-auto"
                 >
                   <source src="/media/adia-testimonial.mp4" type="video/mp4" />
@@ -87,7 +87,7 @@ export default function VideoShowcase() {
                   controls
                   playsInline
                   preload="metadata"
-                  poster="/media/portfolio-2.jpeg"
+                  poster="/media/portfolio-video-thumb.jpg"
                   className="w-full max-h-[420px] object-cover mx-auto"
                 >
                   <source src="/media/portfolio-video.mp4" type="video/mp4" />

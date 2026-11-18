@@ -13,171 +13,187 @@ export const siteConfig = {
   tiktok: "https://www.tiktok.com/@ctosy3h?lang=en",
   tiktokHandle: "@ctosy3h",
   location: "Washington, DC / DMV Area",
-  serviceNote: "Serving Washington, DC & DMV • Clients Travel Nationwide & From New York",
+  serviceNote: "Serving Washington, DC & the DMV • Clients Travel Nationwide & From New York",
   
-  taglineMain: "One Treatment + Black Women's Hair Will Never Be The Same Again",
-  taglineSecondary: "A gentle, formaldehyde-free transformation that ends 2-day wash days, shrinkage battles, and workout sweat reversion — without sacrificing your natural curls.",
+  taglineKicker: "The Revolution in Black Haircare is here",
+  taglineBold: "One Treatment",
+  taglineFocus1: "Black Women",
+  taglineFocus2: "Your Hair",
+  taglineClosing: "will never be the same again.",
+  
+  poweredBy: "Powered by Glyoxylic Carbocysteine Technology + Keratin Protein, Abaco Neem Oil and multiple vitamins",
   
   themeColors: {
-    gold: "#d4af37",
-    goldLight: "#e5c07b",
-    rose: "#e05a85",
-    roseSoft: "#f27297",
-    bgDark: "#0e0c0d",
+    primary: "#991b1b", // bold deep ruby red from handwritten notes
+    accent: "#c99738",  // warm honey gold
+    dark: "#18181b",    // deep charcoal text
+    lightBg: "#faf9f6", // warm luxury ivory
+    cardBg: "#ffffff",
+    border: "#e7e5e4",
   }
 };
 
-export const trustHighlights = [
-  {
-    title: "100% Formaldehyde-Free",
-    desc: "Gentle Glyoxylic Carbocysteine & pure keratin. No toxic fumes, burning scalp, or eye watering.",
-  },
-  {
-    title: "Zero Sweat & Humidity Reversion",
-    desc: "Workout 6 days a week, shower, or step into summer humidity without your style puffing up.",
-  },
-  {
-    title: "Wash Days Reduced to Hours",
-    desc: "Combs glide through tight 4C coils even before conditioner is applied. No more 2-day marathons.",
-  },
-  {
-    title: "Versatile Curl Retention",
-    desc: "Elongates coils while keeping your natural pattern. Rock silky bouncy presses or wash-n-go volume.",
-  },
-  {
-    title: "Exclusive Abaco Neem Oil",
-    desc: "Infused with rare Abaco Neem Oil and Vitamins B, C, E, F to lock moisture inside each cortex.",
-  },
-  {
-    title: "20+ Years Trusted Experience",
-    desc: "Trusted by generations of mothers and daughters. Clients travel to Clint from New York and nationwide.",
-  }
-];
-
+// Exact 6 Pain Points specified by Clint in changes.txt
 export const painPoints = [
   {
-    number: "01",
-    headline: "Reversion in Humidity & Workout Sweat",
-    question: "Does your hair immediately revert in humid heat, the shower, gym sweat, or menopause hot flashes?",
-    detail: "Why should exercising or stepping outside force you into braids? You deserve the freedom to workout hard and still walk into an evening dinner with flowing, styled hair."
+    number: "1",
+    headline: "Humidity & Summer Heat Reversion",
+    text: "After your Silk Press, your hair \"Reverts\" because of humidity, or the Summer Heat? Also, what about the symptoms of Menopause?",
+    tag: "Reversion & Frizz"
   },
   {
-    number: "02",
-    headline: "Stunted Length & Fragile Ends",
-    question: "Do you wonder why your hair never seems to grow past a certain length year after year?",
-    detail: "Your hair grows — but harsh detangling, dry brittle ends, and heat damage snap it off. Isn't it time we start seeing our Sisters with long, healthy, flourishing natural hair?"
+    number: "2",
+    headline: "Hair vs. Health Dilemma",
+    text: "Not wanting to exercise because of your Hair, and sweating it out. And you having to choose between your Hair and your Health.",
+    tag: "Workout Freedom"
   },
   {
-    number: "03",
-    headline: "The 2-Day Wash Day Ordeal",
-    question: "Are your wash days an exhausting weekend marathon of detangling, blowout, and flat ironing?",
-    detail: "Imagine cutting that 2-day process down to just a couple of easy hours. With the cuticle sealed and softened, the comb glides effortlessly through your strands."
+    number: "3",
+    headline: "Wash Day Exhaustion & Childhood Tears",
+    text: "Think about your kids here, and you. How about manageability? The crying you and now our kids dealt with and are dealing with during Wash days. The detangling, the blow out. Etc. Isn't it time that we close this book on the difficulty of managing our hair?",
+    tag: "Kids & Manageability"
   },
   {
-    number: "04",
-    headline: "The 'Shrinkage is Real' Trap",
-    question: "Tired of piling on heavy butters and creams only for extreme shrinkage to take over anyway?",
-    detail: "Less heavy product, more natural movement. We loosen the tight coil tension so your hair stays elongated, light, touchable, and bouncy all day long."
+    number: "4",
+    headline: "\"The Shrinkage is Real\" Trap",
+    text: "Cabinets filled with all these products that didn't work, and yet, when you do your Wash-n-Go, it still confirms that \"The Shrinkage is Real.\"",
+    tag: "Wash-n-Go Shrinkage"
   },
   {
-    number: "05",
-    headline: "Hiding Under Wigs, Braids & Locs",
-    question: "Are you hiding your natural crown under wigs, weaves, or tight braids that pull at your edges?",
-    detail: "Chemical relaxers cause burns and breakage; tight braids pull your delicate hairline. With Clint's gentle care, your own natural hair becomes your proudest asset."
+    number: "5",
+    headline: "Dryness, Breakage & Stunted Growth",
+    text: "Hair that's prone to breakage and dryness, that doesn't grow the long hair you desire.",
+    tag: "Length Retention"
   },
   {
-    number: "06",
-    headline: "Liberation For Black Hair",
-    question: "For far too long, the unique struggles of Black women's hair have been ignored or met with harsh relaxers.",
-    detail: "You do not have to choose between healthy hair and manageable hair. One treatment with Clint changes everything."
+    number: "6",
+    headline: "Damaging Braids & Default Styles",
+    text: "Defaulting to braids during the Summer that can tear up your hairline. Or Wigs etc.",
+    tag: "Hairline Protection"
   }
 ];
 
-export const scienceSteps = [
-  {
-    step: "1",
-    title: "Gentle Cuticle Preparation",
-    desc: "We gently open the outer cuticle layer without stripping natural oils, creating a safe pathway directly into the inner cortex where bonds and melanin reside."
-  },
-  {
-    step: "2",
-    title: "Glyoxylic & Keratin Infusion",
-    desc: "We infuse advanced Glyoxylic Carbocysteine molecular technology paired with pure keratin protein — the exact natural building block your hair is made of."
-  },
-  {
-    step: "3",
-    title: "Abaco Neem Oil & Multivitamins",
-    desc: "Nourished with rare Abaco Neem Oil (exclusive to our clients) plus Vitamins B, C, E, and F to deeply hydrate, strengthen, and fortify each strand from within."
-  },
-  {
-    step: "4",
-    title: "Bond Modification & Rinse",
-    desc: "Over 45 to 60 minutes, the treatment gently softens tight curl tension. We then rinse, blowdry, and prepare the hair for thermal artistry without any harsh chemical smells."
-  },
-  {
-    step: "5",
-    title: "Sealing & Texture Reading",
-    desc: "Clint flat-iron seals the nourishing ingredients deep into the cortex to last for months. While sealing, Clint reads your unique curl pattern to sculpt natural bounce and shine."
-  }
-];
-
-export const kidsAndWashGo = {
-  headline: "Kids and Wash-n-Go",
-  subheadline: "Painless Detangling For Our Daughters & Effortless 30-Minute Wash-n-Go Freedom For Busy Mothers",
-  description: "Hair care should never mean childhood tears, morning arguments, or weekend exhaustion. Clint's gentle, non-toxic formula eases the tightest tangles so wash days become quick, soothing, and pain-free. For women on the go, simply wash, condition, shake out your coils, and step out with defined, frizz-free curls that hold their shape.",
-  images: [
-    {
-      src: "/media/kids-wash-1.jpeg",
-      title: "Gentle Detangling For Young Curls",
-      caption: "Combs glide through tender scalps without pulling, snapping, or tears."
-    },
-    {
-      src: "/media/kids-wash-2.jpeg",
-      title: "Natural Wash-n-Go Definition",
-      caption: "Coils dry defined, elongated, and soft without heavy creams or gels."
-    }
-  ],
-  motherDaughterQuote: {
-    daughter: "I tried this keratin treatment and my hair feels super soft, smooth, and much easier to detangle now. It made brushing so much quicker and way less frustrating.",
-    daughterName: "Madison",
-    mother: "I’ve also noticed that both my hair & my daughter’s have been growing, which makes me even happier! Thank you, Clint, for taking such good care of our hair 🥰"
-  }
+export const painPointsBridge = {
+  question1: "Do you know anyone with these struggles?",
+  question2: "Also, do you want to be free from these limitations so you can enjoy Long, Healthy, Refined, easy to manage Hair, Beautiful Hair that gives you Flexibility?"
 };
 
-// All 18 authentic client hairstyle photos (10 portfolio + 8 split angles)
-export const allPortfolioItems = [
-  { id: 1, src: "/media/portfolio-1.jpeg", title: "Glass Silk Press & Flow", category: "Silk Press" },
-  { id: 2, src: "/media/portfolio-2.jpeg", title: "Bouncy Layers & Full Movement", category: "Silk Press" },
-  { id: 3, src: "/media/portfolio-3.jpeg", title: "Lustrous Length Past Shoulders", category: "Length & Growth" },
-  { id: 4, src: "/media/portfolio-4.jpeg", title: "Sealed Healthy Ends & Sheen", category: "Length & Growth" },
-  { id: 5, src: "/media/portfolio-5.jpeg", title: "Natural Full Density Growth", category: "Length & Growth" },
-  { id: 6, src: "/media/portfolio-6.jpeg", title: "Featherweight Soft Detangle", category: "Silk Press" },
-  { id: 7, src: "/media/portfolio-7.jpeg", title: "Deep Moisture & Body", category: "Length & Growth" },
-  { id: 8, src: "/media/portfolio-8.jpeg", title: "Polished Sleek Finish", category: "Silk Press" },
-  { id: 9, src: "/media/portfolio-9.jpeg", title: "Rod-Set Curl Definition", category: "Curls & Sets" },
-  { id: 10, src: "/media/portfolio-10.jpeg", title: "Gentle Crown Detangling", category: "Kids & Gentle" },
-  // 8 Split client hairstyle shots
-  { id: 11, src: "/media/portfolio-split-1a.jpg", title: "Precision Pixie Cut (Crown Angle)", category: "Short & Pixie" },
-  { id: 12, src: "/media/portfolio-split-1b.jpg", title: "Precision Pixie Cut (Front Angle)", category: "Short & Pixie" },
-  { id: 13, src: "/media/portfolio-split-2a.jpg", title: "Textured Bob & Color Tone", category: "Short & Pixie" },
-  { id: 14, src: "/media/portfolio-split-2b.jpg", title: "Textured Bob Styling Profile", category: "Short & Pixie" },
-  { id: 15, src: "/media/portfolio-split-3a.jpg", title: "Layered Texture & Silkiness", category: "Silk Press" },
-  { id: 16, src: "/media/portfolio-split-3b.jpg", title: "Face-Framing Movement", category: "Silk Press" },
-  { id: 17, src: "/media/portfolio-split-4a.jpg", title: "Defined Natural Crown", category: "Curls & Sets" },
-  { id: 18, src: "/media/portfolio-split-4b.jpg", title: "Elongated Soft Waves", category: "Curls & Sets" },
+// Exact 5 Expectations after treatment specified by Clint in changes.txt
+export const treatmentExpectations = [
+  {
+    number: "1",
+    title: "Effortless Manageability & Tear-Free Wash Days",
+    quote: "\"Shrinkage is not Real anymore\"",
+    description: "In our clients' own words: way easier to Wash, Comb through, Blowdry & Style their own Hair. Resulting in Soft, Smooth, Shiny and Refined looking Healthy Hair that's Humidity & Heat Resistant. Even kids 10+ years are doing their own Wash-n-Go with ease and believe me the \"Shrinkage is not Real anymore.\"",
+    benefit: "Humidity & Heat Resistant"
+  },
+  {
+    number: "2",
+    title: "Elongated Defined Curl Pattern",
+    quote: "\"No Heavy Costly Products\"",
+    description: "It will bring out your Elongated Defined Curl Pattern so your Wash-n-Go styles will be easy and Beautiful without the need for all the Heavy Costly Products. And, the \"Shrinkage is Not Real anymore.\"",
+    benefit: "Weightless Definition"
+  },
+  {
+    number: "3",
+    title: "Best of Both Worlds",
+    quote: "\"Enjoy the best of Both worlds\"",
+    description: "Therefore, you can go between Wash-n-Go styles without the Shrinkage, and your Straighter styles without the fear of \"Reverting\" in Sweltering Summer Heat or Humid weather conditions, and Menopausal symptoms.",
+    benefit: "Dual Styling Freedom"
+  },
+  {
+    number: "4",
+    title: "Workout Freedom Without Fear",
+    quote: "\"Live your life not being bound by your Hair\"",
+    description: "You'll have the confidence to Workout/Exercise without the fear of your Hair reverting. \"No more Stressing between your Hair and your Health.\" \"Live your life not being bound by your Hair.\"",
+    benefit: "Sweat-Proof Results"
+  },
+  {
+    number: "5",
+    title: "Longer, Healthier Hair That Thrives",
+    quote: "\"Break Free and be Happy with your own Hair\"",
+    description: "Hair that's growing Long, Refined Healthy that gets Healthier and Healthier. Break free and be happy with your own natural hair.",
+    benefit: "Continuous Growth"
+  }
 ];
 
+// New Client Video & Multi-Angle Photo Transformations from _temp_assets
+export const newClientShowcases = [
+  {
+    id: "client-1",
+    label: "Client Transformation 1",
+    tagline: "4-Angle Progressive Transformation & Flow",
+    description: "Multi-step visual documentation of healthy hair elasticity, sleek silk-press flow, and weightless density.",
+    video: "/media/vdo11.mp4",
+    videoPoster: "/media/vdo11-thumb.jpg",
+    photos: [
+      { src: "/media/prr11.jpeg", label: "Length & Density View" },
+      { src: "/media/prr12.jpeg", label: "Silk Press Reflection" },
+      { src: "/media/prr13.jpeg", label: "Full Movement Profile" },
+      { src: "/media/prr14.jpeg", label: "Precision Sealed Ends" },
+    ]
+  },
+  {
+    id: "client-2",
+    label: "Client Transformation 2",
+    tagline: "Bouncy Voluminous Layers & Sheen",
+    description: "Silky bounce and movement that resists humidity and stays flowing throughout the day.",
+    video: "/media/vdo21.mp4",
+    videoPoster: "/media/vdo21-thumb.jpg",
+    photos: [
+      { src: "/media/prr21.jpeg", label: "Bouncy Layers & Volume" }
+    ]
+  },
+  {
+    id: "client-3",
+    label: "Client Transformation 3",
+    tagline: "Weightless Silk Texture & Mirror Shine",
+    description: "Complete elimination of frizz with natural healthy cuticle alignment from roots to ends.",
+    video: "/media/vdo31.mp4",
+    videoPoster: "/media/vdo31-thumb.jpg",
+    photos: [
+      { src: "/media/prr31.jpeg", label: "Mirror Shine Finish" }
+    ]
+  }
+];
+
+// Sarai's Transformation (The Special Canva & Last Testimony Set from changes.txt lines 51-54)
+export const saraiCaseStudy = {
+  clientName: "Sarai",
+  badge: "Featured Client Spotlight",
+  headline: "Sarai's Hair in Straight Style & Wash-n-Go Definition",
+  description: "This keratin treatment is not your typical Keratin treatment. It transforms your hair—leaving it softer, stronger, and easy to style. It resists humidity and sweat, helping your sleek look last longer without the frizz. Experience the upgrade for yourself.",
+  photos: [
+    {
+      src: "/media/This is her hair in a straight style. Sarai is her name.jpeg",
+      title: "Sarai's Hair in Straight Style",
+      caption: "Glass-like silk press with natural body, flowing movement, and zero frizz."
+    },
+    {
+      src: "/media/This go with the last testimony.jpeg",
+      title: "Curls & Wash-n-Go Softness",
+      caption: "Soft, defined curl formation without heavy gels or crunch."
+    },
+    {
+      src: "/media/This one too.jpeg",
+      title: "Healthy Density & Length",
+      caption: "Retaining full density and moisture with sealed cuticle protection."
+    }
+  ]
+};
+
+// Verified Authentic Testimonies & Stories
 export const testimonials = [
   {
     name: "Adia",
-    badge: "Video Review & Client Story",
+    badge: "Verified Video Review",
     tag: "Silk Press & Curls",
+    video: "/media/adia-testimonial.mp4",
     quote: "The results of the keratin treatment have completely exceeded my expectations. My hair is dramatically softer, shinier, and easier to manage while still feeling healthy and full. Wash days and blow dries are so much faster now, detangling is easier, and I’ve noticed significantly less shedding overall.",
-    quoteExtra: "My silk presses have so much movement and shine without feeling stiff or heavy, and my flexi rod sets come out incredibly smooth, bouncy, and defined with amazing hold. The curls last longer, stay soft, and look polished without needing a ton of product!",
-    hasVideo: true,
+    quoteExtra: "My silk presses have so much movement and shine without feeling stiff or heavy, and my flexi rod sets come out incredibly smooth, bouncy, and defined with amazing hold. The curls last longer, stay soft, and look polished without needing a ton of product!"
   },
   {
-    name: "High School / College Track Athlete",
+    name: "Collegiate Track Athlete",
     badge: "Trains 6 Days A Week",
     tag: "Sweat & Workout Proof",
     quote: "Clint did an amazing job. I’ve been wanting to get Keratin for a while but my mom hesitated until talking to Clint who’s done her hair for over 20 years. He’s knowledgeable and professional so she trusted his opinion. Plus his Keratin doesn’t use formaldehyde which is safer.",
@@ -185,7 +201,7 @@ export const testimonials = [
   },
   {
     name: "Patricia",
-    badge: "Client of Clint",
+    badge: "Loyal Client",
     tag: "Transitioned from Perms & Braids",
     quote: "Prior to getting a keratin treatment I was always challenged with what to do with my hair in the summer heat. Perms worked for a while but eventually resulted in hair damage, breakage and concern about chemical absorption through my scalp. So I tried braids, knotless braids — both caused damage to my hairline.",
     quoteExtra: "Then my daughter suggested asking Clint about keratin. I have had two treatments. My hair feels soft, it’s flowing, does not look dry and is manageable. I can workout in the gym and go to an event later that night and my hair looks great! I recommend keratin to all black women, we finally have an answer to beautiful healthy hair."
@@ -198,13 +214,6 @@ export const testimonials = [
     quoteExtra: "It is longer, thicker, and so lustrous. I often receive compliments from both friends and strangers on the bounciness and texture of my hair. The keratin treatments have been a game changer in my hair growth journey."
   },
   {
-    name: "Racquel Hammonds-Miller",
-    badge: "Daily Lifestyle Freedom",
-    tag: "Steam & Humidity Proof",
-    quote: "My hair has been significantly easier to manage since I started my keratin treatment journey. My hair remains soft and straight for a longer duration. My hair is able to endure steam from the shower and moisture from sweat without reverting.",
-    quoteExtra: "As a result, I am able to focus on life’s daily activities, without worrying about my hair. I love going to my hairstylist! But I have the freedom to go less frequently because my hair maintains its style and texture for a longer time."
-  },
-  {
     name: "Sharon",
     badge: "15+ Year Loyal Client",
     tag: "Gray Hair & Rainy Days",
@@ -212,28 +221,149 @@ export const testimonials = [
     quoteExtra: "Right now, even though it’s a rainy and cloudy day, my curls are still locked in, and my hair remains bouncy and well-behaved. I’m so glad that I trusted Clint whom I’ve been going to for more than 15 years to do this treatment."
   },
   {
-    name: "Dedicated NYC Traveler",
-    badge: "Travels From New York",
-    tag: "Master Artistry",
-    quote: "I just want to give Clint raving reviews. He is knowledgeable, professional, and I wouldn’t let anyone else touch my hair. Getting the keratin treatment was the best decision I ever made.",
-    quoteExtra: "I don’t like to put harsh chemicals in my hair and flat ironing didn't last because my hair would sweat. Nobody will do it like Clint. I travel to him from New York! Trust me he is the best."
+    name: "Madison & Mother",
+    badge: "Kids & Wash-n-Go",
+    tag: "Tear-Free Detangling",
+    quote: "I tried this keratin treatment and my hair feels super soft, smooth, and much easier to detangle now. It made brushing so much quicker and way less frustrating.",
+    quoteExtra: "Mom's note: 'I’ve also noticed that both my hair & my daughter’s have been growing, which makes me even happier! Thank you, Clint, for taking such good care of our hair 🥰'"
   },
   {
     name: "4C Home Wash Test",
     badge: "Real Home Wash Result",
     tag: "4C Coils Elongated",
     quote: "After the initial treatment, my hair felt amazing. That’s to be expected. The real test came when I had to wash it myself at home. After the wash my hair felt just as amazing and the comb just glided through even before I added conditioner! My 4C tight curls became loose and elongated. It's now a month and my hair still looks healthy."
+  },
+  {
+    name: "Dedicated NYC Traveler",
+    badge: "Travels From New York",
+    tag: "Master Artistry",
+    quote: "I just want to give Clint raving reviews. He is knowledgeable, professional, and I wouldn’t let anyone else touch my hair. Getting the keratin treatment was the best decision I ever made.",
+    quoteExtra: "I don’t like to put harsh chemicals in my hair and flat ironing didn't last because my hair would sweat. Nobody will do it like Clint. I travel to him from New York! Trust me he is the best."
   }
 ];
 
-export const chatScreenshots = [
-  { src: "/media/testi-1.jpeg", title: "Summer Heat & Workout Text Feedback", note: "Client update: 'Hair stayed looking fabulous all summer throughout sweltering heat.'" },
-  { src: "/media/testi-2.jpeg", title: "1-Year Hair Growth & Compliments", note: "'People questioning if I have weave or wig. No baby this long hair all mine!'" },
-  { src: "/media/testi-3.jpeg", title: "Mother & Daughter Hair Growth Update", note: "'Both my hair and my daughter's have been growing!'" },
-  { src: "/media/mor-testies.jpeg", title: "WhatsApp Messages From Clint's Phone", note: "Real unedited feedback sent to Clint after workouts and home washes." },
-  { src: "/media/other-testies.jpeg", title: "Extended Client Praise & Praise", note: "More genuine text receipts from happy clients." }
+// Authentic WhatsApp text receipts
+export const textReceipts = [
+  {
+    src: "/media/testi-1.jpeg",
+    title: "Summer Heat & Workout Update",
+    caption: "Client reports hair stayed looking fabulous throughout sweltering summer heat and gym sessions."
+  },
+  {
+    src: "/media/testi-2.jpeg",
+    title: "1-Year Hair Growth Praise",
+    caption: "'People questioning if I have weave or wig. No baby, this long hair is all mine!'"
+  },
+  {
+    src: "/media/testi-3.jpeg",
+    title: "Mother & Daughter Growth Update",
+    caption: "'Both my hair and my daughter's have been growing! Thank you, Clint.'"
+  },
+  {
+    src: "/media/mor-testies.jpeg",
+    title: "Direct WhatsApp Message Flow",
+    caption: "Real messages sent to Clint after workouts, travel, and rainy days."
+  }
 ];
 
+// Documented Before & After Case Studies from Clint McPherson
+export const clientCaseSlides = [
+  {
+    id: 1,
+    title: "Complete 4-Step Hair Freedom Progression",
+    subtitle: "From severe shrinkage to straight flow, wet detangling, and weightless natural wash-n-go",
+    image: "/media/canva/0001.png",
+    highlight: "Full Treatment Cycle"
+  },
+  {
+    id: 2,
+    title: "Young Client: Wash-n-Go Shrinkage vs. Sleek Straight Style",
+    subtitle: "Left: Extreme shrinkage before treatment. Right: Silky straight style with natural bounce and zero heat reversion.",
+    image: "/media/canva/0002.png",
+    highlight: "Zero Reversion"
+  },
+  {
+    id: 3,
+    title: "Wash-n-Go Redefined: Zero Heavy Products Needed",
+    subtitle: "Left: During wash-n-go. Right: Dry defined elongated coils without heavy oils or creams.",
+    image: "/media/canva/0003.png",
+    highlight: "\"Shrinkage is not Real anymore\""
+  },
+  {
+    id: 4,
+    title: "Natural Wash-n-Go vs. Polished Salon Style",
+    subtitle: "Left: 'The Shrinkage is Real Ha!' before treatment. Right: Polished finish with effortless movement.",
+    image: "/media/canva/0004.png",
+    highlight: "Effortless Detangling"
+  },
+  {
+    id: 5,
+    title: "Wash-n-Go Definition: Just Lightweight Mousse",
+    subtitle: "Wash-n-Go after treatment without heavy butters or buildup — pure weightless coil definition.",
+    image: "/media/canva/0005.png",
+    highlight: "Just Mousse Needed"
+  },
+  {
+    id: 6,
+    title: "Dual Styling Freedom: Glass Straight & Weightless Curls",
+    subtitle: "Seamlessly switch between glass straight styles and wash-n-go with just mousse.",
+    image: "/media/canva/0006.png",
+    highlight: "Dual Styling"
+  },
+  {
+    id: 7,
+    title: "Straight Hair Flow vs. Defined Wash-n-Go Curls",
+    subtitle: "Switch effortlessly between high-gloss sleek straight hair and natural curl pattern without fear of humidity reversion.",
+    image: "/media/canva/0007.png",
+    highlight: "Best of Both Worlds"
+  },
+  {
+    id: 8,
+    title: "Severe Shrinkage Before vs. Defined Elongation with Just Mousse",
+    subtitle: "Left: 'The Shrinkage is Real Ha!' before treatment. Right: Wash-n-Go with just mousse — shrinkage completely eliminated.",
+    image: "/media/canva/0008.png",
+    highlight: "Shrinkage Eliminated"
+  },
+  {
+    id: 9,
+    title: "Coil Elongation & Soft Texture Transformation",
+    subtitle: "Dramatic visual difference in natural coil elongation, moisture balance, and easy comb-through.",
+    image: "/media/canva/0010.png",
+    highlight: "Coil Elongation"
+  },
+  {
+    id: 10,
+    title: "Long-Term Growth Tracking: April to November",
+    subtitle: "Documented length retention past shoulders with healthy, sealed ends over 7+ months.",
+    image: "/media/canva/0012.png",
+    highlight: "Documented Length Growth"
+  },
+  {
+    id: 11,
+    title: "Healthy Density & Length Retention Milestone",
+    subtitle: "Ongoing visual tracking of full cuticle sealing, elasticity, and visible hair retention.",
+    image: "/media/canva/0014.png",
+    highlight: "Retention Milestone"
+  }
+];
+
+export const canvaComparisons = clientCaseSlides;
+
+// Additional authentic portfolio pictures
+export const additionalPortfolio = [
+  { src: "/media/portfolio-1.jpeg", title: "Glass Silk Press Flow" },
+  { src: "/media/portfolio-2.jpeg", title: "Bouncy Layers & Full Movement" },
+  { src: "/media/portfolio-3.jpeg", title: "Lustrous Length Past Shoulders" },
+  { src: "/media/portfolio-4.jpeg", title: "Sealed Healthy Ends & Sheen" },
+  { src: "/media/portfolio-5.jpeg", title: "Natural Full Density Growth" },
+  { src: "/media/portfolio-6.jpeg", title: "Featherweight Soft Detangle" },
+  { src: "/media/portfolio-split-1a.jpg", title: "Precision Cut Profile" },
+  { src: "/media/portfolio-split-2a.jpg", title: "Textured Bob & Color Tone" },
+  { src: "/media/portfolio-split-3a.jpg", title: "Layered Texture & Silkiness" },
+  { src: "/media/portfolio-split-4a.jpg", title: "Elongated Soft Natural Waves" },
+];
+
+// Frequently Asked Questions
 export const faqs = [
   {
     q: "Does this keratin treatment contain harsh formaldehyde or toxic fumes?",
@@ -261,6 +391,6 @@ export const faqs = [
   },
   {
     q: "How do I book an appointment with Clint?",
-    a: "You can submit the short consultation form below, send Clint a direct message on WhatsApp (+1 202-567-1190), or call him directly at (202) 567-1190. Appointments are scheduled with personal care."
+    a: "You can complete the quick questionnaire on this page, send Clint a direct message on WhatsApp (+1 202-567-1190), or call him directly at (202) 567-1190. Appointments are scheduled with personal care."
   }
 ];

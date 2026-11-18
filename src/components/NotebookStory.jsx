@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, CheckCircle2, Heart } from 'lucide-react';
+import { Award, CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../data/content';
 
 export default function NotebookStory({ onSelectImage }) {

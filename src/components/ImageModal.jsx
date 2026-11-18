@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ZoomIn, Download } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export default function ImageModal({ imageSrc, onClose }) {
   if (!imageSrc) return null;

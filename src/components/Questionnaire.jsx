@@ -1,0 +1,358 @@
+import React, { useState } from 'react';
+import { 
+  ClipboardList, 
+  CheckCircle2, 
+  MessageCircle, 
+  Send, 
+  Phone
+} from 'lucide-react';
+import { siteConfig } from '../data/content';
+
+export default function Questionnaire() {
+  const [struggles, setStruggles] = useState([]);
+  const [customStruggle, setCustomStruggle] = useState('');
+  const [services, setServices] = useState([]);
+  const [customService, setCustomService] = useState('');
+  const [lifestyleVision, setLifestyleVision] = useState('');
+  
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [city, setCity] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const struggleOptions = [
+    'Silk press reverts immediately from humidity or summer heat',
+    'Not wanting to workout / sweat because of reverting hair',
+    'Painful, exhausting wash days & detangling tears (you or kids)',
+    'Wash-n-Go confirms extreme shrinkage ("Shrinkage is real")',
+    'Dryness, breakage, hair never seems to grow past shoulders',
+    'Defaulting to tight braids or wigs that tear up hairline',
+    'Menopause hot flashes & heat sensitivity'
+  ];
+
+  const serviceOptions = [
+    'Silk Press / Thermal Flat Ironing',
+    'Wash-n-Go with heavy creams & gels',
+    'Box Braids / Knotless / Protective Styles',
+    'Wigs / Weaves / Lace Fronts',
+    'Relaxers / Texturizers / Perms',
+    'Coloring / Highlights / Bleach',
+    'Strict DIY Natural Hair Care'
+  ];
+
+  const toggleStruggle = (item) => {
+    setStruggles(prev => 
+      prev.includes(item) ? prev.filter(s => s !== item) : [...prev, item]
+    );
+  };
+
+  const toggleService = (item) => {
+    setServices(prev => 
+      prev.includes(item) ? prev.filter(s => s !== item) : [...prev, item]
+    );
+  };
+
+  const generateWhatsAppMessage = () => {
+    const strugglesText = struggles.length > 0 ? struggles.join(', ') : 'None selected';
+    const servicesText = services.length > 0 ? services.join(', ') : 'None selected';
+    
+    return `Hello Clint! I completed your Hair Questionnaire on your website:
+*Name:* ${name || 'Prospective Client'}
+*Phone:* ${phone || 'Not provided'}
+*Email:* ${email || 'Not provided'}
+*Location:* ${city || 'Not specified'}
+
+*1. My Hair Struggles:*
+${strugglesText}${customStruggle ? ` (Also: ${customStruggle})` : ''}
+
+*2. Services I Currently Do:*
+${servicesText}${customService ? ` (Also: ${customService})` : ''}
+
+*3. My Perfect Hair Vision:*
+${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`;
+  };
+
+  const handleSubmitWhatsApp = (e) => {
+    e.preventDefault();
+    const text = encodeURIComponent(generateWhatsAppMessage());
+    window.open(`https://wa.me/${siteConfig.whatsappNumber}?text=${text}`, '_blank');
+    setSubmitted(true);
+  };
+
+  const handleSubmitOnline = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <section id="questionnaire" className="py-20 bg-white text-[#1c1917] border-b border-stone-200">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Header */}
+        <div className="text-center space-y-4 mb-12">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#991b1b]/10 text-[#991b1b] text-xs font-bold uppercase tracking-wider">
+            <ClipboardList className="w-3.5 h-3.5" />
+            Quick Consultation Questionnaire
+          </div>
+
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1c1917]">
+            Tell Clint About Your Hair
+          </h2>
+
+          <p className="text-stone-600 text-base max-w-2xl mx-auto">
+            Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals.
+          </p>
+        </div>
+
+        {submitted ? (
+          <div className="bg-[#faf9f6] border border-emerald-300 rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-sm">
+            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8" />
+            </div>
+
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+              Thank You! Your Answers Are Ready
+            </h3>
+
+            <p className="text-stone-600 max-w-lg mx-auto text-sm sm:text-base">
+              Clint looks forward to connecting with you. If your WhatsApp did not open automatically, click the button below to send your responses directly.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+              <a
+                href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(generateWhatsAppMessage())}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm rounded-xl shadow-sm flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Open in WhatsApp Now
+              </a>
+
+              <a
+                href={`tel:${siteConfig.phoneRaw}`}
+                className="w-full sm:w-auto px-6 py-3.5 bg-[#1c1917] hover:bg-stone-800 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2"
+              >
+                <Phone className="w-4 h-4 text-[#c99738]" />
+                Call Clint: {siteConfig.phone}
+              </a>
+            </div>
+
+            <button
+              onClick={() => setSubmitted(false)}
+              className="text-xs text-stone-500 hover:text-stone-800 underline pt-4"
+            >
+              Edit your answers
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmitWhatsApp} className="bg-[#faf9f6] border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-10">
+            
+            {/* Question 1: What are your Hair struggles? */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-full bg-[#991b1b] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
+                  1
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                  What are your Hair struggles?
+                </h3>
+              </div>
+              <p className="text-xs text-stone-500 ml-10">
+                Select all that apply to you:
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 ml-0 sm:ml-10">
+                {struggleOptions.map((opt, i) => {
+                  const isChecked = struggles.includes(opt);
+                  return (
+                    <div
+                      key={i}
+                      onClick={() => toggleStruggle(opt)}
+                      className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${
+                        isChecked
+                          ? 'bg-rose-50/80 border-[#991b1b] text-[#991b1b] font-medium shadow-2xs'
+                          : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => {}}
+                        className="mt-0.5 accent-[#991b1b] shrink-0"
+                      />
+                      <span>{opt}</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="ml-0 sm:ml-10">
+                <input
+                  type="text"
+                  placeholder="Other struggles (optional)..."
+                  value={customStruggle}
+                  onChange={(e) => setCustomStruggle(e.target.value)}
+                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#991b1b]"
+                />
+              </div>
+            </div>
+
+            {/* Question 2: What services do you currently and consistently do to your Hair? */}
+            <div className="space-y-4 pt-6 border-t border-stone-200/80">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-full bg-[#991b1b] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
+                  2
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                  What services do you currently and consistently do to your Hair?
+                </h3>
+              </div>
+              <p className="text-xs text-stone-500 ml-10">
+                Select your regular maintenance styles:
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 ml-0 sm:ml-10">
+                {serviceOptions.map((opt, i) => {
+                  const isChecked = services.includes(opt);
+                  return (
+                    <div
+                      key={i}
+                      onClick={() => toggleService(opt)}
+                      className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${
+                        isChecked
+                          ? 'bg-amber-50/80 border-[#c99738] text-amber-900 font-medium shadow-2xs'
+                          : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => {}}
+                        className="mt-0.5 accent-[#c99738] shrink-0"
+                      />
+                      <span>{opt}</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="ml-0 sm:ml-10">
+                <input
+                  type="text"
+                  placeholder="Other services you currently do..."
+                  value={customService}
+                  onChange={(e) => setCustomService(e.target.value)}
+                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#991b1b]"
+                />
+              </div>
+            </div>
+
+            {/* Question 3: If you had to fit your Perfect Hair, into your lifestyle, what would that be and look like? */}
+            <div className="space-y-4 pt-6 border-t border-stone-200/80">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-full bg-[#991b1b] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
+                  3
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                  If you had to fit your Perfect Hair into your lifestyle, what would that be and look like?
+                </h3>
+              </div>
+              <p className="text-xs text-stone-500 ml-10">
+                PS: You can describe your dream everyday styling freedom, gym workouts, or hair goals:
+              </p>
+
+              <div className="ml-0 sm:ml-10">
+                <textarea
+                  rows="3"
+                  placeholder="e.g., I want to exercise 4 days a week, wash my hair in 30 minutes without crying or heavy creams, and rock defined curls or silky straight styles without summer frizz..."
+                  value={lifestyleVision}
+                  onChange={(e) => setLifestyleVision(e.target.value)}
+                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl p-4 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#991b1b] leading-relaxed"
+                />
+              </div>
+            </div>
+
+            {/* Contact Details Capture */}
+            <div className="space-y-4 pt-6 border-t border-stone-200/80">
+              <h4 className="font-serif text-lg font-bold text-stone-900">
+                Where should Clint reply to you?
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">Your Name *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Maya Johnson"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">Phone / WhatsApp Number *</label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="(202) 555-0199"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">Email (Optional)</label>
+                  <input
+                    type="email"
+                    placeholder="maya@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">City / State (DMV or Traveling?)</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Washington, DC / New York"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-end gap-3">
+              <button
+                type="submit"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Submit Questionnaire via WhatsApp</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSubmitOnline}
+                className="w-full sm:w-auto px-6 py-3.5 bg-[#1c1917] hover:bg-stone-800 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Send className="w-4 h-4 text-[#c99738]" />
+                <span>Submit Online</span>
+              </button>
+            </div>
+
+          </form>
+        )}
+
+      </div>
+    </section>
+  );
+}

@@ -1,75 +1,92 @@
 import React from 'react';
-import { painPoints } from '../data/content';
-import { ArrowDown } from 'lucide-react';
+import { painPoints, painPointsBridge } from '../data/content';
+import { HelpCircle, ArrowRight } from 'lucide-react';
 
 export default function PainPoints() {
   return (
-    <section id="struggle" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#120f11]">
-      <div className="max-w-7xl mx-auto">
+    <section id="struggles" className="py-20 bg-white text-[#1c1917] border-b border-stone-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#e05a85] block mb-2">
-            The Reality Every Black Woman Knows
-          </span>
+        {/* Section Header - Exact phrasing from Clint */}
+        <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-bold uppercase tracking-wider">
+            <HelpCircle className="w-3.5 h-3.5 text-[#991b1b]" />
+            Real Struggles We Face Daily
+          </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#fdf8f4] mb-4">
-            "The Shrinkage Is Real..." <br />
-            <span className="text-[#d4af37]">What If It Didn't Have To Be?</span>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1c1917]">
+            Ladies, do you identify with any of these?
           </h2>
 
-          <p className="text-[#d6c8be] text-sm sm:text-base leading-relaxed">
-            For far too long, our struggles have been ignored or met with burning relaxers that damage hair bonds permanently. Here are the 6 daily frustrations Clint's treatment solves:
+          <p className="text-stone-600 text-base sm:text-lg">
+            For generations, Black women have been forced into costly compromises. Clint believes it's time to end the cycle.
           </p>
         </div>
 
-        {/* 6 Structured Cards (Clean, Human, No AI Gimmicks) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {painPoints.map((item, index) => (
-            <div 
-              key={index}
-              className="p-6 rounded-2xl bg-[#171315] border border-white/10 hover:border-[#d4af37]/40 transition-all flex flex-col justify-between"
+        {/* 6 Pain Points Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {painPoints.map((item) => (
+            <div
+              key={item.number}
+              className="bg-[#faf9f6] border border-stone-200/90 rounded-2xl p-6 sm:p-7 hover:border-[#991b1b]/40 hover:shadow-md transition-all flex flex-col justify-between group"
             >
-              <div>
-                <span className="text-xs font-bold text-[#d4af37] tracking-wider block mb-2">
-                  PROBLEM {item.number}
-                </span>
+              <div className="space-y-4">
+                {/* Number Badge & Tag */}
+                <div className="flex items-center justify-between">
+                  <span className="w-10 h-10 rounded-xl bg-white border border-stone-200 text-[#991b1b] font-serif font-black text-lg flex items-center justify-center shadow-2xs group-hover:bg-[#991b1b] group-hover:text-white transition-colors">
+                    {item.number}
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 bg-white/80 px-2.5 py-1 rounded-full border border-stone-200">
+                    {item.tag}
+                  </span>
+                </div>
 
-                <h3 className="text-lg font-serif font-bold text-[#fdf8f4] mb-2 leading-snug">
+                {/* Subheading */}
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#991b1b] transition-colors leading-snug">
                   {item.headline}
                 </h3>
 
-                <p className="text-xs sm:text-sm font-semibold text-[#e05a85] mb-2.5 leading-snug">
-                  "{item.question}"
-                </p>
-
-                <p className="text-xs text-[#a89b93] leading-relaxed">
-                  {item.detail}
+                {/* Exact Text from Clint */}
+                <p className="text-stone-700 text-sm sm:text-base leading-relaxed">
+                  {item.text}
                 </p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-white/5 text-[11px] text-[#e5c07b] font-medium">
-                Solved by Clint's Formaldehyde-Free Treatment
+              <div className="pt-4 mt-4 border-t border-stone-200/60 flex items-center gap-1.5 text-xs font-semibold text-[#991b1b]">
+                <span>Common client experience</span>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Client Prompt from infos.txt */}
-        <div className="mt-12 max-w-2xl mx-auto text-center p-6 rounded-2xl bg-[#191417] border border-[#d4af37]/20">
-          <p className="font-serif italic text-base sm:text-lg text-[#fdf8f4] mb-2">
-            "Do you want to hear what other Black women are saying about their hair? <span className="text-[#d4af37] font-semibold">They can't all be wrong."</span>
-          </p>
-          <p className="text-xs text-[#a89b93] mb-4">
-            Track athletes, busy mothers, daughters, and clients traveling across state lines.
-          </p>
-          <a
-            href="#testimonials"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e05a85] hover:text-[#f27297] underline"
-          >
-            <span>See Real Client Stories & WhatsApp Messages</span>
-            <ArrowDown className="w-3.5 h-3.5" />
-          </a>
+        {/* Bridge Box - Exact phrasing from changes.txt lines 26-27 */}
+        <div className="mt-16 max-w-4xl mx-auto bg-stone-900 text-white rounded-2xl p-8 sm:p-10 shadow-lg text-center space-y-6 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#c99738]/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div className="space-y-3 relative z-10">
+            <p className="text-lg sm:text-xl font-serif italic text-[#c99738]">
+              "{painPointsBridge.question1}"
+            </p>
+            <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-relaxed">
+              "{painPointsBridge.question2}"
+            </h3>
+          </div>
+
+          <div className="pt-2 relative z-10 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#transformations"
+              className="px-6 py-3 bg-[#991b1b] hover:bg-[#b91c1c] text-white font-bold text-sm sm:text-base rounded-xl transition-all shadow-md inline-flex items-center gap-2"
+            >
+              <span>See Real Testimonies & Video Proof</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="#questionnaire"
+              className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm sm:text-base rounded-xl transition-all inline-flex items-center gap-2"
+            >
+              <span>Tell Clint Your Hair Struggles</span>
+            </a>
+          </div>
         </div>
 
       </div>

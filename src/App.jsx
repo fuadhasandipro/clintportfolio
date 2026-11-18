@@ -2,12 +2,9 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PainPoints from './components/PainPoints';
-import ScienceProcess from './components/ScienceProcess';
-import KidsWashGo from './components/KidsWashGo';
-import PortfolioShowcase from './components/PortfolioShowcase';
-import VideoShowcase from './components/VideoShowcase';
-import TestimonialsWall from './components/TestimonialsWall';
-import NotebookStory from './components/NotebookStory';
+import TransformationsAndReviews from './components/TransformationsAndReviews';
+import Questionnaire from './components/Questionnaire';
+import TreatmentExpectations from './components/TreatmentExpectations';
 import BookingCTA from './components/BookingCTA';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
@@ -38,52 +35,33 @@ export default function App() {
     }
   };
 
-  const handlePlayVideo = () => {
-    const el = document.getElementById('video-proof');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#0e0c0d] text-[#f5efe6] selection:bg-[#e05a85] selection:text-white">
+    <div className="min-h-screen bg-[#faf9f6] text-[#1c1917] selection:bg-[#991b1b] selection:text-white">
       
-      {/* Top Fixed Navbar */}
+      {/* 1. Top Fixed Navigation */}
       <Navbar onOpenCard={() => setCardModalOpen(true)} />
 
-      {/* Main Sections */}
+      {/* Main Flow: Exactly following Clint's requested structure */}
       <main>
-        {/* 1. Hero Section (No repetitive banner, natural editorial layout) */}
+        {/* Step 1: Hero Section with Voiceover Audio Player, Tagline & "Powered by" */}
         <Hero onOpenCard={() => setCardModalOpen(true)} />
 
-        {/* 2. The Problems / Struggles directly from infos.txt */}
+        {/* Step 2: Under the Tagline - Problems / Pain Points: "Ladies, do you identify with any of these?" */}
         <PainPoints />
 
-        {/* 3. The Science & Glyoxylic Formula Breakdown */}
-        <ScienceProcess />
+        {/* Step 3: Testimonials, Video Proof & Transformations (Including new assets & Sarai) */}
+        <TransformationsAndReviews onSelectImage={(src) => setPreviewImage(src)} />
 
-        {/* 4. Client WhatsApp Requirement: Kids and Wash-n-Go Headline Section */}
-        <KidsWashGo onSelectImage={(src) => setPreviewImage(src)} />
+        {/* Step 4: Quick / Simple Hair Consultation Questionnaire */}
+        <Questionnaire />
 
-        {/* 5. Complete 18-Photo Portfolio Showcase (Includes the 8 split photos as real hairstyles!) */}
-        <PortfolioShowcase onSelectImage={(src) => setPreviewImage(src)} />
+        {/* Step 5: What can you expect after your "Treatment!!" */}
+        <TreatmentExpectations />
 
-        {/* 6. Video Proof (Adia's Video Review & Salon Blowout Video) */}
-        <VideoShowcase />
-
-        {/* 7. Client Reviews & Authentic WhatsApp Text Receipts */}
-        <TestimonialsWall 
-          onSelectImage={(src) => setPreviewImage(src)} 
-          onPlayVideo={handlePlayVideo} 
-        />
-
-        {/* 8. Notebook Vision & Brand Identity Breakdown */}
-        <NotebookStory onSelectImage={(src) => setPreviewImage(src)} />
-
-        {/* 9. Booking Section (Form + WhatsApp + Direct Phone Call) */}
+        {/* Step 6: Booking CTA & Direct Specialist Contact */}
         <BookingCTA onOpenCard={() => setCardModalOpen(true)} />
 
-        {/* 10. Frequently Asked Questions */}
+        {/* Step 7: Clear & Honest FAQs */}
         <FAQ />
       </main>
 
@@ -93,13 +71,13 @@ export default function App() {
       {/* Persistent Mobile Bottom Action Bar */}
       <FloatingBar onOpenCard={() => setCardModalOpen(true)} />
 
-      {/* Digital Business Card Modal for Text / SMS Responses */}
+      {/* Digital Business Card Modal */}
       <DigitalBusinessCardModal 
         isOpen={cardModalOpen} 
         onClose={handleCloseCard} 
       />
 
-      {/* Lightbox Preview Modal for all photos & receipts */}
+      {/* Lightbox Preview Modal for Zooming Photos & Receipts */}
       <ImageModal 
         imageSrc={previewImage} 
         onClose={() => setPreviewImage(null)} 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { allPortfolioItems } from '../data/content';
-import { ZoomIn, Camera, Sparkles } from 'lucide-react';
+import { ZoomIn, Camera } from 'lucide-react';
 
 export default function PortfolioShowcase({ onSelectImage }) {
   const [filter, setFilter] = useState('All');

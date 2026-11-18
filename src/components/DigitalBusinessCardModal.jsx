@@ -49,7 +49,7 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
         <div className="px-6 -mt-8 relative z-10 flex items-end justify-between">
           <div className="px-3 py-2 rounded-2xl bg-[#0e0c0d] border border-[#d4af37]/40 shadow-xl flex items-center justify-center">
             <img 
-              src="/media/clint-logo-transparent.png" 
+              src="/media/clintportfolio-logo-light.png" 
               alt="Clint Portfolio" 
               className="h-10 w-auto object-contain"
             />
