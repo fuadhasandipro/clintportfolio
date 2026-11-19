@@ -28,7 +28,7 @@ export default function PainPoints() {
           {painPoints.map((item) => (
             <div
               key={item.number}
-              className="bg-[#faf9f6] border border-stone-200/90 rounded-2xl p-6 sm:p-7 hover:border-[#cda24f]/40 hover:shadow-md transition-all flex flex-col justify-between group"
+              className="bg-[#faf9f6] border border-stone-200/90 rounded-2xl p-6 sm:p-7 hover:border-[#cda24f]/40 hover:shadow-md transition-all flex flex-col justify-start group"
             >
               <div className="space-y-4">
                 {/* Number Badge & Tag */}
@@ -50,10 +50,6 @@ export default function PainPoints() {
                 <p className="text-stone-700 text-sm sm:text-base leading-relaxed">
                   {item.text}
                 </p>
-              </div>
-
-              <div className="pt-4 mt-4 border-t border-stone-200/60 flex items-center gap-1.5 text-xs font-semibold text-[#cda24f]">
-                <span>Common client experience</span>
               </div>
             </div>
           ))}

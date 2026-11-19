@@ -19,15 +19,18 @@ export default function BookingCTA({ onOpenCard }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const url = `https://wa.me/${siteConfig.whatsappNumber}?text=${generateWhatsAppMessage()}`;
+    window.open(url, '_blank');
     setSubmitted(true);
   };
 
   const generateWhatsAppMessage = () => {
-    const text = `Hi Clint! I'd like to book a consultation for your healthy hair treatment.
+    const text = `Hi Clint! I'd like to book a consultation and claim the $50 OFF special for the first 100 clients.
 Name: ${formData.name || 'Client'}
 Phone: ${formData.phone || 'Not provided'}
 Hair Texture: ${formData.hairType}
 Goal: ${formData.goal}
+Promo: $50 OFF First 100 Clients Special
 Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
     return encodeURIComponent(text);
   };
@@ -38,9 +41,14 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#cda24f]" />
-            Connect With Clint
+          <div className="inline-flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
+              <Sparkles className="w-3.5 h-3.5 text-[#cda24f]" />
+              Connect With Clint
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300">
+              🎁 $50 OFF First 100 Clients
+            </div>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#1c1917]">
@@ -48,7 +56,7 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
           </h2>
 
           <p className="text-stone-600 text-base sm:text-lg">
-            Have questions or ready to book? Clint McPherson personally consults with each client to ensure complete safety and results.
+            Have questions or ready to book? Clint McPherson personally consults with each client to ensure complete safety and results. <strong className="text-emerald-700 font-bold">Lock in $50 OFF when you schedule now.</strong>
           </p>
         </div>
 
@@ -171,15 +179,24 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-stone-900">
-                  Consultation Request Sent!
+                  Ready in WhatsApp!
                 </h3>
                 <p className="text-stone-600 text-sm max-w-md mx-auto">
-                  Thank you, {formData.name || 'valued client'}. Clint will contact you via text/phone to discuss your appointment.
+                  Thank you, {formData.name || 'valued client'}. Your consultation message was prepared for WhatsApp. If it didn't open automatically, tap below:
                 </p>
-                <div className="pt-4">
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a
+                    href={`https://wa.me/${siteConfig.whatsappNumber}?text=${generateWhatsAppMessage()}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    Open in WhatsApp
+                  </a>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="text-xs text-[#cda24f] font-semibold underline"
+                    className="text-xs text-[#cda24f] font-semibold underline px-3 py-2"
                   >
                     Send another inquiry
                   </button>
@@ -187,9 +204,14 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="font-serif text-xl font-bold text-stone-900 mb-2">
-                  Request an Appointment Consultation
-                </h3>
+                <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+                  <h3 className="font-serif text-xl font-bold text-stone-900">
+                    Request an Appointment Consultation
+                  </h3>
+                  <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-300">
+                    $50 OFF Applied
+                  </span>
+                </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-stone-700 mb-1">Your Full Name *</label>
@@ -269,23 +291,14 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
                   />
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full sm:flex-1 py-3.5 bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 font-bold text-sm rounded-xl shadow-sm transition-all"
+                    className="w-full py-4 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm sm:text-base rounded-xl flex items-center justify-center gap-2.5 shadow-md transition-all cursor-pointer"
                   >
-                    Submit Consultation Request
+                    <MessageCircle className="w-5 h-5" />
+                    <span>Send Consultation Request via WhatsApp</span>
                   </button>
-
-                  <a
-                    href={`https://wa.me/${siteConfig.whatsappNumber}?text=${generateWhatsAppMessage()}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-5 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Book on WhatsApp
-                  </a>
                 </div>
               </form>
             )}

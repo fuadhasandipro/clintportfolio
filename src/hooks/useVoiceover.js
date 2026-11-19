@@ -120,8 +120,8 @@ export function useVoiceover() {
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
 
-    // List of trusted user gesture events that unlock audio in iOS and Android
-    const gestureEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
+    // List of interaction events that unlock full unmuted audio
+    const gestureEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'scroll', 'wheel'];
 
     const removeGestureListeners = () => {
       gestureEvents.forEach((evt) => {
@@ -131,10 +131,14 @@ export function useVoiceover() {
     };
 
     const handleFirstInteraction = () => {
-      if (audioRef.current && audioRef.current.paused) {
-        audioRef.current.muted = false;
-        audioRef.current.volume = 1;
-        const p = audioRef.current.play();
+      const el = audioRef.current;
+      if (!el) return;
+
+      el.muted = false;
+      el.volume = 1;
+
+      if (el.paused) {
+        const p = el.play();
         if (p !== undefined) {
           p.then(() => {
             setIsPlaying(true);
@@ -142,10 +146,12 @@ export function useVoiceover() {
             removeGestureListeners();
           }).catch((e) => {
             console.log('Interaction play retry:', e);
-            // Keep listeners if this event didn't fulfill activation
           });
         }
       } else {
+        // Audio was already playing muted from page load! Unmute it instantly
+        setIsPlaying(true);
+        setWaitingForGesture(false);
         removeGestureListeners();
       }
     };
@@ -158,20 +164,39 @@ export function useVoiceover() {
 
     // Attempt direct autoplay immediately on page load
     const tryAutoplay = () => {
-      if (!audioRef.current) return;
-      audioRef.current.muted = false;
-      audioRef.current.volume = 1;
-      const playPromise = audioRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise
+      const el = audioRef.current;
+      if (!el) return;
+
+      // First attempt: Unmuted audio play
+      el.muted = false;
+      el.volume = 1;
+      const unmutedPromise = el.play();
+
+      if (unmutedPromise !== undefined) {
+        unmutedPromise
           .then(() => {
             setIsPlaying(true);
             setWaitingForGesture(false);
             removeGestureListeners();
           })
-          .catch((err) => {
-            console.log('Direct autoplay blocked by browser policy; waiting for user gesture:', err);
-            setWaitingForGesture(true);
+          .catch(() => {
+            // Browser blocked unmuted autoplay.
+            // Technique used by TikTok/Instagram/YouTube:
+            // Start playing immediately with muted=true (guaranteed 100% permitted by all browsers)
+            el.muted = true;
+            const mutedPromise = el.play();
+            if (mutedPromise !== undefined) {
+              mutedPromise
+                .then(() => {
+                  setIsPlaying(true);
+                  // Audio is now rolling automatically on page load!
+                  // We unmute as soon as the user touches, scrolls, or moves mouse
+                  setWaitingForGesture(true);
+                })
+                .catch(() => {
+                  setWaitingForGesture(true);
+                });
+            }
           });
       }
     };

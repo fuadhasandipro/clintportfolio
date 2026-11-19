@@ -16,11 +16,19 @@ export default function Hero({ onOpenCard: _onOpenCard }) {
         <div className="max-w-4xl mx-auto text-center space-y-8">
 
           {/* Tagline Kicker from Handwritten Note */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#cda24f]/10 border border-[#cda24f]/35 shadow-xs">
-            <Sparkles className="w-5 h-5 text-[#cda24f]" />
-            <span className="font-serif italic text-base sm:text-lg md:text-xl font-bold tracking-wide text-stone-900">
-              The Revolution in Black Haircare is here
-            </span>
+          <div className="inline-flex flex-col sm:flex-row items-center gap-2">
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#cda24f]/10 border border-[#cda24f]/35 shadow-xs">
+              <Sparkles className="w-5 h-5 text-[#cda24f]" />
+              <span className="font-serif italic text-base sm:text-lg md:text-xl font-bold tracking-wide text-stone-900">
+                The Revolution in Black Haircare is here
+              </span>
+            </div>
+            <a 
+              href="#booking"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition-all animate-bounce"
+            >
+              <span>🎉 Limited Offer: $50 OFF for First 100 Clients</span>
+            </a>
           </div>
 
           {/* Main Tagline: Handwritten & Changes.txt Exact Phrasing */}

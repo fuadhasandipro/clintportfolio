@@ -16,8 +16,7 @@ export default function Navbar({ onOpenCard }) {
 
   const navLinks = [
     { name: 'The Struggles', href: '#struggles' },
-    { name: 'Transformations', href: '#transformations' },
-    { name: 'Testimonials', href: '#testimonials' },
+    { name: 'Transformations & Proof', href: '#transformations' },
     { name: 'Questionnaire', href: '#questionnaire' },
     { name: 'What to Expect', href: '#expectations' },
     { name: 'FAQ', href: '#faq' },
@@ -33,8 +32,17 @@ export default function Navbar({ onOpenCard }) {
             <span className="font-medium text-stone-200">
               100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC
             </span>
+            <span className="hidden md:inline-flex items-center gap-1 ml-2 px-2 py-0.5 rounded-full bg-[#cda24f] text-stone-950 font-bold text-[10px] tracking-wide">
+              🎉 $50 OFF First 100 Clients
+            </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold">
+            <a
+              href="#booking"
+              className="text-[#cda24f] hover:underline md:hidden font-bold"
+            >
+              $50 OFF Special
+            </a>
             <a
               href={`tel:${siteConfig.phoneRaw}`}
               className="text-[#f5f5f4] hover:text-[#cda24f] transition-colors flex items-center gap-1"
@@ -44,7 +52,7 @@ export default function Navbar({ onOpenCard }) {
             </a>
             <span className="text-stone-600 hidden sm:inline">|</span>
             <a
-              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Clint,%20I'd%20like%20to%20learn%20more%20about%20your%20Keratin%20Treatment`}
+              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Clint,%20I'd%20like%20to%20claim%20the%20$50%20OFF%20discount%20for%20first%20100%20customers`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#cda24f] hover:text-white transition-colors flex items-center gap-1"

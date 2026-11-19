@@ -3,7 +3,6 @@ import {
   ClipboardList,
   CheckCircle2,
   MessageCircle,
-  Send,
   Phone
 } from 'lucide-react';
 import { siteConfig } from '../data/content';
@@ -57,11 +56,12 @@ export default function Questionnaire() {
     const strugglesText = struggles.length > 0 ? struggles.join(', ') : 'None selected';
     const servicesText = services.length > 0 ? services.join(', ') : 'None selected';
 
-    return `Hello Clint! I completed your Hair Questionnaire on your website:
+    return `Hello Clint! I completed your Hair Questionnaire on your website and would like to claim the $50 OFF discount for the first 100 clients:
 *Name:* ${name || 'Prospective Client'}
 *Phone:* ${phone || 'Not provided'}
 *Email:* ${email || 'Not provided'}
 *Location:* ${city || 'Not specified'}
+*Promo:* $50 OFF First 100 Customers Special
 
 *1. My Hair Struggles:*
 ${strugglesText}${customStruggle ? ` (Also: ${customStruggle})` : ''}
@@ -80,20 +80,20 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
     setSubmitted(true);
   };
 
-  const handleSubmitOnline = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
   return (
     <section id="questionnaire" className="py-20 bg-white text-[#1c1917] border-b border-stone-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
         <div className="text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
-            <ClipboardList className="w-3.5 h-3.5 text-[#cda24f]" />
-            Quick Consultation Questionnaire
+          <div className="inline-flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
+              <ClipboardList className="w-3.5 h-3.5 text-[#cda24f]" />
+              Quick Consultation Questionnaire
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300">
+              🎉 $50 OFF First 100 Customers Special
+            </div>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1c1917]">
@@ -101,7 +101,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
           </h2>
 
           <p className="text-stone-600 text-base max-w-2xl mx-auto">
-            Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals.
+            Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals — <strong className="text-emerald-700 font-bold">and claim your $50 OFF discount.</strong>
           </p>
         </div>
 
@@ -171,8 +171,8 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                       key={i}
                       onClick={() => toggleStruggle(opt)}
                       className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${isChecked
-                          ? 'bg-amber-50/80 border-[#cda24f] text-amber-950 font-medium shadow-2xs'
-                          : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
+                        ? 'bg-amber-50/80 border-[#cda24f] text-amber-950 font-medium shadow-2xs'
+                        : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
                         }`}
                     >
                       <input
@@ -220,8 +220,8 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                       key={i}
                       onClick={() => toggleService(opt)}
                       className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${isChecked
-                          ? 'bg-amber-50/80 border-[#cda24f] text-amber-900 font-medium shadow-2xs'
-                          : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
+                        ? 'bg-amber-50/80 border-[#cda24f] text-amber-900 font-medium shadow-2xs'
+                        : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
                         }`}
                     >
                       <input
@@ -335,15 +335,6 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Submit Questionnaire via WhatsApp</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleSubmitOnline}
-                className="w-full sm:w-auto px-6 py-3.5 bg-[#1c1917] hover:bg-stone-800 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Send className="w-4 h-4 text-[#cda24f]" />
-                <span>Submit Online</span>
               </button>
             </div>
 
