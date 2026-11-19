@@ -9,7 +9,7 @@ TEL;TYPE=CELL,VOICE,pref:+12025671190
 EMAIL;TYPE=WORK,INTERNET:clintportfolio@gmail.com
 EMAIL;TYPE=HOME,INTERNET:clintportfolio@yahoo.com
 URL:https://ctosy.com
-NOTE:One Treatment + Black Women's Hair Will Never Be The Same Again. Formaldehyde-Free Keratin Transformation Specialist.
+NOTE:One Treatment & Black Women's Hair Will Never Be The Same Again. Formaldehyde-Free Keratin Transformation Specialist.
 ADR;TYPE=WORK:;;Washington;DC;;;USA
 X-SOCIALPROFILE;type=instagram:https://instagram.com/ctosy_3h
 X-SOCIALPROFILE;type=tiktok:https://www.tiktok.com/@ctosy3h
@@ -29,8 +29,8 @@ END:VCARD`;
 export function shareDigitalCard() {
   const shareData = {
     title: "Clint Portfolio | Digital Business Card",
-    text: "Clint McPherson — Master Healthy Hair Specialist. One Treatment + Black Women's Hair Will Never Be The Same Again. Call/Text: (202) 567-1190",
-    url: window.location.href.split('#')[0] + '#card'
+    text: "Clint McPherson — Master Healthy Hair Specialist. One Treatment & Black Women's Hair Will Never Be The Same Again. Call/Text: (202) 567-1190",
+    url: typeof window !== 'undefined' ? (window.location.origin || window.location.href.split('#')[0].split('?')[0]) : 'https://ctosy.com'
   };
 
   if (navigator.share) {

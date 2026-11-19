@@ -47,6 +47,7 @@ export default function App() {
         src="/media/tagline-voice.mp3" 
         preload="auto"
         autoPlay
+        playsInline
       />
 
       {/* 1. Top Fixed Navigation */}
@@ -85,6 +86,7 @@ export default function App() {
       {/* Floating Audio Play/Pause Button on Bottom Right */}
       <FloatingAudioButton
         isPlaying={voiceover.isPlaying}
+        waitingForGesture={voiceover.waitingForGesture}
         togglePlay={voiceover.togglePlay}
         handleReset={voiceover.handleReset}
         currentTime={voiceover.currentTime}

@@ -13,9 +13,10 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
+  const homepageUrl = typeof window !== 'undefined' ? (window.location.origin || window.location.href.split('#')[0].split('?')[0]) : 'https://ctosy.com';
+
   const handleCopyLink = () => {
-    const url = window.location.href.split('#')[0] + '#card';
-    navigator.clipboard.writeText(url);
+    navigator.clipboard.writeText(homepageUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
@@ -71,15 +72,15 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
           {showQR ? (
             <div className="p-6 rounded-2xl bg-black border border-[#e5c07b]/30 text-center flex flex-col items-center justify-center mb-4 animate-in fade-in">
               <div className="w-44 h-44 bg-white p-3 rounded-2xl shadow-xl flex items-center justify-center">
-                {/* Clean inline SVG QR code simulation or scannable API */}
+                {/* QR code leading directly to homepage URL */}
                 <img 
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(window.location.href.split('#')[0] + '#card')}`} 
-                  alt="Scan to open Clint's Digital Card" 
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(homepageUrl)}`} 
+                  alt="Scan to visit homepage" 
                   className="w-full h-full object-contain"
                 />
               </div>
               <p className="text-xs text-[#e5c07b] font-medium mt-3">
-                Scan with any smartphone camera to open card
+                Scan with any smartphone camera to visit homepage
               </p>
             </div>
           ) : (
@@ -184,7 +185,7 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
               ) : (
                 <>
                   <ExternalLink className="w-3.5 h-3.5 text-[#e5c07b]" />
-                  <span>Copy Card Link</span>
+                  <span>Copy Website Link</span>
                 </>
               )}
             </button>
