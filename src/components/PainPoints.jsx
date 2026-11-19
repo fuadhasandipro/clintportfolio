@@ -6,11 +6,11 @@ export default function PainPoints() {
   return (
     <section id="struggles" className="py-20 bg-white text-[#1c1917] border-b border-stone-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header - Exact phrasing from Clint */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-bold uppercase tracking-wider">
-            <HelpCircle className="w-3.5 h-3.5 text-[#991b1b]" />
+            <HelpCircle className="w-3.5 h-3.5 text-[#cda24f]" />
             Real Struggles We Face Daily
           </div>
 
@@ -28,12 +28,12 @@ export default function PainPoints() {
           {painPoints.map((item) => (
             <div
               key={item.number}
-              className="bg-[#faf9f6] border border-stone-200/90 rounded-2xl p-6 sm:p-7 hover:border-[#991b1b]/40 hover:shadow-md transition-all flex flex-col justify-between group"
+              className="bg-[#faf9f6] border border-stone-200/90 rounded-2xl p-6 sm:p-7 hover:border-[#cda24f]/40 hover:shadow-md transition-all flex flex-col justify-between group"
             >
               <div className="space-y-4">
                 {/* Number Badge & Tag */}
                 <div className="flex items-center justify-between">
-                  <span className="w-10 h-10 rounded-xl bg-white border border-stone-200 text-[#991b1b] font-serif font-black text-lg flex items-center justify-center shadow-2xs group-hover:bg-[#991b1b] group-hover:text-white transition-colors">
+                  <span className="w-10 h-10 rounded-xl bg-white border border-stone-200 text-[#cda24f] font-serif font-black text-lg flex items-center justify-center shadow-2xs group-hover:bg-[#cda24f] group-hover:text-stone-950 transition-colors">
                     {item.number}
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 bg-white/80 px-2.5 py-1 rounded-full border border-stone-200">
@@ -42,7 +42,7 @@ export default function PainPoints() {
                 </div>
 
                 {/* Subheading */}
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#991b1b] transition-colors leading-snug">
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#cda24f] transition-colors leading-snug">
                   {item.headline}
                 </h3>
 
@@ -52,7 +52,7 @@ export default function PainPoints() {
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-stone-200/60 flex items-center gap-1.5 text-xs font-semibold text-[#991b1b]">
+              <div className="pt-4 mt-4 border-t border-stone-200/60 flex items-center gap-1.5 text-xs font-semibold text-[#cda24f]">
                 <span>Common client experience</span>
               </div>
             </div>
@@ -61,10 +61,10 @@ export default function PainPoints() {
 
         {/* Bridge Box - Exact phrasing from changes.txt lines 26-27 */}
         <div className="mt-16 max-w-4xl mx-auto bg-stone-900 text-white rounded-2xl p-8 sm:p-10 shadow-lg text-center space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#c99738]/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#cda24f]/10 rounded-full blur-2xl pointer-events-none"></div>
 
           <div className="space-y-3 relative z-10">
-            <p className="text-lg sm:text-xl font-serif italic text-[#c99738]">
+            <p className="text-lg sm:text-xl font-serif italic text-[#cda24f]">
               "{painPointsBridge.question1}"
             </p>
             <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-relaxed">
@@ -75,7 +75,7 @@ export default function PainPoints() {
           <div className="pt-2 relative z-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#transformations"
-              className="px-6 py-3 bg-[#991b1b] hover:bg-[#b91c1c] text-white font-bold text-sm sm:text-base rounded-xl transition-all shadow-md inline-flex items-center gap-2"
+              className="px-6 py-3 bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 font-bold text-sm sm:text-base rounded-xl transition-all shadow-md inline-flex items-center gap-2"
             >
               <span>See Real Testimonies & Video Proof</span>
               <ArrowRight className="w-4 h-4" />

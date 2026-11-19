@@ -2,8 +2,9 @@
 
 @layer base {
   :root {
-    --color-ruby: #991b1b;
-    --color-gold: #c99738;
+    --color-ruby: #cda24f;
+    --color-gold: #cda24f;
+    --color-primary: #cda24f;
     --color-dark: #1c1917;
     --color-light-bg: #faf9f6;
   }
@@ -36,5 +37,5 @@
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #991b1b;
+  background: #cda24f;
 }

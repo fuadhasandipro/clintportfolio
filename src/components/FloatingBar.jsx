@@ -12,7 +12,7 @@ export default function FloatingBar({ onOpenCard }) {
           href={`tel:${siteConfig.phoneRaw}`}
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-[10px] font-bold"
         >
-          <Phone className="w-4 h-4 mb-0.5 text-[#991b1b]" />
+          <Phone className="w-4 h-4 mb-0.5 text-[#cda24f]" />
           <span>Call</span>
         </a>
 
@@ -32,14 +32,14 @@ export default function FloatingBar({ onOpenCard }) {
           onClick={onOpenCard}
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-[10px] font-bold cursor-pointer"
         >
-          <CreditCard className="w-4 h-4 mb-0.5 text-[#c99738]" />
+          <CreditCard className="w-4 h-4 mb-0.5 text-[#cda24f]" />
           <span>Card</span>
         </button>
 
         {/* Questionnaire */}
         <a
           href="#questionnaire"
-          className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-[#991b1b] text-white text-[10px] font-bold shadow-xs"
+          className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 text-[10px] font-bold shadow-xs"
         >
           <ClipboardList className="w-4 h-4 mb-0.5" />
           <span>Consult</span>

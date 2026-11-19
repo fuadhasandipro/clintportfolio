@@ -29,25 +29,25 @@ export default function Navbar({ onOpenCard }) {
       <div className="bg-[#1c1917] text-[#f5f5f4] text-xs py-2 px-4 border-b border-black/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#c99738] animate-pulse"></span>
+            <span className="inline-block w-2 h-2 rounded-full bg-[#cda24f] animate-pulse"></span>
             <span className="font-medium text-stone-200">
               100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold">
-            <a 
-              href={`tel:${siteConfig.phoneRaw}`} 
-              className="text-[#f5f5f4] hover:text-[#c99738] transition-colors flex items-center gap-1"
+            <a
+              href={`tel:${siteConfig.phoneRaw}`}
+              className="text-[#f5f5f4] hover:text-[#cda24f] transition-colors flex items-center gap-1"
             >
-              <Phone className="w-3.5 h-3.5 text-[#c99738]" />
+              <Phone className="w-3.5 h-3.5 text-[#cda24f]" />
               <span>Call: {siteConfig.phone}</span>
             </a>
             <span className="text-stone-600 hidden sm:inline">|</span>
-            <a 
-              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Clint,%20I'd%20like%20to%20learn%20more%20about%20your%20Keratin%20Treatment`} 
-              target="_blank" 
+            <a
+              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Clint,%20I'd%20like%20to%20learn%20more%20about%20your%20Keratin%20Treatment`}
+              target="_blank"
               rel="noopener noreferrer"
-              className="text-[#c99738] hover:text-white transition-colors flex items-center gap-1"
+              className="text-[#cda24f] hover:text-white transition-colors flex items-center gap-1"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
@@ -57,29 +57,28 @@ export default function Navbar({ onOpenCard }) {
       </div>
 
       {/* Main Navbar */}
-      <nav className={`transition-all duration-300 px-4 sm:px-6 lg:px-8 ${
-        scrolled 
-          ? 'bg-white/95 backdrop-blur-md py-2 shadow-md border-b border-stone-200' 
-          : 'bg-white/90 backdrop-blur-sm py-2.5 sm:py-3 border-b border-stone-100'
-      }`}>
+      <nav className={`transition-all duration-300 px-4 sm:px-6 lg:px-8 ${scrolled
+        ? 'bg-white/95 backdrop-blur-md py-2 shadow-md border-b border-stone-200'
+        : 'bg-white/90 backdrop-blur-sm py-2.5 sm:py-3 border-b border-stone-100'
+        }`}>
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          
+
           {/* Official Transparent Logo */}
           <a href="#" className="flex items-center group relative -top-1 sm:-top-1.5 py-0.5">
-            <img 
-              src="/media/clintportfolio-logo.png" 
-              alt="Clint Portfolio" 
-              className="h-12 sm:h-16 lg:h-18 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-2xs"
+            <img
+              src="/media/clint-logo-transparent.png"
+              alt="Clint Portfolio"
+              className="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-2xs"
             />
           </a>
 
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700">
             {navLinks.map((link) => (
-              <a 
-                key={link.name} 
+              <a
+                key={link.name}
                 href={link.href}
-                className="hover:text-[#991b1b] transition-colors relative py-1"
+                className="hover:text-[#cda24f] transition-colors relative py-1"
               >
                 {link.name}
               </a>
@@ -93,19 +92,19 @@ export default function Navbar({ onOpenCard }) {
               className="px-3 py-2 text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-lg transition-colors flex items-center gap-1.5 border border-stone-200"
               title="View Clint's Digital Business Card"
             >
-              <CreditCard className="w-3.5 h-3.5 text-[#991b1b]" />
+              <CreditCard className="w-3.5 h-3.5 text-[#cda24f]" />
               <span>Digital Card</span>
             </button>
             <a
               href="#questionnaire"
-              className="px-4 py-2 text-xs font-bold text-white bg-[#991b1b] hover:bg-[#7f1d1d] rounded-lg shadow-sm transition-colors"
+              className="px-4 py-2 text-xs font-bold text-stone-950 bg-[#cda24f] hover:bg-[#b88f3e] rounded-lg shadow-sm transition-colors"
             >
               Take Questionnaire
             </a>
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
+          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 text-stone-700 hover:text-black rounded-lg"
             aria-label="Toggle menu"
@@ -124,7 +123,7 @@ export default function Navbar({ onOpenCard }) {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-stone-800 hover:text-[#991b1b] font-medium py-1 text-base border-b border-stone-100"
+                className="text-stone-800 hover:text-[#cda24f] font-medium py-1 text-base border-b border-stone-100"
               >
                 {link.name}
               </a>
@@ -135,7 +134,7 @@ export default function Navbar({ onOpenCard }) {
             <a
               href="#questionnaire"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 bg-[#991b1b] text-white font-bold text-sm rounded-lg"
+              className="w-full text-center py-2.5 bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 font-bold text-sm rounded-lg"
             >
               Start Hair Questionnaire
             </a>
@@ -144,7 +143,7 @@ export default function Navbar({ onOpenCard }) {
                 href={`tel:${siteConfig.phoneRaw}`}
                 className="py-2.5 text-center bg-stone-100 text-stone-900 font-semibold text-xs rounded-lg border border-stone-200 flex items-center justify-center gap-1.5"
               >
-                <Phone className="w-3.5 h-3.5 text-[#991b1b]" />
+                <Phone className="w-3.5 h-3.5 text-[#cda24f]" />
                 Call Clint
               </a>
               <button
@@ -154,7 +153,7 @@ export default function Navbar({ onOpenCard }) {
                 }}
                 className="py-2.5 text-center bg-stone-100 text-stone-900 font-semibold text-xs rounded-lg border border-stone-200 flex items-center justify-center gap-1.5"
               >
-                <CreditCard className="w-3.5 h-3.5 text-[#c99738]" />
+                <CreditCard className="w-3.5 h-3.5 text-[#cda24f]" />
                 Digital Card
               </button>
             </div>

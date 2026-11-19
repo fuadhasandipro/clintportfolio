@@ -21,8 +21,8 @@ export default function Footer({ onOpenCard }) {
               />
             </div>
 
-            <p className="font-serif italic text-base text-[#c99738]">
-              "One Treatment + Black Women, Your Hair will never be the same again."
+            <p className="font-serif italic text-base text-[#cda24f]">
+              "One Treatment & Black Women, Your Hair will never be the same again."
             </p>
 
             <p className="text-xs text-stone-400 max-w-sm leading-relaxed">
@@ -33,9 +33,9 @@ export default function Footer({ onOpenCard }) {
             <div className="pt-2">
               <button
                 onClick={onOpenCard}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-800 border border-stone-700 text-stone-200 text-xs font-bold hover:bg-[#991b1b] hover:text-white transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-800 border border-stone-700 text-stone-200 text-xs font-bold hover:bg-[#cda24f] hover:text-stone-950 transition-all shadow-xs cursor-pointer"
               >
-                <CreditCard className="w-3.5 h-3.5 text-[#c99738]" />
+                <CreditCard className="w-3.5 h-3.5 text-[#cda24f]" />
                 <span>Save Clint's Digital Business Card</span>
               </button>
             </div>
@@ -78,7 +78,7 @@ export default function Footer({ onOpenCard }) {
               href={`tel:${siteConfig.phoneRaw}`} 
               className="flex items-center gap-3 text-stone-300 hover:text-white transition-colors"
             >
-              <Phone className="w-4 h-4 text-[#c99738] shrink-0" />
+              <Phone className="w-4 h-4 text-[#cda24f] shrink-0" />
               <span>Call / Text: {siteConfig.phone}</span>
             </a>
 
@@ -96,12 +96,12 @@ export default function Footer({ onOpenCard }) {
               href={`mailto:${siteConfig.email}`} 
               className="flex items-center gap-3 text-stone-300 hover:text-white transition-colors"
             >
-              <Mail className="w-4 h-4 text-[#c99738] shrink-0" />
+              <Mail className="w-4 h-4 text-[#cda24f] shrink-0" />
               <span>{siteConfig.email}</span>
             </a>
 
             <div className="flex items-start gap-3 text-stone-400">
-              <MapPin className="w-4 h-4 text-[#991b1b] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#cda24f] shrink-0 mt-0.5" />
               <span>{siteConfig.location} • Clients Travel Nationwide & From New York</span>
             </div>
 
@@ -113,7 +113,7 @@ export default function Footer({ onOpenCard }) {
                 rel="noopener noreferrer" 
                 className="text-stone-400 hover:text-white flex items-center gap-1.5"
               >
-                <InstagramIcon className="w-4 h-4 text-[#c99738]" />
+                <InstagramIcon className="w-4 h-4 text-[#cda24f]" />
                 <span>{siteConfig.instagramHandle}</span>
               </a>
               <a 
@@ -122,7 +122,7 @@ export default function Footer({ onOpenCard }) {
                 rel="noopener noreferrer" 
                 className="text-stone-400 hover:text-white flex items-center gap-1.5"
               >
-                <TikTokIcon className="w-4 h-4 text-[#991b1b]" />
+                <TikTokIcon className="w-4 h-4 text-[#cda24f]" />
                 <span>{siteConfig.tiktokHandle}</span>
               </a>
             </div>

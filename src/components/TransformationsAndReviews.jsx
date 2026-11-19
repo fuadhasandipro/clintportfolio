@@ -25,7 +25,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#991b1b] text-xs font-bold uppercase tracking-wider border border-stone-200">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#cda24f] text-xs font-bold uppercase tracking-wider border border-stone-200">
             <Sparkles className="w-3.5 h-3.5" />
             Client Proof & Transformations
           </div>
@@ -44,7 +44,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
               onClick={() => setActiveTab('newCases')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'newCases'
-                  ? 'bg-[#991b1b] text-white shadow-sm'
+                  ? 'bg-[#cda24f] text-stone-950 shadow-sm'
                   : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
               }`}
             >
@@ -54,7 +54,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
               onClick={() => setActiveTab('comparisons')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'comparisons'
-                  ? 'bg-[#991b1b] text-white shadow-sm'
+                  ? 'bg-[#cda24f] text-stone-950 shadow-sm'
                   : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
               }`}
             >
@@ -64,7 +64,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
               onClick={() => setActiveTab('sarai')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'sarai'
-                  ? 'bg-[#991b1b] text-white shadow-sm'
+                  ? 'bg-[#cda24f] text-stone-950 shadow-sm'
                   : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
               }`}
             >
@@ -74,7 +74,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
               onClick={() => setActiveTab('reviews')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'reviews'
-                  ? 'bg-[#991b1b] text-white shadow-sm'
+                  ? 'bg-[#cda24f] text-stone-950 shadow-sm'
                   : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50'
               }`}
             >
@@ -94,8 +94,8 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                 {/* Video Column */}
                 <div className="w-full lg:w-5/12 space-y-4">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 bg-[#991b1b]/10 text-[#991b1b] font-bold text-xs rounded-full flex items-center gap-1.5">
-                      <Video className="w-3.5 h-3.5" />
+                    <span className="px-2.5 py-1 bg-[#cda24f]/15 text-stone-900 font-bold text-xs rounded-full flex items-center gap-1.5 border border-[#cda24f]/30">
+                      <Video className="w-3.5 h-3.5 text-[#cda24f]" />
                       Live Video Proof
                     </span>
                     <span className="text-xs text-stone-500 font-medium">Recorded in Salon</span>
@@ -120,7 +120,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     />
                   </div>
                   <p className="text-xs text-stone-500 text-center flex items-center justify-center gap-1">
-                    <Play className="w-3 h-3 fill-current text-[#991b1b]" />
+                    <Play className="w-3 h-3 fill-current text-[#cda24f]" />
                     Press play above to watch live movement and silk finish.
                   </p>
                 </div>
@@ -130,14 +130,14 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="font-serif text-lg font-bold text-stone-900 flex items-center gap-1.5">
-                        <Camera className="w-4 h-4 text-[#991b1b]" />
+                        <Camera className="w-4 h-4 text-[#cda24f]" />
                         Multi-Angle Visual Progression
                       </h4>
                       <p className="text-xs text-stone-500">
                         Click any photo below to zoom in high-resolution
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-[#991b1b] bg-rose-50 px-2.5 py-1 rounded-full border border-rose-100">
+                    <span className="text-xs font-semibold text-[#cda24f] bg-amber-50/80 px-2.5 py-1 rounded-full border border-[#cda24f]/30">
                       4 Angles Captured
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     <span className="px-2.5 py-1 bg-stone-100 text-stone-700 font-bold text-xs rounded-full border border-stone-200">
                       Case 02 • Bouncy Voluminous Layers
                     </span>
-                    <span className="text-xs font-semibold text-[#c99738]">Zero Reversion</span>
+                    <span className="text-xs font-semibold text-[#cda24f]">Zero Reversion</span>
                   </div>
 
                   <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
@@ -193,7 +193,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     {/* Live Video with exact video thumbnail poster */}
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#991b1b]">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#cda24f]">
                         <span className="flex items-center gap-1">
                           <Video className="w-3.5 h-3.5" /> Live Video Clip
                         </span>
@@ -215,7 +215,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between text-[11px] font-bold text-stone-700">
                         <span className="flex items-center gap-1">
-                          <Camera className="w-3.5 h-3.5 text-[#c99738]" /> Final Result • Still Photo
+                          <Camera className="w-3.5 h-3.5 text-[#cda24f]" /> Final Result • Still Photo
                         </span>
                         <span className="text-stone-400 font-normal">Tap to zoom</span>
                       </div>
@@ -247,7 +247,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     <span className="px-2.5 py-1 bg-stone-100 text-stone-700 font-bold text-xs rounded-full border border-stone-200">
                       Case 03 • Mirror Sheen & Straight Flow
                     </span>
-                    <span className="text-xs font-semibold text-[#991b1b]">Sealed Cuticle</span>
+                    <span className="text-xs font-semibold text-[#cda24f]">Sealed Cuticle</span>
                   </div>
 
                   <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
@@ -261,7 +261,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     {/* Live Video with exact video thumbnail poster */}
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#991b1b]">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#cda24f]">
                         <span className="flex items-center gap-1">
                           <Video className="w-3.5 h-3.5" /> Live Video Clip
                         </span>
@@ -283,7 +283,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between text-[11px] font-bold text-stone-700">
                         <span className="flex items-center gap-1">
-                          <Camera className="w-3.5 h-3.5 text-[#c99738]" /> Final Result • Still Photo
+                          <Camera className="w-3.5 h-3.5 text-[#cda24f]" /> Final Result • Still Photo
                         </span>
                         <span className="text-stone-400 font-normal">Tap to zoom</span>
                       </div>
@@ -314,7 +314,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
             <div className="bg-[#1c1917] text-white rounded-3xl p-6 sm:p-10 border border-stone-800 shadow-md">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div className="space-y-4">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#c99738] text-xs font-bold">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#cda24f] text-xs font-bold">
                     <Star className="w-3.5 h-3.5 fill-current" />
                     Adia's Live Video Review
                   </div>
@@ -328,7 +328,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     "{testimonials[0].quoteExtra}"
                   </p>
                   <div className="pt-2 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#991b1b] flex items-center justify-center font-serif font-bold text-white">
+                    <div className="w-10 h-10 rounded-full bg-[#cda24f] flex items-center justify-center font-serif font-bold text-stone-950">
                       A
                     </div>
                     <div>
@@ -359,8 +359,8 @@ export default function TransformationsAndReviews({ onSelectImage }) {
           <div className="space-y-8">
             <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm space-y-8">
               <div className="max-w-3xl space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#991b1b]/10 text-[#991b1b] text-xs font-bold uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
+                  <Sparkles className="w-3.5 h-3.5 text-[#cda24f]" />
                   Visual Case Studies • Shrinkage vs. Elongation Proof
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
@@ -377,7 +377,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                   <div 
                     key={item.id}
                     onClick={() => onSelectImage(item.image)}
-                    className="group bg-[#faf9f6] rounded-2xl border border-stone-200 overflow-hidden cursor-pointer hover:border-[#991b1b]/40 hover:shadow-lg transition-all flex flex-col justify-between"
+                    className="group bg-[#faf9f6] rounded-2xl border border-stone-200 overflow-hidden cursor-pointer hover:border-[#cda24f]/40 hover:shadow-lg transition-all flex flex-col justify-between"
                   >
                     {/* Widescreen 16:9 Presentation View: Completely uncropped with full text visible */}
                     <div className="relative aspect-16/9 bg-white border-b border-stone-200 overflow-hidden flex items-center justify-center p-1.5 sm:p-2">
@@ -396,7 +396,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     {/* Editorial Slide Notes */}
                     <div className="p-5 sm:p-6 space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#991b1b] bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-100">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#cda24f] bg-amber-50/80 px-2.5 py-0.5 rounded-full border border-[#cda24f]/30">
                           {item.highlight}
                         </span>
                         <span className="text-xs text-stone-400 flex items-center gap-1">
@@ -404,7 +404,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                         </span>
                       </div>
 
-                      <h4 className="font-serif font-bold text-base sm:text-lg text-stone-900 group-hover:text-[#991b1b] transition-colors leading-snug">
+                      <h4 className="font-serif font-bold text-base sm:text-lg text-stone-900 group-hover:text-[#cda24f] transition-colors leading-snug">
                         {item.title}
                       </h4>
 
@@ -423,8 +423,8 @@ export default function TransformationsAndReviews({ onSelectImage }) {
         {activeTab === 'sarai' && (
           <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm space-y-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#991b1b]/10 text-[#991b1b] text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
+                <Sparkles className="w-3.5 h-3.5 text-[#cda24f]" />
                 {saraiCaseStudy.badge}
               </div>
 
@@ -432,11 +432,11 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                 {saraiCaseStudy.headline}
               </h3>
 
-              <div className="bg-stone-50 border-l-4 border-[#991b1b] p-4 sm:p-5 rounded-r-xl">
+              <div className="bg-stone-50 border-l-4 border-[#cda24f] p-4 sm:p-5 rounded-r-xl">
                 <p className="font-serif text-base sm:text-lg text-stone-800 italic leading-relaxed">
                   "{saraiCaseStudy.description}"
                 </p>
-                <p className="text-xs font-bold text-[#991b1b] mt-2 uppercase tracking-wider">
+                <p className="text-xs font-bold text-[#cda24f] mt-2 uppercase tracking-wider">
                   — Clint McPherson's Client Note on Sarai
                 </p>
               </div>
@@ -448,7 +448,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                 <div
                   key={idx}
                   onClick={() => onSelectImage(item.src)}
-                  className="group bg-stone-50 border border-stone-200 rounded-2xl overflow-hidden hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+                  className="group bg-stone-50 border border-stone-200 rounded-2xl overflow-hidden hover:shadow-md transition-all cursor-pointer flex flex-col justify-between hover:border-[#cda24f]/40"
                 >
                   <div className="relative aspect-3/4 overflow-hidden bg-stone-100">
                     <img 
@@ -463,7 +463,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                   </div>
 
                   <div className="p-4 space-y-1">
-                    <h4 className="font-serif font-bold text-base text-stone-900 group-hover:text-[#991b1b] transition-colors">
+                    <h4 className="font-serif font-bold text-base text-stone-900 group-hover:text-[#cda24f] transition-colors">
                       {item.title}
                     </h4>
                     <p className="text-xs text-stone-600">
@@ -485,14 +485,14 @@ export default function TransformationsAndReviews({ onSelectImage }) {
               {testimonials.slice(1).map((testi, idx) => (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs hover:border-[#991b1b]/30 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                  className="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs hover:border-[#cda24f]/40 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#991b1b] bg-[#991b1b]/5 px-2.5 py-1 rounded-full border border-[#991b1b]/15">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#cda24f] bg-[#cda24f]/10 px-2.5 py-1 rounded-full border border-[#cda24f]/25">
                         {testi.badge}
                       </span>
-                      <div className="flex text-[#c99738]">
+                      <div className="flex text-[#cda24f]">
                         {[...Array(5)].map((_, i) => (
                           <Star key={i} className="w-3.5 h-3.5 fill-current" />
                         ))}
@@ -532,7 +532,7 @@ export default function TransformationsAndReviews({ onSelectImage }) {
                     Unedited feedback sent to Clint's phone after summer heat, intense workouts, and home washes.
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#991b1b] bg-[#991b1b]/5 px-3 py-1.5 rounded-full border border-[#991b1b]/20">
+                <span className="text-xs font-semibold text-[#cda24f] bg-[#cda24f]/10 px-3 py-1.5 rounded-full border border-[#cda24f]/25">
                   Direct WhatsApp Proof
                 </span>
               </div>

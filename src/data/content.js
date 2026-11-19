@@ -14,18 +14,18 @@ export const siteConfig = {
   tiktokHandle: "@ctosy3h",
   location: "Washington, DC / DMV Area",
   serviceNote: "Serving Washington, DC & the DMV • Clients Travel Nationwide & From New York",
-  
-  taglineKicker: "The Revolution in Black Haircare is here",
+
+  taglineKicker: "The Revolution in Black Haircare is here in",
   taglineBold: "One Treatment",
   taglineFocus1: "Black Women",
   taglineFocus2: "Your Hair",
   taglineClosing: "will never be the same again.",
-  
+
   poweredBy: "Powered by Glyoxylic Carbocysteine Technology + Keratin Protein, Abaco Neem Oil and multiple vitamins",
-  
+
   themeColors: {
-    primary: "#991b1b", // bold deep ruby red from handwritten notes
-    accent: "#c99738",  // warm honey gold
+    primary: "#cda24f", // Main gold theme color
+    accent: "#cda24f",  // Main gold theme color
     dark: "#18181b",    // deep charcoal text
     lightBg: "#faf9f6", // warm luxury ivory
     cardBg: "#ffffff",

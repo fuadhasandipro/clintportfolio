@@ -9,12 +9,15 @@ import BookingCTA from './components/BookingCTA';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import FloatingBar from './components/FloatingBar';
+import FloatingAudioButton from './components/FloatingAudioButton';
 import DigitalBusinessCardModal from './components/DigitalBusinessCardModal';
 import ImageModal from './components/ImageModal';
+import { useVoiceover } from './hooks/useVoiceover';
 
 export default function App() {
   const [cardModalOpen, setCardModalOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState(null);
+  const voiceover = useVoiceover();
 
   // Check URL hash for #card
   useEffect(() => {
@@ -36,14 +39,22 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] text-[#1c1917] selection:bg-[#991b1b] selection:text-white">
+    <div className="min-h-screen bg-[#faf9f6] text-[#1c1917] selection:bg-[#cda24f] selection:text-stone-950">
       
+      {/* Hidden Audio Element for Pre-Recorded Studio Voice with Autoplay on Load */}
+      <audio 
+        ref={voiceover.audioRef} 
+        src="/media/tagline-voice.mp3" 
+        preload="auto"
+        autoPlay
+      />
+
       {/* 1. Top Fixed Navigation */}
       <Navbar onOpenCard={() => setCardModalOpen(true)} />
 
       {/* Main Flow: Exactly following Clint's requested structure */}
       <main>
-        {/* Step 1: Hero Section with Voiceover Audio Player, Tagline & "Powered by" */}
+        {/* Step 1: Hero Section with Tagline & "Powered by" */}
         <Hero onOpenCard={() => setCardModalOpen(true)} />
 
         {/* Step 2: Under the Tagline - Problems / Pain Points: "Ladies, do you identify with any of these?" */}
@@ -70,6 +81,15 @@ export default function App() {
 
       {/* Persistent Mobile Bottom Action Bar */}
       <FloatingBar onOpenCard={() => setCardModalOpen(true)} />
+
+      {/* Floating Audio Play/Pause Button on Bottom Right */}
+      <FloatingAudioButton
+        isPlaying={voiceover.isPlaying}
+        togglePlay={voiceover.togglePlay}
+        handleReset={voiceover.handleReset}
+        currentTime={voiceover.currentTime}
+        duration={voiceover.duration}
+      />
 
       {/* Digital Business Card Modal */}
       <DigitalBusinessCardModal 

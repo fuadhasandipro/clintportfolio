@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { 
-  ClipboardList, 
-  CheckCircle2, 
-  MessageCircle, 
-  Send, 
+import {
+  ClipboardList,
+  CheckCircle2,
+  MessageCircle,
+  Send,
   Phone
 } from 'lucide-react';
 import { siteConfig } from '../data/content';
@@ -14,7 +14,7 @@ export default function Questionnaire() {
   const [services, setServices] = useState([]);
   const [customService, setCustomService] = useState('');
   const [lifestyleVision, setLifestyleVision] = useState('');
-  
+
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -42,13 +42,13 @@ export default function Questionnaire() {
   ];
 
   const toggleStruggle = (item) => {
-    setStruggles(prev => 
+    setStruggles(prev =>
       prev.includes(item) ? prev.filter(s => s !== item) : [...prev, item]
     );
   };
 
   const toggleService = (item) => {
-    setServices(prev => 
+    setServices(prev =>
       prev.includes(item) ? prev.filter(s => s !== item) : [...prev, item]
     );
   };
@@ -56,7 +56,7 @@ export default function Questionnaire() {
   const generateWhatsAppMessage = () => {
     const strugglesText = struggles.length > 0 ? struggles.join(', ') : 'None selected';
     const servicesText = services.length > 0 ? services.join(', ') : 'None selected';
-    
+
     return `Hello Clint! I completed your Hair Questionnaire on your website:
 *Name:* ${name || 'Prospective Client'}
 *Phone:* ${phone || 'Not provided'}
@@ -88,11 +88,11 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
   return (
     <section id="questionnaire" className="py-20 bg-white text-[#1c1917] border-b border-stone-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#991b1b]/10 text-[#991b1b] text-xs font-bold uppercase tracking-wider">
-            <ClipboardList className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
+            <ClipboardList className="w-3.5 h-3.5 text-[#cda24f]" />
             Quick Consultation Questionnaire
           </div>
 
@@ -134,7 +134,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                 href={`tel:${siteConfig.phoneRaw}`}
                 className="w-full sm:w-auto px-6 py-3.5 bg-[#1c1917] hover:bg-stone-800 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-[#c99738]" />
+                <Phone className="w-4 h-4 text-[#cda24f]" />
                 Call Clint: {siteConfig.phone}
               </a>
             </div>
@@ -148,11 +148,11 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
           </div>
         ) : (
           <form onSubmit={handleSubmitWhatsApp} className="bg-[#faf9f6] border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-10">
-            
+
             {/* Question 1: What are your Hair struggles? */}
             <div className="space-y-4">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-[#991b1b] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#cda24f] text-stone-950 font-serif font-bold text-sm flex items-center justify-center shrink-0">
                   1
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
@@ -170,17 +170,16 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                     <div
                       key={i}
                       onClick={() => toggleStruggle(opt)}
-                      className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${
-                        isChecked
-                          ? 'bg-rose-50/80 border-[#991b1b] text-[#991b1b] font-medium shadow-2xs'
+                      className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${isChecked
+                          ? 'bg-amber-50/80 border-[#cda24f] text-amber-950 font-medium shadow-2xs'
                           : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
-                      }`}
+                        }`}
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
-                        onChange={() => {}}
-                        className="mt-0.5 accent-[#991b1b] shrink-0"
+                        onChange={() => { }}
+                        className="mt-0.5 accent-[#cda24f] shrink-0"
                       />
                       <span>{opt}</span>
                     </div>
@@ -194,7 +193,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                   placeholder="Other struggles (optional)..."
                   value={customStruggle}
                   onChange={(e) => setCustomStruggle(e.target.value)}
-                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#991b1b]"
+                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#cda24f]"
                 />
               </div>
             </div>
@@ -202,7 +201,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
             {/* Question 2: What services do you currently and consistently do to your Hair? */}
             <div className="space-y-4 pt-6 border-t border-stone-200/80">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-[#991b1b] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#cda24f] text-stone-950 font-serif font-bold text-sm flex items-center justify-center shrink-0">
                   2
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
@@ -220,17 +219,16 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                     <div
                       key={i}
                       onClick={() => toggleService(opt)}
-                      className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${
-                        isChecked
-                          ? 'bg-amber-50/80 border-[#c99738] text-amber-900 font-medium shadow-2xs'
+                      className={`p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all flex items-start gap-3 select-none ${isChecked
+                          ? 'bg-amber-50/80 border-[#cda24f] text-amber-900 font-medium shadow-2xs'
                           : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
-                      }`}
+                        }`}
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
-                        onChange={() => {}}
-                        className="mt-0.5 accent-[#c99738] shrink-0"
+                        onChange={() => { }}
+                        className="mt-0.5 accent-[#cda24f] shrink-0"
                       />
                       <span>{opt}</span>
                     </div>
@@ -244,7 +242,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                   placeholder="Other services you currently do..."
                   value={customService}
                   onChange={(e) => setCustomService(e.target.value)}
-                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#991b1b]"
+                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#cda24f]"
                 />
               </div>
             </div>
@@ -252,7 +250,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
             {/* Question 3: If you had to fit your Perfect Hair, into your lifestyle, what would that be and look like? */}
             <div className="space-y-4 pt-6 border-t border-stone-200/80">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-[#991b1b] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#cda24f] text-stone-950 font-serif font-bold text-sm flex items-center justify-center shrink-0">
                   3
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
@@ -269,7 +267,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                   placeholder="e.g., I want to exercise 4 days a week, wash my hair in 30 minutes without crying or heavy creams, and rock defined curls or silky straight styles without summer frizz..."
                   value={lifestyleVision}
                   onChange={(e) => setLifestyleVision(e.target.value)}
-                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl p-4 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#991b1b] leading-relaxed"
+                  className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl p-4 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#cda24f] leading-relaxed"
                 />
               </div>
             </div>
@@ -289,7 +287,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                     placeholder="e.g. Maya Johnson"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
                   />
                 </div>
 
@@ -301,7 +299,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                     placeholder="(202) 555-0199"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
                   />
                 </div>
 
@@ -312,7 +310,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                     placeholder="maya@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
                   />
                 </div>
 
@@ -323,7 +321,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                     placeholder="e.g. Washington, DC / New York"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#991b1b]"
+                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
                   />
                 </div>
               </div>
@@ -344,7 +342,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                 onClick={handleSubmitOnline}
                 className="w-full sm:w-auto px-6 py-3.5 bg-[#1c1917] hover:bg-stone-800 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Send className="w-4 h-4 text-[#c99738]" />
+                <Send className="w-4 h-4 text-[#cda24f]" />
                 <span>Submit Online</span>
               </button>
             </div>

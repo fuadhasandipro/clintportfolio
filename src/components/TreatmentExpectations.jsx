@@ -9,7 +9,7 @@ export default function TreatmentExpectations() {
         
         {/* Header - Exact Clint Phrasing */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#991b1b] text-xs font-bold uppercase tracking-wider border border-stone-200">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#cda24f] text-xs font-bold uppercase tracking-wider border border-stone-200">
             <Sparkles className="w-3.5 h-3.5" />
             Your Transformation Journey
           </div>
@@ -28,20 +28,20 @@ export default function TreatmentExpectations() {
           {treatmentExpectations.map((item) => (
             <div
               key={item.number}
-              className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs hover:border-[#991b1b]/30 hover:shadow-md transition-all flex flex-col md:flex-row items-start gap-6 group"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs hover:border-[#cda24f]/40 hover:shadow-md transition-all flex flex-col md:flex-row items-start gap-6 group"
             >
               {/* Number Badge */}
-              <div className="w-12 h-12 rounded-2xl bg-stone-100 text-[#991b1b] font-serif font-black text-xl flex items-center justify-center shrink-0 border border-stone-200 group-hover:bg-[#991b1b] group-hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-2xl bg-stone-100 text-[#cda24f] font-serif font-black text-xl flex items-center justify-center shrink-0 border border-stone-200 group-hover:bg-[#cda24f] group-hover:text-stone-950 transition-colors">
                 {item.number}
               </div>
 
               {/* Main Content */}
               <div className="flex-1 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-[#991b1b] transition-colors">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-[#cda24f] transition-colors">
                     {item.title}
                   </h3>
-                  <span className="text-xs font-bold text-[#c99738] bg-[#c99738]/10 px-3 py-1 rounded-full border border-[#c99738]/20">
+                  <span className="text-xs font-bold text-[#cda24f] bg-[#cda24f]/10 px-3 py-1 rounded-full border border-[#cda24f]/20">
                     {item.benefit}
                   </span>
                 </div>
@@ -51,7 +51,7 @@ export default function TreatmentExpectations() {
                 </p>
 
                 <div className="pt-2">
-                  <span className="font-serif italic font-bold text-[#991b1b] text-sm sm:text-base">
+                  <span className="font-serif italic font-bold text-[#cda24f] text-sm sm:text-base">
                     {item.quote}
                   </span>
                 </div>
@@ -72,7 +72,7 @@ export default function TreatmentExpectations() {
           <div className="pt-2">
             <a
               href="#booking"
-              className="px-8 py-3.5 bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-bold text-sm sm:text-base rounded-xl shadow-md transition-all inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 font-bold text-sm sm:text-base rounded-xl shadow-md transition-all inline-flex items-center gap-2"
             >
               <span>Schedule Your Consultation With Clint</span>
               <ArrowRight className="w-4 h-4" />

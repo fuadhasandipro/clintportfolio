@@ -12,10 +12,10 @@ export default function FAQ() {
   return (
     <section id="faq" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#faf9f6] text-[#1c1917] border-b border-stone-200">
       <div className="max-w-4xl mx-auto">
-        
+
         {/* Section Heading */}
         <div className="text-center mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#991b1b] text-xs font-bold uppercase tracking-wider border border-stone-200">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#cda24f] text-xs font-bold uppercase tracking-wider border border-stone-200">
             <HelpCircle className="w-3.5 h-3.5" />
             Clear Answers • Transparent Care
           </div>
@@ -42,10 +42,10 @@ export default function FAQ() {
                   onClick={() => toggle(idx)}
                   className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
                 >
-                  <span className="text-sm sm:text-base font-serif font-bold text-stone-900 hover:text-[#991b1b] transition-colors">
+                  <span className="text-sm sm:text-base font-serif font-bold text-stone-900 group-hover:text-[#cda24f] transition-colors">
                     {faq.q}
                   </span>
-                  <div className={`w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-white bg-[#991b1b] border-[#991b1b]' : 'text-stone-400 bg-stone-50'}`}>
+                  <div className={`w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-stone-950 bg-[#cda24f] border-[#cda24f]' : 'text-stone-400 bg-stone-50'}`}>
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
