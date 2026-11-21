@@ -5,9 +5,13 @@ import {
   MessageCircle,
   Phone
 } from 'lucide-react';
-import { siteConfig } from '../data/content';
+import { useContent } from '../context/ContentContext';
+import { EditableText, EditableSection } from './EditableComponents';
 
 export default function Questionnaire() {
+  const { content } = useContent();
+  const cfg = content.siteConfig || {};
+
   const [struggles, setStruggles] = useState([]);
   const [customStruggle, setCustomStruggle] = useState('');
   const [services, setServices] = useState([]);
@@ -76,12 +80,19 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
   const handleSubmitWhatsApp = (e) => {
     e.preventDefault();
     const text = encodeURIComponent(generateWhatsAppMessage());
-    window.open(`https://wa.me/${siteConfig.whatsappNumber}?text=${text}`, '_blank');
+    window.open(`https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=${text}`, '_blank');
     setSubmitted(true);
   };
 
   return (
-    <section id="questionnaire" className="py-20 bg-white text-[#1c1917] border-b border-stone-200">
+    <EditableSection
+      id="questionnaire"
+      sectionKey="questionnaire"
+      title="Hair Questionnaire Section"
+      defaultBg="#ffffff"
+      defaultTextColor="#1c1917"
+      defaultPadding="py-20"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
@@ -89,19 +100,32 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
           <div className="inline-flex flex-wrap items-center justify-center gap-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
               <ClipboardList className="w-3.5 h-3.5 text-[#cda24f]" />
-              Quick Consultation Questionnaire
+              <EditableText
+                path="siteConfig.questionnaireKicker"
+                defaultValue="Quick Consultation Questionnaire"
+              />
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300">
-              🎉 $50 OFF First 100 Customers Special
+              <EditableText
+                path="siteConfig.questionnairePromo"
+                defaultValue="🎉 $50 OFF First 100 Customers Special"
+              />
             </div>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1c1917]">
-            Tell Clint About Your Hair
+            <EditableText
+              path="siteConfig.questionnaireTitle"
+              defaultValue="Tell Clint About Your Hair"
+            />
           </h2>
 
           <p className="text-stone-600 text-base max-w-2xl mx-auto">
-            Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals — <strong className="text-emerald-700 font-bold">and claim your $50 OFF discount.</strong>
+            <EditableText
+              path="siteConfig.questionnaireSubtitle"
+              defaultValue="Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals — and claim your $50 OFF discount."
+              multiline={true}
+            />
           </p>
         </div>
 
@@ -121,7 +145,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
               <a
-                href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(generateWhatsAppMessage())}`}
+                href={`https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=${encodeURIComponent(generateWhatsAppMessage())}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm rounded-xl shadow-sm flex items-center justify-center gap-2"
@@ -131,17 +155,17 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
               </a>
 
               <a
-                href={`tel:${siteConfig.phoneRaw}`}
+                href={`tel:${cfg.phoneRaw || '+12025671190'}`}
                 className="w-full sm:w-auto px-6 py-3.5 bg-[#1c1917] hover:bg-stone-800 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4 text-[#cda24f]" />
-                Call Clint: {siteConfig.phone}
+                Call Clint: {cfg.phone || '(202) 567-1190'}
               </a>
             </div>
 
             <button
               onClick={() => setSubmitted(false)}
-              className="text-xs text-stone-500 hover:text-stone-800 underline pt-4"
+              className="text-xs text-stone-500 hover:text-stone-800 underline pt-4 cursor-pointer"
             >
               Edit your answers
             </button>
@@ -156,11 +180,17 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                   1
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  What are your Hair struggles?
+                  <EditableText
+                    path="siteConfig.q1Title"
+                    defaultValue="What are your Hair struggles?"
+                  />
                 </h3>
               </div>
               <p className="text-xs text-stone-500 ml-10">
-                Select all that apply to you:
+                <EditableText
+                  path="siteConfig.q1Subtitle"
+                  defaultValue="Select all that apply to you:"
+                />
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 ml-0 sm:ml-10">
@@ -205,11 +235,17 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                   2
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  What services do you currently and consistently do to your Hair?
+                  <EditableText
+                    path="siteConfig.q2Title"
+                    defaultValue="What services do you currently and consistently do to your Hair?"
+                  />
                 </h3>
               </div>
               <p className="text-xs text-stone-500 ml-10">
-                Select your regular maintenance styles:
+                <EditableText
+                  path="siteConfig.q2Subtitle"
+                  defaultValue="Select your regular maintenance styles:"
+                />
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 ml-0 sm:ml-10">
@@ -247,18 +283,24 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
               </div>
             </div>
 
-            {/* Question 3: If you had to fit your Perfect Hair, into your lifestyle, what would that be and look like? */}
+            {/* Question 3: If you had to fit your Perfect Hair into your lifestyle... */}
             <div className="space-y-4 pt-6 border-t border-stone-200/80">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-full bg-[#cda24f] text-stone-950 font-serif font-bold text-sm flex items-center justify-center shrink-0">
                   3
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  If you had to fit your Perfect Hair into your lifestyle, what would that be and look like?
+                  <EditableText
+                    path="siteConfig.q3Title"
+                    defaultValue="If you had to fit your Perfect Hair into your lifestyle, what would that be and look like?"
+                  />
                 </h3>
               </div>
               <p className="text-xs text-stone-500 ml-10">
-                PS: You can describe your dream everyday styling freedom, gym workouts, or hair goals:
+                <EditableText
+                  path="siteConfig.q3Subtitle"
+                  defaultValue="PS: You can describe your dream everyday styling freedom, gym workouts, or hair goals:"
+                />
               </p>
 
               <div className="ml-0 sm:ml-10">
@@ -334,7 +376,10 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                 className="w-full sm:w-auto px-8 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Submit Questionnaire via WhatsApp</span>
+                <EditableText
+                  path="siteConfig.questionnaireSubmitBtn"
+                  defaultValue="Submit Questionnaire via WhatsApp"
+                />
               </button>
             </div>
 
@@ -342,6 +387,6 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
         )}
 
       </div>
-    </section>
+    </EditableSection>
   );
 }

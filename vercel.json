@@ -16,7 +16,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets|media|favicon.svg|icons.svg|.*\\..*).*)",
+      "source": "/((?!api|assets|media|favicon.svg|icons.svg|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]

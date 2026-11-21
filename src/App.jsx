@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { ContentProvider } from './context/ContentContext';
+import VisualStudioDrawer from './components/VisualStudioDrawer';
+import AdminEditorToolbar from './components/AdminEditorToolbar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PainPoints from './components/PainPoints';
@@ -39,72 +42,78 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] text-[#1c1917] selection:bg-[#cda24f] selection:text-stone-950">
-      
-      {/* Hidden Audio Element for Pre-Recorded Studio Voice with Autoplay on Load */}
-      <audio 
-        ref={voiceover.audioRef} 
-        src="/media/tagline-voice.mp3" 
-        preload="auto"
-        autoPlay
-        playsInline
-      />
+    <ContentProvider>
+      <div className="min-h-screen bg-[#faf9f6] text-[#1c1917] selection:bg-[#cda24f] selection:text-stone-950">
 
-      {/* 1. Top Fixed Navigation */}
-      <Navbar onOpenCard={() => setCardModalOpen(true)} />
+        {/* Admin Professional Studio Drawer & Auth Gate */}
+        <AdminEditorToolbar />
+        <VisualStudioDrawer />
 
-      {/* Main Flow: Exactly following Clint's requested structure */}
-      <main>
-        {/* Step 1: Hero Section with Tagline & "Powered by" */}
-        <Hero onOpenCard={() => setCardModalOpen(true)} />
+        {/* Hidden Audio Element for Pre-Recorded Studio Voice with Autoplay on Load */}
+        <audio
+          ref={voiceover.audioRef}
+          src="/media/tagline-voice.mp3"
+          preload="auto"
+          autoPlay
+          playsInline
+        />
 
-        {/* Step 2: Under the Tagline - Problems / Pain Points: "Ladies, do you identify with any of these?" */}
-        <PainPoints />
+        {/* 1. Top Fixed Navigation */}
+        <Navbar onOpenCard={() => setCardModalOpen(true)} />
 
-        {/* Step 3: Testimonials, Video Proof & Transformations (Including new assets & Sarai) */}
-        <TransformationsAndReviews onSelectImage={(src) => setPreviewImage(src)} />
+        {/* Main Flow: Exactly following Clint's requested structure */}
+        <main className='mt-[100px]'>
+          {/* Step 1: Hero Section with Tagline & "Powered by" */}
+          <Hero onOpenCard={() => setCardModalOpen(true)} />
 
-        {/* Step 4: Quick / Simple Hair Consultation Questionnaire */}
-        <Questionnaire />
+          {/* Step 2: Under the Tagline - Problems / Pain Points: "Ladies, do you identify with any of these?" */}
+          <PainPoints />
 
-        {/* Step 5: What can you expect after your "Treatment!!" */}
-        <TreatmentExpectations />
+          {/* Step 3: Testimonials, Video Proof & Transformations (Including new assets & Sarai) */}
+          <TransformationsAndReviews onSelectImage={(src) => setPreviewImage(src)} />
 
-        {/* Step 6: Booking CTA & Direct Specialist Contact */}
-        <BookingCTA onOpenCard={() => setCardModalOpen(true)} />
+          {/* Step 4: Quick / Simple Hair Consultation Questionnaire */}
+          <Questionnaire />
 
-        {/* Step 7: Clear & Honest FAQs */}
-        <FAQ />
-      </main>
+          {/* Step 5: What can you expect after your "Treatment!!" */}
+          <TreatmentExpectations />
 
-      {/* Footer */}
-      <Footer onOpenCard={() => setCardModalOpen(true)} />
+          {/* Step 6: Booking CTA & Direct Specialist Contact */}
+          <BookingCTA onOpenCard={() => setCardModalOpen(true)} />
 
-      {/* Persistent Mobile Bottom Action Bar */}
-      <FloatingBar onOpenCard={() => setCardModalOpen(true)} />
+          {/* Step 7: Clear & Honest FAQs */}
+          <FAQ />
+        </main>
 
-      {/* Floating Audio Play/Pause Button on Bottom Right */}
-      <FloatingAudioButton
-        isPlaying={voiceover.isPlaying}
-        waitingForGesture={voiceover.waitingForGesture}
-        togglePlay={voiceover.togglePlay}
-        handleReset={voiceover.handleReset}
-        currentTime={voiceover.currentTime}
-        duration={voiceover.duration}
-      />
+        {/* Footer */}
+        <Footer onOpenCard={() => setCardModalOpen(true)} />
 
-      {/* Digital Business Card Modal */}
-      <DigitalBusinessCardModal 
-        isOpen={cardModalOpen} 
-        onClose={handleCloseCard} 
-      />
+        {/* Persistent Mobile Bottom Action Bar */}
+        <FloatingBar onOpenCard={() => setCardModalOpen(true)} />
 
-      {/* Lightbox Preview Modal for Zooming Photos & Receipts */}
-      <ImageModal 
-        imageSrc={previewImage} 
-        onClose={() => setPreviewImage(null)} 
-      />
+        {/* Floating Audio Play/Pause Button on Bottom Right */}
+        <FloatingAudioButton
+          isPlaying={voiceover.isPlaying}
+          waitingForGesture={voiceover.waitingForGesture}
+          togglePlay={voiceover.togglePlay}
+          handleReset={voiceover.handleReset}
+          currentTime={voiceover.currentTime}
+          duration={voiceover.duration}
+        />
 
-    </div>
+        {/* Digital Business Card Modal */}
+        <DigitalBusinessCardModal
+          isOpen={cardModalOpen}
+          onClose={handleCloseCard}
+        />
+
+        {/* Lightbox Preview Modal for Zooming Photos & Receipts */}
+        <ImageModal
+          imageSrc={previewImage}
+          onClose={() => setPreviewImage(null)}
+        />
+
+      </div>
+    </ContentProvider>
   );
 }

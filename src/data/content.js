@@ -394,3 +394,104 @@ export const faqs = [
     a: "You can complete the quick questionnaire on this page, send Clint a direct message on WhatsApp (+1 202-567-1190), or call him directly at (202) 567-1190. Appointments are scheduled with personal care."
   }
 ];
+
+export const headerConfig = {
+  announcement: "100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC",
+  promoBadge: "🎉 $50 OFF First 100 Clients",
+  phone: "(202) 567-1190",
+  whatsappText: "WhatsApp",
+  digitalCardBtn: "Digital Card",
+  questionnaireBtn: "Take Questionnaire"
+};
+
+export const bookingConfig = {
+  kicker: "Connect With Clint",
+  promo: "🎁 $50 OFF First 100 Clients",
+  title: "Schedule Your Consultation",
+  subtitle: "Have questions or ready to book? Clint McPherson personally consults with each client to ensure complete safety and results. Lock in $50 OFF when you schedule now.",
+  phoneTitle: "Direct Phone / Call",
+  whatsappTitle: "WhatsApp Chat Directly",
+  specialistTitle: "Clint McPherson",
+  specialistSub: "Master Healthy Hair Specialist • 20+ Years"
+};
+
+export const footerConfig = {
+  quote: "\"One Treatment & Black Women, Your Hair will never be the same again.\"",
+  description: "Master Healthy Hair Care by Clint McPherson. Over 20 years dedicated to the crown of Black women. Powered by Glyoxylic Carbocysteine Technology, Keratin Protein, and Abaco Neem Oil.",
+  cardButton: "Save Clint's Digital Business Card",
+  copyright: "© 2026 Clint Portfolio • Clint McPherson. All Rights Reserved."
+};
+
+export const sectionStyles = {
+  announcementBar: {
+    bg: "#1c1917",
+    textColor: "#f5f5f4",
+    paddingY: "py-2",
+    borderColor: "#000000",
+    borderWidth: "1px"
+  },
+  navbar: {
+    bg: "#ffffff",
+    textColor: "#1c1917",
+    paddingY: "py-2.5",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  hero: {
+    bg: "#faf9f6",
+    textColor: "#1c1917",
+    paddingY: "py-16 sm:py-24",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  struggles: {
+    bg: "#faf9f6",
+    textColor: "#1c1917",
+    paddingY: "py-20",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  transformations: {
+    bg: "#faf9f6",
+    textColor: "#1c1917",
+    paddingY: "py-20",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  questionnaire: {
+    bg: "#ffffff",
+    textColor: "#1c1917",
+    paddingY: "py-20",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  expectations: {
+    bg: "#faf9f6",
+    textColor: "#1c1917",
+    paddingY: "py-20",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  booking: {
+    bg: "#ffffff",
+    textColor: "#1c1917",
+    paddingY: "py-20",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  faq: {
+    bg: "#faf9f6",
+    textColor: "#1c1917",
+    paddingY: "py-20",
+    borderColor: "#e7e5e4",
+    borderWidth: "1px"
+  },
+  footer: {
+    bg: "#1c1917",
+    textColor: "#d6d3d1",
+    paddingY: "pt-16 pb-24",
+    borderColor: "#292524",
+    borderWidth: "1px"
+  }
+};
+
