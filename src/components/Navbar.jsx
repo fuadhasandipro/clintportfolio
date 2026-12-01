@@ -24,10 +24,9 @@ export default function Navbar({ onOpenCard }) {
 
   const navLinks = [
     { name: 'The Struggles', href: '#struggles' },
-    { name: 'Transformations & Proof', href: '#transformations' },
-    { name: 'Questionnaire', href: '#questionnaire' },
+    { name: 'Testimonials', href: '#testimonials' },
+    { name: 'Slideshow', href: '#transformations' },
     { name: 'What to Expect', href: '#expectations' },
-    { name: 'FAQ', href: '#faq' },
   ];
 
   return (
@@ -48,27 +47,9 @@ export default function Navbar({ onOpenCard }) {
               defaultValue="100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC"
               className="font-medium text-stone-200"
             />
-            <span className="hidden md:inline-flex items-center gap-1 ml-2 px-2 py-0.5 rounded-full bg-[#cda24f] text-stone-950 font-bold text-[10px] tracking-wide">
-              <EditableText
-                path="headerConfig.promoBadge"
-                defaultValue="🎉 $50 OFF First 100 Clients"
-              />
-            </span>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-semibold">
-            <a
-              href={isEditMode ? undefined : "#booking"}
-              onClick={(e) => {
-                if (isEditMode) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }
-              }}
-              className="text-[#cda24f] hover:underline md:hidden font-bold"
-            >
-              $50 OFF Special
-            </a>
             <a
               href={isEditMode ? undefined : `tel:${cfg.phoneRaw || '+12025671190'}`}
               onClick={(e) => {
@@ -178,16 +159,16 @@ export default function Navbar({ onOpenCard }) {
                 className="px-4 py-2 text-xs font-bold text-stone-950 bg-[#cda24f] rounded-lg shadow-sm cursor-pointer select-none"
               >
                 <EditableText
-                  path="headerConfig.questionnaireBtn"
-                  defaultValue="Take Questionnaire"
+                  path="headerConfig.ctaBtn"
+                  defaultValue="Book Now"
                 />
               </div>
             ) : (
               <a
-                href="#questionnaire"
+                href="#booking"
                 className="px-4 py-2 text-xs font-bold text-stone-950 bg-[#cda24f] hover:bg-[#b88f3e] rounded-lg shadow-sm transition-colors cursor-pointer"
               >
-                <span>{headerCfg.questionnaireBtn || "Take Questionnaire"}</span>
+                <span>{headerCfg.ctaBtn || "Book Now"}</span>
               </a>
             )}
           </div>
@@ -221,11 +202,11 @@ export default function Navbar({ onOpenCard }) {
 
           <div className="pt-2 flex flex-col gap-2.5">
             <a
-              href="#questionnaire"
+              href="#transformations"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center py-2.5 bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 font-bold text-sm rounded-lg"
             >
-              Start Hair Questionnaire
+              View Results Slideshow
             </a>
             <div className="grid grid-cols-2 gap-2">
               <a

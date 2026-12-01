@@ -5,21 +5,19 @@ import AdminEditorToolbar from './components/AdminEditorToolbar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PainPoints from './components/PainPoints';
+import ContactInterval from './components/ContactInterval';
 import TransformationsAndReviews from './components/TransformationsAndReviews';
-import Questionnaire from './components/Questionnaire';
+import PromoVideoSection from './components/PromoVideoSection';
 import TreatmentExpectations from './components/TreatmentExpectations';
 import BookingCTA from './components/BookingCTA';
-import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import FloatingBar from './components/FloatingBar';
 import FloatingAudioButton from './components/FloatingAudioButton';
 import DigitalBusinessCardModal from './components/DigitalBusinessCardModal';
-import ImageModal from './components/ImageModal';
 import { useVoiceover } from './hooks/useVoiceover';
 
 export default function App() {
   const [cardModalOpen, setCardModalOpen] = useState(false);
-  const [previewImage, setPreviewImage] = useState(null);
   const voiceover = useVoiceover();
 
   // Check URL hash for #card
@@ -49,40 +47,42 @@ export default function App() {
         <AdminEditorToolbar />
         <VisualStudioDrawer />
 
-        {/* Hidden Audio Element for Pre-Recorded Studio Voice with Autoplay on Load */}
+        {/* Hidden Audio Element for Pre-Recorded Studio Voice (Manual play only) */}
         <audio
           ref={voiceover.audioRef}
           src="/media/tagline-voice.mp3"
-          preload="auto"
-          autoPlay
+          preload="metadata"
           playsInline
         />
 
         {/* 1. Top Fixed Navigation */}
         <Navbar onOpenCard={() => setCardModalOpen(true)} />
 
-        {/* Main Flow: Exactly following Clint's requested structure */}
+        {/* Main Flow */}
         <main className='mt-[100px]'>
-          {/* Step 1: Hero Section with Tagline & "Powered by" */}
-          <Hero onOpenCard={() => setCardModalOpen(true)} />
+          {/* PDF Pages 1, 2 & 3 */}
+          <Hero />
 
-          {/* Step 2: Under the Tagline - Problems / Pain Points: "Ladies, do you identify with any of these?" */}
+          {/* PDF Page 4 */}
           <PainPoints />
 
-          {/* Step 3: Testimonials, Video Proof & Transformations (Including new assets & Sarai) */}
-          <TransformationsAndReviews onSelectImage={(src) => setPreviewImage(src)} />
+          {/* Contact Interval 1 */}
+          <ContactInterval />
 
-          {/* Step 4: Quick / Simple Hair Consultation Questionnaire */}
-          <Questionnaire />
+          {/* Pasted Testimonials (Pages 5, 6+7, 8) + Slider + Slideshow */}
+          <TransformationsAndReviews />
 
-          {/* Step 5: What can you expect after your "Treatment!!" */}
+          {/* Horizontal Promotional Video (with voiceover) */}
+          <PromoVideoSection />
+
+          {/* Contact Interval 2 */}
+          <ContactInterval />
+
+          {/* PDF Pages 9-12, 15 (with Page 14 attached to Page 11) */}
           <TreatmentExpectations />
 
-          {/* Step 6: Booking CTA & Direct Specialist Contact */}
+          {/* WhatsApp Booking Form */}
           <BookingCTA onOpenCard={() => setCardModalOpen(true)} />
-
-          {/* Step 7: Clear & Honest FAQs */}
-          <FAQ />
         </main>
 
         {/* Footer */}
@@ -105,12 +105,6 @@ export default function App() {
         <DigitalBusinessCardModal
           isOpen={cardModalOpen}
           onClose={handleCloseCard}
-        />
-
-        {/* Lightbox Preview Modal for Zooming Photos & Receipts */}
-        <ImageModal
-          imageSrc={previewImage}
-          onClose={() => setPreviewImage(null)}
         />
 
       </div>

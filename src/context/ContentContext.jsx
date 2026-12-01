@@ -3,7 +3,7 @@ import * as defaultData from '../data/content';
 
 const ContentContext = createContext(null);
 
-const STORAGE_KEY = 'ctosy_site_content_override';
+const STORAGE_KEY = 'ctosy_site_content_override_v2';
 const AUTH_KEY = 'ctosy_admin_token';
 
 export function ContentProvider({ children }) {

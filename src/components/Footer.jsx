@@ -90,20 +90,20 @@ export default function Footer({ onOpenCard }) {
               </li>
               <li>
                 <a 
-                  href={isEditMode ? undefined : "#transformations"} 
+                  href={isEditMode ? undefined : "#testimonials"} 
                   onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
                   className="hover:text-white transition-colors"
                 >
-                  Video Proof & Transformations
+                  Client Testimonials
                 </a>
               </li>
               <li>
                 <a 
-                  href={isEditMode ? undefined : "#questionnaire"} 
+                  href={isEditMode ? undefined : "#transformations"} 
                   onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
                   className="hover:text-white transition-colors"
                 >
-                  Hair Questionnaire
+                  Transformations Slideshow
                 </a>
               </li>
               <li>
@@ -113,24 +113,6 @@ export default function Footer({ onOpenCard }) {
                   className="hover:text-white transition-colors"
                 >
                   What You Can Expect
-                </a>
-              </li>
-              <li>
-                <a 
-                  href={isEditMode ? undefined : "#booking"} 
-                  onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
-                  className="hover:text-white transition-colors"
-                >
-                  Schedule Consultation
-                </a>
-              </li>
-              <li>
-                <a 
-                  href={isEditMode ? undefined : "#faq"} 
-                  onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
-                  className="hover:text-white transition-colors"
-                >
-                  Frequently Asked Questions
                 </a>
               </li>
             </ul>
@@ -225,7 +207,7 @@ export default function Footer({ onOpenCard }) {
           <div className="flex items-center gap-2">
             <span>Washington, DC</span>
             <span>•</span>
-            <a href="#questionnaire" className="hover:text-stone-300">Hair Consultation</a>
+            <a href="#testimonials" className="hover:text-stone-300">Client Testimonials</a>
           </div>
         </div>
 

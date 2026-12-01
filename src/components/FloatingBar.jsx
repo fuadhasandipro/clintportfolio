@@ -39,13 +39,13 @@ export default function FloatingBar({ onOpenCard }) {
           <span>Card</span>
         </button>
 
-        {/* Questionnaire */}
+        {/* Book */}
         <a
-          href="#questionnaire"
+          href="#booking"
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 text-[10px] font-bold shadow-xs"
         >
           <ClipboardList className="w-4 h-4 mb-0.5" />
-          <span>Consult</span>
+          <span>Book</span>
         </a>
 
       </div>

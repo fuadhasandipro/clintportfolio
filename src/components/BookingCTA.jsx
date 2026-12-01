@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import {
-  MessageCircle, Sparkles,
-  CheckCircle2, PhoneCall, Mail, CreditCard
-} from 'lucide-react';
+import { MessageCircle, CheckCircle2, PhoneCall, Mail, CreditCard } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { EditableText, EditableSection } from './EditableComponents';
 
@@ -14,13 +11,22 @@ export default function BookingCTA({ onOpenCard }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    email: '',
-    hairType: '4C / 4B Coils (Severe Shrinkage)',
-    goal: 'End Reversion & Faster Wash Days',
+    hairType: 'Natural / Coily (4A-4C)',
+    goal: 'Silk Press & Wash-n-Go Freedom',
     message: ''
   });
 
   const [submitted, setSubmitted] = useState(false);
+
+  const generateWhatsAppMessage = () => {
+    const text = `Hi Clint! I'd like to book a consultation.
+Name: ${formData.name || 'Client'}
+Phone: ${formData.phone || 'Not provided'}
+Hair Texture: ${formData.hairType}
+Goal: ${formData.goal}
+Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
+    return encodeURIComponent(text);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -29,58 +35,38 @@ export default function BookingCTA({ onOpenCard }) {
     setSubmitted(true);
   };
 
-  const generateWhatsAppMessage = () => {
-    const text = `Hi Clint! I'd like to book a consultation and claim the $50 OFF special for the first 100 clients.
-Name: ${formData.name || 'Client'}
-Phone: ${formData.phone || 'Not provided'}
-Hair Texture: ${formData.hairType}
-Goal: ${formData.goal}
-Promo: $50 OFF First 100 Clients Special
-Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
-    return encodeURIComponent(text);
-  };
-
   return (
     <EditableSection
       id="booking"
       sectionKey="booking"
       title="Booking & Consultation Section"
-      defaultBg="#ffffff"
+      defaultBg="#faf9f6"
       defaultTextColor="#1c1917"
-      defaultPadding="py-20"
-      className="border-b border-stone-200"
+      defaultPadding="py-16 sm:py-20"
+      className="border-t border-stone-200"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
-              <Sparkles className="w-3.5 h-3.5 text-[#cda24f]" />
-              <EditableText
-                path="bookingConfig.kicker"
-                defaultValue={bookingCfg.kicker || "Connect With Clint"}
-              />
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300">
-              <EditableText
-                path="bookingConfig.promo"
-                defaultValue={bookingCfg.promo || "🎁 $50 OFF First 100 Clients"}
-              />
-            </div>
-          </div>
+        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#cda24f]">
+            <EditableText
+              path="bookingConfig.kicker"
+              defaultValue={bookingCfg.kicker || "Your next step to Beautiful, Healthy Hair"}
+            />
+          </p>
 
-          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#1c1917]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#1c1917]">
             <EditableText
               path="bookingConfig.title"
-              defaultValue={bookingCfg.title || "Schedule Your Consultation"}
+              defaultValue={bookingCfg.title || "Book Your Consultation"}
             />
           </h2>
 
-          <p className="text-stone-600 text-base sm:text-lg">
+          <p className="text-stone-600 text-base">
             <EditableText
               path="bookingConfig.subtitle"
-              defaultValue={bookingCfg.subtitle || "Have questions or ready to book? Clint McPherson personally consults with each client to ensure complete safety and results. Lock in $50 OFF when you schedule now."}
+              defaultValue={bookingCfg.subtitle || "Send your details directly to Clint McPherson on WhatsApp to schedule your appointment."}
               multiline={true}
             />
           </p>
@@ -89,270 +75,181 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
         {/* 2-Column Booking Area */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          {/* Left Column: Direct Contact & Specialist Info */}
-          <div className="lg:col-span-5 space-y-6">
-
-            <div className="bg-[#faf9f6] rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-              <div className="flex items-center gap-4">
-                <img
-                  src="/media/brand-symbol.png"
-                  alt="Clint McPherson Brand"
-                  className="w-14 h-14 rounded-2xl object-contain bg-white p-2 border border-stone-200"
-                  onError={(e) => { e.target.style.display = 'none'; }}
-                />
-                <div>
-                  <h3 className="font-serif text-xl font-bold text-stone-900">
-                    <EditableText
-                      path="bookingConfig.specialistTitle"
-                      defaultValue={bookingCfg.specialistTitle || "Clint McPherson"}
-                    />
-                  </h3>
-                  <p className="text-xs text-[#cda24f] font-semibold uppercase tracking-wider">
-                    <EditableText
-                      path="bookingConfig.specialistSub"
-                      defaultValue={bookingCfg.specialistSub || "Master Healthy Hair Specialist • 20+ Years"}
-                    />
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-4 text-sm text-stone-700">
-                <div className="flex items-start gap-3">
-                  <PhoneCall className="w-5 h-5 text-[#cda24f] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-bold text-stone-900">
-                      <EditableText
-                        path="bookingConfig.phoneTitle"
-                        defaultValue={bookingCfg.phoneTitle || "Direct Phone / Call"}
-                      />
-                    </p>
-                    <a href={`tel:${cfg.phoneRaw || '+12025671190'}`} className="text-[#cda24f] hover:underline font-semibold">
-                      <EditableText
-                        path="siteConfig.phone"
-                        defaultValue={cfg.phone || "(202) 567-1190"}
-                      />
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-bold text-stone-900">
-                      <EditableText
-                        path="bookingConfig.whatsappTitle"
-                        defaultValue={bookingCfg.whatsappTitle || "WhatsApp Chat Directly"}
-                      />
-                    </p>
-                    <a
-                      href={`https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=Hi%20Clint,%20I'd%20like%20to%20learn%20more%20about%20your%20Keratin%20Treatment`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-emerald-700 hover:underline font-semibold"
-                    >
-                      Chat Directly on WhatsApp
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#cda24f] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-bold text-stone-900">Email Inquiries</p>
-                    <a href={`mailto:${cfg.email || 'clintportfolio@gmail.com'}`} className="text-stone-700 hover:underline">
-                      <EditableText
-                        path="siteConfig.email"
-                        defaultValue={cfg.email || "clintportfolio@gmail.com"}
-                      />
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <CreditCard className="w-5 h-5 text-stone-700 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-bold text-stone-900">Digital Business Card</p>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        if (isEditMode) {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          return;
-                        }
-                        onOpenCard();
-                      }}
-                      className="text-[#cda24f] hover:underline font-semibold cursor-pointer text-left"
-                    >
-                      Open & Save Digital Contact Card
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-stone-200/80 space-y-2 text-xs text-stone-600">
-                <p className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  Serving Washington DC & DMV area
-                </p>
-                <p className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  Clients travel nationwide & from New York
-                </p>
-                <p className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  Strictly 100% Formaldehyde-Free
-                </p>
-              </div>
-            </div>
-
-            {/* Quick WhatsApp Action Banner */}
-            <div className="bg-[#1c1917] text-white p-6 rounded-2xl space-y-3">
-              <h4 className="font-serif font-bold text-lg text-white">
+          {/* Left Column: Direct Contact */}
+          <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+            <div>
+              <h3 className="font-serif text-xl font-bold text-stone-900">
                 <EditableText
-                  path="bookingConfig.bannerTitle"
-                  defaultValue="Need a quick answer right now?"
+                  path="bookingConfig.specialistTitle"
+                  defaultValue={bookingCfg.specialistTitle || "Clint McPherson"}
                 />
-              </h4>
-              <p className="text-xs text-stone-300">
+              </h3>
+              <p className="text-xs text-[#cda24f] font-semibold uppercase tracking-wider mt-0.5">
                 <EditableText
-                  path="bookingConfig.bannerSub"
-                  defaultValue="Text Clint directly on WhatsApp with photos or questions about your curl pattern."
+                  path="bookingConfig.specialistSub"
+                  defaultValue={bookingCfg.specialistSub || "Master Healthy Hair Specialist • 20+ Years"}
                 />
               </p>
+            </div>
+
+            <div className="space-y-4 text-sm text-stone-700">
               <a
-                href={`https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=Hi%20Clint,%20I'm%20interested%20in%20a%20consultation`}
+                href={isEditMode ? undefined : `tel:${cfg.phoneRaw || '+12025671190'}`}
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#faf9f6] border border-stone-200 hover:border-[#cda24f]/50 transition-colors"
+              >
+                <PhoneCall className="w-5 h-5 text-[#cda24f] shrink-0" />
+                <div>
+                  <span className="text-xs text-stone-500 block">Call Directly</span>
+                  <span className="font-bold text-stone-900">{cfg.phone || '(202) 567-1190'}</span>
+                </div>
+              </a>
+
+              <a
+                href={isEditMode ? undefined : `https://wa.me/${cfg.whatsappNumber || '12025671190'}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm"
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#faf9f6] border border-stone-200 hover:border-emerald-400 transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>Message Clint on WhatsApp</span>
+                <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+                <div>
+                  <span className="text-xs text-stone-500 block">WhatsApp</span>
+                  <span className="font-bold text-stone-900">{cfg.phone || '(202) 567-1190'}</span>
+                </div>
+              </a>
+
+              <a
+                href={isEditMode ? undefined : `mailto:${cfg.email || 'clintportfolio@gmail.com'}`}
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#faf9f6] border border-stone-200 hover:border-[#cda24f]/50 transition-colors"
+              >
+                <Mail className="w-5 h-5 text-[#cda24f] shrink-0" />
+                <div>
+                  <span className="text-xs text-stone-500 block">Email</span>
+                  <span className="font-bold text-stone-900">{cfg.email || 'clintportfolio@gmail.com'}</span>
+                </div>
               </a>
             </div>
 
+            {onOpenCard && (
+              <button
+                type="button"
+                onClick={onOpenCard}
+                className="w-full py-3 px-4 rounded-xl bg-stone-900 hover:bg-black text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <CreditCard className="w-4 h-4 text-[#cda24f]" />
+                <span>Save Digital Business Card</span>
+              </button>
+            )}
           </div>
 
-          {/* Right Column: Clean Booking Form */}
-          <div className="lg:col-span-7 bg-[#faf9f6] rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs">
+          {/* Right Column: Clean WhatsApp Booking Form */}
+          <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs">
             {submitted ? (
-              <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
+              <div className="text-center py-8 space-y-4">
+                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h3 className="font-serif text-2xl font-bold text-stone-900">
-                  Ready in WhatsApp!
+                  Opening WhatsApp...
                 </h3>
                 <p className="text-stone-600 text-sm max-w-md mx-auto">
-                  Thank you, {formData.name || 'valued client'}. Your consultation message was prepared for WhatsApp. If it didn't open automatically, tap below:
+                  Your booking details have been prepared for WhatsApp. Send the message to connect directly with Clint.
                 </p>
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <a
-                    href={`https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=${generateWhatsAppMessage()}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Open in WhatsApp
-                  </a>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="text-xs text-[#cda24f] font-semibold underline px-3 py-2 cursor-pointer"
-                  >
-                    Edit Form
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="px-5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-800 hover:bg-stone-100 cursor-pointer"
+                >
+                  Send Another Request
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  Request a Consultation
-                </h3>
-                <p className="text-xs text-stone-500 pb-2">
-                  Fill in your details below and send directly to Clint's personal WhatsApp.
-                </p>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Your Full Name *</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                      Your Name *
+                    </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Jessica Williams"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
+                      placeholder="Full name"
+                      className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-[#faf9f6] text-stone-900 text-sm focus:outline-none focus:border-[#cda24f]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Phone / WhatsApp *</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                      Phone Number *
+                    </label>
                     <input
                       type="tel"
                       required
-                      placeholder="(202) 555-0182"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
+                      placeholder="(202) 555-0199"
+                      className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-[#faf9f6] text-stone-900 text-sm focus:outline-none focus:border-[#cda24f]"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1">Email Address</label>
-                  <input
-                    type="email"
-                    placeholder="jessica@example.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                      Hair Texture
+                    </label>
+                    <select
+                      value={formData.hairType}
+                      onChange={(e) => setFormData({ ...formData, hairType: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-[#faf9f6] text-stone-900 text-sm focus:outline-none focus:border-[#cda24f]"
+                    >
+                      <option>Natural / Coily (4A-4C)</option>
+                      <option>Curly / Wavy (3A-3C)</option>
+                      <option>Two-Textured / Transitioning</option>
+                      <option>Gray / Coarse Hair</option>
+                      <option>Child / Teen Hair (10+)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                      Primary Goal
+                    </label>
+                    <select
+                      value={formData.goal}
+                      onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-[#faf9f6] text-stone-900 text-sm focus:outline-none focus:border-[#cda24f]"
+                    >
+                      <option>Silk Press & Wash-n-Go Freedom</option>
+                      <option>Workout / Sweat-Proof Hair</option>
+                      <option>Eliminate Shrinkage & Heavy Products</option>
+                      <option>Easier Wash Days & Length Growth</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1">Primary Hair Goal</label>
-                  <select
-                    value={formData.goal}
-                    onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
-                    className="w-full text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 focus:outline-none focus:border-[#cda24f]"
-                  >
-                    <option value="End Reversion & Faster Wash Days">End Reversion & Faster Wash Days</option>
-                    <option value="Workout / Sweat Freedom without Puffy Hair">Workout / Sweat Freedom without Puffy Hair</option>
-                    <option value="Longer Healthier Hair Growth Retention">Longer Healthier Hair Growth Retention</option>
-                    <option value="Kids Tear-Free Easy Combing">Kids Tear-Free Easy Combing</option>
-                    <option value="Transitioning Off Heavy Products / Gels">Transitioning Off Heavy Products / Gels</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1">Notes / Questions for Clint</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                    Preferred Day / Notes
+                  </label>
                   <textarea
-                    rows="3"
-                    placeholder="Any specific questions about your hair, current chemical history, or schedule availability..."
+                    rows={3}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full text-sm bg-white border border-stone-200 rounded-xl p-4 text-stone-800 focus:outline-none focus:border-[#cda24f]"
+                    placeholder="Share your preferred day or any questions..."
+                    className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-[#faf9f6] text-stone-900 text-sm focus:outline-none focus:border-[#cda24f]"
                   />
                 </div>
 
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full py-4 bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 font-bold text-sm sm:text-base rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <MessageCircle className="w-5 h-5 text-stone-950" />
-                    <span>Send Consultation Request on WhatsApp</span>
-                  </button>
-                  <p className="text-[11px] text-stone-500 text-center mt-2">
-                    🔒 Direct personal reply from Master Specialist Clint McPherson. No bots.
-                  </p>
-                </div>
+                <button
+                  type="submit"
+                  className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Book via WhatsApp</span>
+                </button>
               </form>
             )}
           </div>
 
         </div>
-
       </div>
     </EditableSection>
   );
