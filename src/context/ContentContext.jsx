@@ -12,7 +12,11 @@ export function ContentProvider({ children }) {
     try {
       const cached = localStorage.getItem(STORAGE_KEY);
       if (cached) {
-        return JSON.parse(cached);
+        const parsed = JSON.parse(cached);
+        if (parsed && parsed._schemaVersion === 2) {
+          return parsed;
+        }
+        localStorage.removeItem(STORAGE_KEY);
       }
     } catch (e) {
       console.warn('Failed reading from localStorage', e);

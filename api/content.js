@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     const data = await getR2Json('content/site-content.json');
     return res.status(200).json({
       configured: true,
-      data: data || null,
+      data: data && data._schemaVersion === 2 ? data : null,
     });
   } catch (err) {
     console.error('Error fetching content:', err);
