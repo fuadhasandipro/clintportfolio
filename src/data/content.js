@@ -1,3 +1,5 @@
+export const _schemaVersion = 2;
+
 export const siteConfig = {
   businessName: "Clint Portfolio",
   founderName: "Clint McPherson",

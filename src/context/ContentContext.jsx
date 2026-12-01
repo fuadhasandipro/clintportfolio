@@ -55,7 +55,7 @@ export function ContentProvider({ children }) {
         const res = await fetch('/api/content');
         if (res.ok) {
           const json = await res.json();
-          if (json.data && Object.keys(json.data).length > 0) {
+          if (json.data && json.data._schemaVersion === 2) {
             setContent(prev => ({
               ...defaultData,
               ...prev,
@@ -202,7 +202,7 @@ export function ContentProvider({ children }) {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify({ content: { ...content, _schemaVersion: 2 } }),
       });
 
       const result = await res.json();
