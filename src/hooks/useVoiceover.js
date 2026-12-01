@@ -129,12 +129,69 @@ export function useVoiceover() {
     document.addEventListener('volumechange', handleOtherMediaPlay, true);
     document.addEventListener('play', handleOtherMediaPlay, true);
 
+    const gestureEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'scroll', 'wheel'];
+
+    const removeGestureListeners = () => {
+      gestureEvents.forEach((evt) => {
+        document.removeEventListener(evt, handleFirstInteraction, true);
+        window.removeEventListener(evt, handleFirstInteraction, true);
+      });
+    };
+
+    const handleFirstInteraction = () => {
+      const el = audioRef.current;
+      if (!el) return;
+      el.muted = false;
+      el.volume = 1;
+      if (el.paused) {
+        const p = el.play();
+        if (p !== undefined) {
+          p.then(() => {
+            setIsPlaying(true);
+            setWaitingForGesture(false);
+            removeGestureListeners();
+          }).catch(() => {});
+        }
+      } else {
+        setIsPlaying(true);
+        setWaitingForGesture(false);
+        removeGestureListeners();
+      }
+    };
+
+    gestureEvents.forEach((evt) => {
+      document.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true });
+      window.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true });
+    });
+
+    const tryAutoplay = () => {
+      const el = audioRef.current;
+      if (!el) return;
+      el.muted = false;
+      el.volume = 1;
+      const p = el.play();
+      if (p !== undefined) {
+        p.then(() => {
+          setIsPlaying(true);
+          setWaitingForGesture(false);
+          removeGestureListeners();
+        }).catch(() => {
+          setWaitingForGesture(true);
+        });
+      }
+    };
+
+    tryAutoplay();
+    audio.addEventListener('canplay', tryAutoplay, { once: true });
+
     return () => {
+      removeGestureListeners();
       audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
       audio.removeEventListener('timeupdate', handleTimeUpdate);
       audio.removeEventListener('ended', handleEnded);
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('canplay', tryAutoplay);
       document.removeEventListener('volumechange', handleOtherMediaPlay, true);
       document.removeEventListener('play', handleOtherMediaPlay, true);
     };

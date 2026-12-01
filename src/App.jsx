@@ -5,10 +5,13 @@ import AdminEditorToolbar from './components/AdminEditorToolbar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PainPoints from './components/PainPoints';
-import ContactInterval from './components/ContactInterval';
-import TransformationsAndReviews from './components/TransformationsAndReviews';
 import PromoVideoSection from './components/PromoVideoSection';
+import ContactInterval from './components/ContactInterval';
+import PastedTestimonials from './components/PastedTestimonials';
 import TreatmentExpectations from './components/TreatmentExpectations';
+import FeaturedOneYearSection from './components/FeaturedOneYearSection';
+import TransformationsAndReviews from './components/TransformationsAndReviews';
+import Questionnaire from './components/Questionnaire';
 import BookingCTA from './components/BookingCTA';
 import Footer from './components/Footer';
 import FloatingBar from './components/FloatingBar';
@@ -47,11 +50,12 @@ export default function App() {
         <AdminEditorToolbar />
         <VisualStudioDrawer />
 
-        {/* Hidden Audio Element for Pre-Recorded Studio Voice (Manual play only) */}
+        {/* Hidden Audio Element for Pre-Recorded Studio Voice with Autoplay */}
         <audio
           ref={voiceover.audioRef}
           src="/media/tagline-voice.mp3"
-          preload="metadata"
+          preload="auto"
+          autoPlay
           playsInline
         />
 
@@ -60,26 +64,35 @@ export default function App() {
 
         {/* Main Flow */}
         <main className='mt-[100px]'>
-          {/* PDF Pages 1, 2 & 3 */}
+          {/* PDF Pages 1 & 2 + Horizontal Promo Video */}
           <Hero />
 
-          {/* PDF Page 4 */}
+          {/* PDF Page 4: "Ladies, can you relate to any of these struggles?" */}
           <PainPoints />
+
+          {/* Vertical Texture Video with Context (Right after Struggles) */}
+          <PromoVideoSection />
 
           {/* Contact Interval 1 */}
           <ContactInterval />
 
-          {/* Pasted Testimonials (Pages 5, 6+7, 8) + Slider + Slideshow */}
+          {/* Pasted Testimonials (PDF Pages 5, 6+7, 8) */}
+          <PastedTestimonials />
+
+          {/* PDF Pages 9-12, 15 (with Page 10 on #3, Page 14 on #4, Page 12 testimony on #5) */}
+          <TreatmentExpectations />
+
+          {/* Individual Section: PDF Page 16 (1-Year Transformation) */}
+          <FeaturedOneYearSection />
+
+          {/* Testimonial Slider (with title & closing quote) + Transformations Slideshow */}
           <TransformationsAndReviews />
 
-          {/* Horizontal Promotional Video (with voiceover) */}
-          <PromoVideoSection />
-
-          {/* Contact Interval 2 */}
+          {/* Contact Interval 2 (Near Testimonial section) */}
           <ContactInterval />
 
-          {/* PDF Pages 9-12, 15 (with Page 14 attached to Page 11) */}
-          <TreatmentExpectations />
+          {/* Hair Consultation Questionnaire */}
+          <Questionnaire />
 
           {/* WhatsApp Booking Form */}
           <BookingCTA onOpenCard={() => setCardModalOpen(true)} />

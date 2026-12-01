@@ -34,22 +34,28 @@ export default function Hero() {
 
         {/* PDF Page 1: Editorial Title & Tagline */}
         <div className="max-w-4xl mx-auto text-center space-y-5">
-          <div className="inline-flex flex-col items-center gap-1.5">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#cda24f]/10 border border-[#cda24f]/35 shadow-xs">
-              <Sparkles className="w-4 h-4 text-[#cda24f]" />
+          <div className="inline-flex flex-col items-center gap-2">
+            <div className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#cda24f]/10 border border-[#cda24f]/35 shadow-xs">
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-[#cda24f]" />
               <EditableText
                 path="siteConfig.taglineKicker"
                 defaultValue="The Revolution in Black Haircare"
                 tag="span"
-                className="font-serif italic text-base sm:text-lg font-bold tracking-wide text-stone-900"
+                className="font-serif italic text-xl sm:text-3xl md:text-4xl font-bold tracking-wide text-stone-900"
               />
             </div>
-            <p className="font-serif text-lg sm:text-xl font-bold text-[#cda24f] tracking-wide">
+            <p className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#cda24f] tracking-wide">
               <EditableText
                 path="siteConfig.taglineSubKicker"
                 defaultValue="Is here."
               />
             </p>
+            <a
+              href="#booking"
+              className="mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
+            >
+              🎉 Flat $50 Discount for First 100 Clients
+            </a>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.15] text-[#1c1917]">
@@ -123,12 +129,12 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* PDF Page 3: Centered Autoplay Video */}
-        <div className="flex justify-center">
-          <div className="relative w-full max-w-[260px] sm:max-w-[290px] rounded-2xl overflow-hidden bg-black border-2 border-[#cda24f]/30 shadow-lg">
+        {/* Swapped Video: Horizontal Promotional Video in Hero */}
+        <div className="max-w-2xl mx-auto">
+          <div className="relative rounded-2xl overflow-hidden bg-black border-2 border-[#cda24f]/30 shadow-lg">
             <video
               ref={videoRef}
-              src={cfg.page3Video || '/media/page3-texture-video.mp4'}
+              src={cfg.promoVideo || '/media/updated-voiced.mp4'}
               autoPlay
               muted={isMuted}
               loop

@@ -19,7 +19,7 @@ export default function BookingCTA({ onOpenCard }) {
   const [submitted, setSubmitted] = useState(false);
 
   const generateWhatsAppMessage = () => {
-    const text = `Hi Clint! I'd like to book a consultation.
+    const text = `Hi Clint! I'd like to book a consultation and claim the Flat $50 Discount for the first 100 clients.
 Name: ${formData.name || 'Client'}
 Phone: ${formData.phone || 'Not provided'}
 Hair Texture: ${formData.hairType}
@@ -49,6 +49,9 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
 
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300">
+            🎉 Flat $50 Discount for First 100 Clients
+          </span>
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#cda24f]">
             <EditableText
               path="bookingConfig.kicker"

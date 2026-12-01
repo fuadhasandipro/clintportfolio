@@ -72,7 +72,7 @@ export default function TreatmentExpectations() {
                   </div>
                 )}
 
-                {/* Attached image + quote (e.g. Page 10 on #3, Page 14 on #4) */}
+                {/* Attached image + quote, or attached testimonial quote box (Page 10 on #3, Page 14 on #4, Page 12 on #5) */}
                 {item.image && item.attachedQuote ? (
                   <div className="mt-4 bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-6">
                     <div className="w-full sm:w-52 shrink-0 rounded-xl overflow-hidden border border-stone-200 bg-white">
@@ -92,6 +92,17 @@ export default function TreatmentExpectations() {
                         />
                       </p>
                     </div>
+                  </div>
+                ) : item.attachedQuote ? (
+                  <div className="mt-4 bg-white rounded-2xl border-2 border-dotted border-[#cda24f]/60 p-5 sm:p-6 space-y-2">
+                    <Quote className="w-6 h-6 text-[#cda24f]/50" />
+                    <p className="text-stone-800 text-sm sm:text-base leading-relaxed font-medium">
+                      <EditableText
+                        path={`treatmentExpectations.${idx}.attachedQuote`}
+                        defaultValue={item.attachedQuote}
+                        multiline={true}
+                      />
+                    </p>
                   </div>
                 ) : item.image ? (
                   <div className="mt-4 rounded-xl overflow-hidden border border-stone-200 bg-white max-w-2xl">

@@ -27,6 +27,7 @@ export default function Navbar({ onOpenCard }) {
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Slideshow', href: '#transformations' },
     { name: 'What to Expect', href: '#expectations' },
+    { name: 'Questionnaire', href: '#questionnaire' },
   ];
 
   return (
@@ -47,6 +48,18 @@ export default function Navbar({ onOpenCard }) {
               defaultValue="100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC"
               className="font-medium text-stone-200"
             />
+            <a
+              href={isEditMode ? undefined : "#booking"}
+              onClick={(e) => {
+                if (isEditMode) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              }}
+              className="inline-flex items-center gap-1 ml-1 sm:ml-2 px-2.5 py-0.5 rounded-full bg-[#cda24f] text-stone-950 font-bold text-[10px] sm:text-xs tracking-wide hover:bg-[#b88f3e] transition-colors"
+            >
+              🎉 Flat $50 Discount • First 100 Clients
+            </a>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-semibold">

@@ -108,6 +108,8 @@ export const treatmentExpectations = [
     number: "5",
     title: "Longer, Healthier Hair that will continue growing and being healthier.",
     description: "Break free and be happy with your own hair.",
+    // PDF Page 12 testimonial attached to #5
+    attachedQuote: "For me I love that my hair is growing again. I was stuck at a length for years and then the ends would split. Now, it's shiny, healthy and thriving. From wash, to blow dry to flat iron I’m done in one hour. I only pass thru the hair once with the flat iron. If my scarf falls off at night my edges are not sweated out and messy. It’s the same word for me. Easy breezy. No stress hair and I love it. I sing your praises everywhere I go.",
   },
   {
     number: "6",
@@ -135,20 +137,18 @@ export const pastedTestimonials = [
   }
 ];
 
-// Testimonials Slider: Remaining PDF Testimonials (Pages 12, 13, 16, 17, 19, 20, 21, 22, 26, 27)
+// Individual Section after Expectations: PDF Page 16 (1-Year Transformation)
+export const featuredOneYearTestimonial = {
+  id: "one-year-transformation",
+  image: "/media/pdf_assets/page_16_img_1.jpeg",
+  quote: "The keratin treatment has transformed my hair in one year. I am able to maintain growth without breakage and workout without sweat ruining my hairstyle. I have been receiving daily compliments about hair and people questioning me if I have weave or wig. No baby this long hair all mine. Thanks to Clint’s Portfolio."
+};
+
+// Testimonials Slider: Leftover PDF Testimonials (Pages 13, 17, 19, 20, 21, 22, 26, 27)
 export const testimonials = [
-  {
-    id: "easy-breezy",
-    quote: "For me I love that my hair is growing again. I was stuck at a length for years and then the ends would split. Now, it's shiny, healthy and thriving. From wash, to blow dry to flat iron I’m done in one hour. I only pass thru the hair once with the flat iron. If my scarf falls off at night my edges are not sweated out and messy. It’s the same word for me. Easy breezy. No stress hair and I love it. I sing your praises everywhere I go."
-  },
   {
     id: "six-month-growth",
     quote: "My hair would only grow so long and then it needed to be cut due to split ends. Clint recommended and then gave me a keratin treatment approximately 6 months ago. Since then my hair has grown longer than it ever has in my life. It is way past my shoulders and has exceeded my expectations in this short time period. It is longer, thicker, and so lustrous. I often receive compliments from both friends and strangers on the bounciness and texture of my hair. The keratin treatments have been a game changer in my hair care and growth journey and I am so grateful and excited to see how much longer it will grow."
-  },
-  {
-    id: "one-year-transformation",
-    image: "/media/pdf_assets/page_16_img_1.jpeg",
-    quote: "The keratin treatment has transformed my hair in one year. I am able to maintain growth without breakage and workout without sweat ruining my hairstyle. I have been receiving daily compliments about hair and people questioning me if I have weave or wig. No baby this long hair all mine. Thanks to Clint’s Portfolio."
   },
   {
     id: "detangling-wash-n-go",
