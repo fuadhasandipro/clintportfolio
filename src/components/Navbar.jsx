@@ -38,16 +38,17 @@ export default function Navbar({ onOpenCard }) {
           backgroundColor: barStyle.bg || '#1c1917',
           color: barStyle.textColor || '#f5f5f4'
         }}
-        className={`text-xs ${barStyle.paddingY || 'py-2'} px-4 border-b border-black/10 transition-colors`}
+        className={`text-xs ${barStyle.paddingY || 'py-1.5 sm:py-2'} px-3 sm:px-4 border-b border-black/10 transition-colors`}
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#cda24f] animate-pulse"></span>
-            <EditableText
-              path="headerConfig.announcement"
-              defaultValue="100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC"
-              className="font-medium text-stone-200"
-            />
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="hidden md:inline-block w-2 h-2 rounded-full bg-[#cda24f] animate-pulse shrink-0"></span>
+            <span className="hidden md:inline font-medium text-stone-200 truncate">
+              <EditableText
+                path="headerConfig.announcement"
+                defaultValue="100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC"
+              />
+            </span>
             <a
               href={isEditMode ? undefined : "#booking"}
               onClick={(e) => {
@@ -56,13 +57,14 @@ export default function Navbar({ onOpenCard }) {
                   e.stopPropagation();
                 }
               }}
-              className="inline-flex items-center gap-1 ml-1 sm:ml-2 px-2.5 py-0.5 rounded-full bg-[#cda24f] text-stone-950 font-bold text-[10px] sm:text-xs tracking-wide hover:bg-[#b88f3e] transition-colors"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#cda24f] text-stone-950 font-bold text-[10px] sm:text-xs tracking-wide hover:bg-[#b88f3e] transition-colors whitespace-nowrap shrink-0"
             >
-              🎉 Flat $50 Discount • First 100 Clients
+              <span className="sm:hidden">🎉 $50 OFF</span>
+              <span className="hidden sm:inline">🎉 Flat $50 OFF • First 100 Clients</span>
             </a>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-semibold">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-semibold shrink-0">
             <a
               href={isEditMode ? undefined : `tel:${cfg.phoneRaw || '+12025671190'}`}
               onClick={(e) => {
@@ -71,16 +73,16 @@ export default function Navbar({ onOpenCard }) {
                   e.stopPropagation();
                 }
               }}
-              className="hover:text-[#cda24f] transition-colors flex items-center gap-1"
+              className="hover:text-[#cda24f] transition-colors flex items-center gap-1 whitespace-nowrap"
             >
               <Phone className="w-3.5 h-3.5 text-[#cda24f]" />
-              <span>Call: </span>
+              <span className="hidden sm:inline">Call: </span>
               <EditableText
                 path="siteConfig.phone"
                 defaultValue="(202) 567-1190"
               />
             </a>
-            <span className="text-stone-600 hidden sm:inline">|</span>
+            <span className="text-stone-600">|</span>
             <a
               href={isEditMode ? undefined : `https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=Hi%20Clint,%20I'd%20like%20to%20claim%20the%20$50%20OFF%20discount%20for%20first%20100%20customers`}
               onClick={(e) => {
@@ -91,7 +93,7 @@ export default function Navbar({ onOpenCard }) {
               }}
               target={isEditMode ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="text-[#cda24f] hover:text-white transition-colors flex items-center gap-1"
+              className="text-[#cda24f] hover:text-white transition-colors flex items-center gap-1 whitespace-nowrap"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <EditableText

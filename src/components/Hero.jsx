@@ -34,59 +34,54 @@ export default function Hero() {
 
         {/* PDF Page 1: Editorial Title & Tagline */}
         <div className="max-w-4xl mx-auto text-center space-y-5">
-          <div className="inline-flex flex-col items-center gap-2">
-            <div className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#cda24f]/10 border border-[#cda24f]/35 shadow-xs">
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-[#cda24f]" />
+          <div className="inline-flex flex-col items-center gap-2.5">
+            <div className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#cda24f]/10 border border-[#cda24f]/35 shadow-xs">
+              <Sparkles className="w-4 h-4 sm:w-6 sm:h-6 text-[#cda24f] shrink-0" />
               <EditableText
                 path="siteConfig.taglineKicker"
                 defaultValue="The Revolution in Black Haircare"
                 tag="span"
-                className="font-serif italic text-xl sm:text-3xl md:text-4xl font-bold tracking-wide text-stone-900"
+                className="font-serif italic text-base sm:text-3xl md:text-4xl font-bold tracking-wide text-stone-900"
               />
             </div>
-            <p className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#cda24f] tracking-wide">
-              <EditableText
-                path="siteConfig.taglineSubKicker"
-                defaultValue="Is here."
-              />
-            </p>
             <a
               href="#booking"
-              className="mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
             >
               🎉 Flat $50 Discount for First 100 Clients
             </a>
           </div>
 
-          <h1 className="font-serif text-[26px] sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.2] text-[#1c1917]">
-            <span className="inline-block whitespace-nowrap font-black text-[#cda24f] underline decoration-[#cda24f]/30 underline-offset-4">
+          <h1 className="font-serif text-[24px] sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.45] sm:leading-[1.25] text-[#1c1917] px-1">
+            <span className="inline-block font-black text-[#cda24f] underline decoration-[#cda24f]/30 underline-offset-4">
               <EditableText
                 path="siteConfig.taglineBold"
                 defaultValue='"One Treatment"'
               />
             </span>
             <br />
-            <span className="inline-block text-[#cda24f] font-bold my-0.5">
+            <span className="inline-block text-[#cda24f] font-bold my-1">
               <EditableText
                 path="siteConfig.taglineConnector"
                 defaultValue="&"
               />
             </span>
             <br />
-            <span className="inline-block whitespace-nowrap font-bold underline decoration-[#cda24f] decoration-4 underline-offset-8">
+            <span className="inline-block font-bold underline decoration-[#cda24f] decoration-4 underline-offset-4 sm:underline-offset-8 mb-1 sm:mb-0">
               <EditableText
                 path="siteConfig.taglineFocus1"
                 defaultValue='My "Black Women,'
               />
-            </span>{' '}
-            <span className="inline-block whitespace-nowrap font-bold text-stone-900">
+            </span>
+            <br className="sm:hidden" />{' '}
+            <span className="inline-block font-bold text-stone-900">
               <EditableText
                 path="siteConfig.taglineFocus2"
                 defaultValue='your “HAIR”'
               />
             </span>
             <br />
-            <span className="inline-block font-normal text-stone-700 italic mt-1">
+            <span className="inline-block font-normal text-stone-700 italic mt-1.5">
               <EditableText
                 path="siteConfig.taglineClosing"
                 defaultValue="will never be the same again!"

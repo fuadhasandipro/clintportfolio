@@ -63,7 +63,7 @@ export default function App() {
         <Navbar onOpenCard={() => setCardModalOpen(true)} />
 
         {/* Main Flow */}
-        <main className='mt-[100px]'>
+        <main className='mt-[88px] sm:mt-[100px]'>
           {/* PDF Pages 1 & 2 + Horizontal Promo Video */}
           <Hero />
 
