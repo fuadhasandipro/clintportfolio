@@ -58,34 +58,35 @@ export default function Hero() {
             </a>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.15] text-[#1c1917]">
-            <span className="font-black text-[#cda24f] underline decoration-[#cda24f]/30 underline-offset-4">
+          <h1 className="font-serif text-[26px] sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.2] text-[#1c1917]">
+            <span className="inline-block whitespace-nowrap font-black text-[#cda24f] underline decoration-[#cda24f]/30 underline-offset-4">
               <EditableText
                 path="siteConfig.taglineBold"
                 defaultValue='"One Treatment"'
               />
-            </span>{' '}
-            <span className="text-[#cda24f] font-bold">
+            </span>
+            <br />
+            <span className="inline-block text-[#cda24f] font-bold my-0.5">
               <EditableText
                 path="siteConfig.taglineConnector"
                 defaultValue="&"
               />
             </span>
-            <br className="hidden sm:inline" />{' '}
-            <span className="font-bold underline decoration-[#cda24f] decoration-4 underline-offset-8">
+            <br />
+            <span className="inline-block whitespace-nowrap font-bold underline decoration-[#cda24f] decoration-4 underline-offset-8">
               <EditableText
                 path="siteConfig.taglineFocus1"
                 defaultValue='My "Black Women,'
               />
             </span>{' '}
-            <span className="font-bold text-stone-900">
+            <span className="inline-block whitespace-nowrap font-bold text-stone-900">
               <EditableText
                 path="siteConfig.taglineFocus2"
                 defaultValue='your “HAIR”'
               />
-            </span>{' '}
-            <br className="hidden sm:inline" />
-            <span className="font-normal text-stone-700 italic">
+            </span>
+            <br />
+            <span className="inline-block font-normal text-stone-700 italic mt-1">
               <EditableText
                 path="siteConfig.taglineClosing"
                 defaultValue="will never be the same again!"

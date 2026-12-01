@@ -17,7 +17,7 @@ export const siteConfig = {
 
   // PDF Page 1
   taglineKicker: "The Revolution in Black Haircare",
-  taglineSubKicker: "Is here.",
+  taglineSubKicker: "",
   taglineBold: '"One Treatment"',
   taglineConnector: "&",
   taglineFocus1: 'My "Black Women,',
