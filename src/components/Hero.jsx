@@ -102,18 +102,7 @@ export default function Hero() {
             </div>
 
             <div className="flex-1 text-center sm:text-left space-y-3">
-              <p className="font-serif text-lg sm:text-xl font-bold text-stone-900">
-                <EditableText
-                  path="siteConfig.formulationIntro"
-                  defaultValue="This is not your typical Keratin treatments of the past."
-                />
-              </p>
-              <p className="text-xs uppercase tracking-widest text-[#cda24f] font-bold">
-                <EditableText
-                  path="siteConfig.formulationLead"
-                  defaultValue="This is"
-                />
-              </p>
+
               <p className="font-serif italic text-lg sm:text-xl font-semibold text-[#1c1917] leading-relaxed">
                 <EditableText
                   path="siteConfig.poweredBy"
