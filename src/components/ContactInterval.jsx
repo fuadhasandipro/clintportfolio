@@ -11,7 +11,7 @@ export default function ContactInterval() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
         <div className="space-y-1">
           <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#cda24f]/20 border border-[#cda24f]/40 text-[#cda24f] text-[11px] font-bold uppercase tracking-wider mb-1">
-            🎉 Flat $50 Discount for First 100 Clients
+            🎉 $50 Discount for First 100 Clients
           </span>
           <p className="font-serif text-xl sm:text-2xl font-bold text-[#cda24f]">
             Your next step to Beautiful, Healthy Hair

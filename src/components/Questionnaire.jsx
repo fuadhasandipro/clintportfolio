@@ -25,7 +25,7 @@ export default function Questionnaire() {
   const [submitted, setSubmitted] = useState(false);
 
   const struggleOptions = [
-    'Silk press reverts immediately from humidity or summer heat',
+    'Silk press reverts from humidity or summer heat',
     'Not wanting to workout / sweat because of reverting hair',
     'Painful, exhausting wash days & detangling tears (you or kids)',
     'Wash-n-Go confirms extreme shrinkage ("Shrinkage is real")',

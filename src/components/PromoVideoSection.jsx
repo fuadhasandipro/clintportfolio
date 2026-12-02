@@ -47,6 +47,12 @@ export default function PromoVideoSection() {
           </div>
 
           <div className="flex-1 text-center md:text-left space-y-4">
+            <a
+              href="#booking"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
+            >
+              🎉 $50 Discount for First 100 Clients
+            </a>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
               See How One Treatment Evens &amp; Transforms Two-Textured Hair
             </h3>

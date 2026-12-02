@@ -60,7 +60,7 @@ export default function Navbar({ onOpenCard }) {
               className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#cda24f] text-stone-950 font-bold text-[10px] sm:text-xs tracking-wide hover:bg-[#b88f3e] transition-colors whitespace-nowrap shrink-0"
             >
               <span className="sm:hidden">🎉 $50 OFF</span>
-              <span className="hidden sm:inline">🎉 Flat $50 OFF • First 100 Clients</span>
+              <span className="hidden sm:inline">🎉 $50 OFF • First 100 Clients</span>
             </a>
           </div>
 

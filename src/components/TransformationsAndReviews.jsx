@@ -103,38 +103,54 @@ export default function TransformationsAndReviews() {
 
               {/* Slide Content */}
               <div className="p-6 sm:p-10">
-                <div className={`flex flex-col ${currentTesti.image ? 'lg:flex-row items-center gap-8 lg:gap-10' : 'items-center text-center max-w-3xl mx-auto'}`}>
-                  {currentTesti.image && (
-                    <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-white">
-                      <img
-                        src={currentTesti.image}
-                        alt={currentTesti.title || 'Client Transformation'}
-                        className="w-full h-auto max-h-[460px] object-contain block mx-auto"
-                      />
+                {(() => {
+                  const hasMedia = Boolean(currentTesti.video || currentTesti.image);
+                  return (
+                    <div className={`flex flex-col ${hasMedia ? 'lg:flex-row items-center gap-8 lg:gap-10' : 'items-center text-center max-w-3xl mx-auto'}`}>
+                      {currentTesti.video ? (
+                        <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-black">
+                          <video
+                            key={currentTesti.video}
+                            src={currentTesti.video}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-auto max-h-[460px] object-contain block mx-auto"
+                          />
+                        </div>
+                      ) : currentTesti.image ? (
+                        <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-white">
+                          <img
+                            src={currentTesti.image}
+                            alt={currentTesti.title || 'Client Transformation'}
+                            className="w-full h-auto max-h-[460px] object-contain block mx-auto"
+                          />
+                        </div>
+                      ) : null}
+
+                      <div className={`flex-1 space-y-5 ${hasMedia ? '' : 'py-2'}`}>
+                        {currentTesti.title && (
+                          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#cda24f]">
+                            <EditableText
+                              path={`testimonials.${safeTestiIdx}.title`}
+                              defaultValue={currentTesti.title}
+                            />
+                          </h3>
+                        )}
+
+                        <Quote className={`w-8 h-8 text-[#cda24f]/40 ${hasMedia ? '' : 'mx-auto'}`} />
+
+                        <p className="text-stone-800 text-base sm:text-lg leading-relaxed font-medium whitespace-pre-line">
+                          <EditableText
+                            path={`testimonials.${safeTestiIdx}.quote`}
+                            defaultValue={currentTesti.quote}
+                            multiline={true}
+                          />
+                        </p>
+                      </div>
                     </div>
-                  )}
-
-                  <div className={`flex-1 space-y-5 ${currentTesti.image ? '' : 'py-2'}`}>
-                    {currentTesti.title && (
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#cda24f]">
-                        <EditableText
-                          path={`testimonials.${safeTestiIdx}.title`}
-                          defaultValue={currentTesti.title}
-                        />
-                      </h3>
-                    )}
-
-                    <Quote className={`w-8 h-8 text-[#cda24f]/40 ${currentTesti.image ? '' : 'mx-auto'}`} />
-
-                    <p className="text-stone-800 text-base sm:text-lg leading-relaxed font-medium whitespace-pre-line">
-                      <EditableText
-                        path={`testimonials.${safeTestiIdx}.quote`}
-                        defaultValue={currentTesti.quote}
-                        multiline={true}
-                      />
-                    </p>
-                  </div>
-                </div>
+                  );
+                })()}
               </div>
             </div>
           )}

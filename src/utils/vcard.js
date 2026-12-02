@@ -6,7 +6,7 @@ FN:Clint McPherson - Clint Portfolio
 ORG:Clint Portfolio
 TITLE:Master Healthy Hair Specialist & Texture Artist
 TEL;TYPE=CELL,VOICE,pref:+12025671190
-EMAIL;TYPE=WORK,INTERNET:clintportfolio@gmail.com
+EMAIL;TYPE=WORK,INTERNET:clintportfolio@yahoo.com
 EMAIL;TYPE=HOME,INTERNET:clintportfolio@yahoo.com
 URL:https://ctosy.com
 NOTE:One Treatment & Black Women's Hair Will Never Be The Same Again. Formaldehyde-Free Keratin Transformation Specialist.

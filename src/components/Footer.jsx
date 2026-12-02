@@ -147,13 +147,13 @@ export default function Footer({ onOpenCard }) {
             </a>
 
             <a 
-              href={`mailto:${cfg.email || 'clintportfolio@gmail.com'}`} 
+              href={`mailto:${cfg.email || 'clintportfolio@yahoo.com'}`} 
               className="flex items-center gap-3 text-stone-300 hover:text-white transition-colors"
             >
               <Mail className="w-4 h-4 text-[#cda24f] shrink-0" />
               <EditableText
                 path="siteConfig.email"
-                defaultValue={cfg.email || "clintportfolio@gmail.com"}
+                defaultValue={cfg.email || "clintportfolio@yahoo.com"}
               />
             </a>
 

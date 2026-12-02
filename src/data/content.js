@@ -8,7 +8,7 @@ export const siteConfig = {
   phone: "(202) 567-1190",
   phoneRaw: "+12025671190",
   whatsappNumber: "12025671190",
-  email: "clintportfolio@gmail.com",
+  email: "clintportfolio@yahoo.com",
   emailAlt: "clintportfolio@yahoo.com",
   instagram: "https://instagram.com/ctosy_3h",
   instagramHandle: "@ctosy_3h",
@@ -19,7 +19,7 @@ export const siteConfig = {
 
   // PDF Page 1
   taglineKicker: "The Revolution in Black Haircare",
-  taglineSubKicker: "",
+  taglineSubKicker: "is here",
   taglineBold: '"One Treatment"',
   taglineConnector: "&",
   taglineFocus1: 'My "Black Women,',
@@ -40,7 +40,7 @@ export const siteConfig = {
   painPointsTitle: "Ladies, can you relate to any of these struggles?",
 
   // PDF Page 9
-  expectationsTitle: 'What will this "One Treatment" do for me, you ask?',
+  expectationsTitle: 'So, What will this "One Treatment" do for me, you ask?',
 
   themeColors: {
     primary: "#cda24f",
@@ -86,10 +86,10 @@ export const treatmentExpectations = [
     number: "1",
     title: 'Effortless "Manageability" and Way easier wash days.',
     description: "In our clients own words, way easier Wash & Detangling, Blowdrying and Styling my own hair.",
-    quote: '"The Shrinkage is not Real anymore "',
   },
   {
     number: "2",
+    title: '"The Shrinkage is not Real anymore"',
     description: "A more Defined Elongated Curl pattern, so Wash-n-Go styles will be easy and beautiful without the need for all the heavy costly products.",
   },
   {
@@ -164,7 +164,7 @@ export const testimonials = [
   },
   {
     id: "track-athlete",
-    quote: "Your Clint did an amazing job. I’ve been wanting to get Keratin for a while but my mom hesitated until talking to Clint who’s done her hair for over 20 years. He’s knowledgeable and professional so she trusted his opinion. Plus his Keratin doesn’t use formaldehyde which is safer. As a track athlete I have practice 6 days a week and meets almost every week. Before the Keratin my hair wouldn’t grow and was difficult to style with my schedule. But now it’s super soft and manageable. I can easily style it on my own and it’s starting to grow again because I don’t have to put as much heat on it anymore."
+    quote: "Clint did an amazing job. I’ve been wanting to get Keratin for a while but my mom hesitated until talking to Clint who’s done her hair for over 20 years. He’s knowledgeable and professional so she trusted his opinion. Plus his Keratin doesn’t use formaldehyde which is safer. As a track athlete I have practice 6 days a week and meets almost every week. Before the Keratin my hair wouldn’t grow and was difficult to style with my schedule. But now it’s super soft and manageable. I can easily style it on my own and it’s starting to grow again because I don’t have to put as much heat on it anymore."
   },
   {
     id: "nyc-traveler",
@@ -172,7 +172,7 @@ export const testimonials = [
   },
   {
     id: "4c-hair",
-    quote: "Your I have tried multiple chemical treatments to manage my dense, fine stranded 4c hair all resulted in breakage. I had been interested in a keratin treatment, but was weary of other products with harsh chemicals like formaldehyde. Clint reassured me his product is formaldehyde-free & since my treatment, my hair is silky and my wash & styling time has decreased from days to a couple hours. Through each wash and flat iron my hair has stayed silky soft. I’m excited to see my hair thriving and would absolutely recommend this service."
+    quote: "I have tried multiple chemical treatments to manage my dense, fine stranded 4c hair all resulted in breakage. I had been interested in a keratin treatment, but was weary of other products with harsh chemicals like formaldehyde. Clint reassured me his product is formaldehyde-free & since my treatment, my hair is silky and my wash & styling time has decreased from days to a couple hours. Through each wash and flat iron my hair has stayed silky soft. I’m excited to see my hair thriving and would absolutely recommend this service."
   },
   {
     id: "racquel",

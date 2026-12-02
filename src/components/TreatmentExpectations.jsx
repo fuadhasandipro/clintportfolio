@@ -24,7 +24,7 @@ export default function TreatmentExpectations() {
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1c1917]">
             <EditableText
               path="siteConfig.expectationsTitle"
-              defaultValue='What will this "One Treatment" do for me, you ask?'
+              defaultValue='So, What will this "One Treatment" do for me, you ask?'
             />
           </h2>
         </div>

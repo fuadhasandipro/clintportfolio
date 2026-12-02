@@ -44,12 +44,12 @@ export default function Hero() {
                 className="font-serif italic text-base sm:text-3xl md:text-4xl font-bold tracking-wide text-stone-900"
               />
             </div>
-            <a
-              href="#booking"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
-            >
-              🎉 Flat $50 Discount for First 100 Clients
-            </a>
+            <EditableText
+              path="siteConfig.taglineSubKicker"
+              defaultValue="is here"
+              tag="p"
+              className="font-serif italic text-xl sm:text-3xl md:text-4xl font-bold tracking-wide text-stone-900"
+            />
           </div>
 
           <h1 className="font-serif text-[24px] sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.45] sm:leading-[1.25] text-[#1c1917] px-1">
