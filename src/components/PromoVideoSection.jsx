@@ -28,7 +28,7 @@ export default function PromoVideoSection() {
                 muted={isMuted}
                 loop
                 playsInline
-                preload="auto"
+                preload="metadata"
                 className="w-full max-h-[420px] object-contain block mx-auto"
               />
               <button

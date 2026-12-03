@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { EditableText, EditableSection } from './EditableComponents';
@@ -11,6 +11,24 @@ export default function TransformationsAndReviews() {
 
   const [testiIdx, setTestiIdx] = useState(0);
   const [slideIdx, setSlideIdx] = useState(0);
+
+  // Preload testimonial and slideshow images in the background for instant slide switching
+  useEffect(() => {
+    const urls = new Set();
+    testiList.forEach((t) => {
+      if (t.image) urls.add(t.image);
+      if (t.poster) urls.add(t.poster);
+      if (Array.isArray(t.images)) t.images.forEach((u) => urls.add(u));
+    });
+    slides.forEach((s) => {
+      if (s.src) urls.add(s.src);
+      if (Array.isArray(s.images)) s.images.forEach((u) => urls.add(u));
+    });
+    urls.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, [testiList, slides]);
 
   const safeTestiIdx = testiList.length > 0 ? testiIdx % testiList.length : 0;
   const currentTesti = testiList[safeTestiIdx];
@@ -108,14 +126,14 @@ export default function TransformationsAndReviews() {
                   return (
                     <div className={`flex flex-col ${hasMedia ? 'lg:flex-row items-center gap-8 lg:gap-10' : 'items-center text-center max-w-3xl mx-auto'}`}>
                       {currentTesti.video ? (
-                        <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-black">
+                        <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-black min-h-[240px] flex items-center justify-center">
                           <video
                             key={currentTesti.video}
                             controls
                             playsInline
-                            preload="auto"
+                            preload="metadata"
                             poster={currentTesti.poster}
-                            className="w-full h-auto max-h-[460px] object-contain block mx-auto"
+                            className="w-full h-auto max-h-[460px] aspect-video object-contain block mx-auto"
                           >
                             <source src={currentTesti.video} type="video/mp4" />
                             Your browser does not support the video tag.
@@ -139,7 +157,7 @@ export default function TransformationsAndReviews() {
                           ))}
                         </div>
                       ) : currentTesti.image ? (
-                        <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-white">
+                        <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-white min-h-[240px] flex items-center justify-center">
                           <img
                             src={currentTesti.image}
                             alt={currentTesti.title || 'Client Transformation'}
