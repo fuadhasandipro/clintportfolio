@@ -3,24 +3,25 @@ import * as defaultData from '../data/content';
 
 const ContentContext = createContext(null);
 
+
 export function ContentProvider({ children }) {
   return (
     <ContentContext.Provider
       value={{
         content: defaultData,
-        updateContent: () => {},
+        updateContent: () => { },
         isAdmin: false,
         showAdminTrigger: false,
-        setShowAdminTrigger: () => {},
+        setShowAdminTrigger: () => { },
         isEditMode: false,
-        setIsEditMode: () => {},
+        setIsEditMode: () => { },
         login: () => ({ success: false, message: 'Static mode enabled.' }),
-        logout: () => {},
-        saveToCloudflare: async () => {},
+        logout: () => { },
+        saveToCloudflare: async () => { },
         isSaving: false,
         saveStatus: null,
         r2Status: { connected: false, bucket: '', publicUrl: '' },
-        resetToDefault: () => {},
+        resetToDefault: () => { },
       }}
     >
       {children}

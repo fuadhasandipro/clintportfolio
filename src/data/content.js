@@ -261,6 +261,29 @@ export const transformationSlides = [
     id: "short-hair-split-2",
     type: "image",
     src: "/media/short-hair-split-2.jpg",
+  },
+  {
+    id: "slide-11-12",
+    type: "gallery",
+    images: [
+      "/media/slide-11.jpg",
+      "/media/slide-12.jpg"
+    ],
+  },
+  {
+    id: "slide-21",
+    type: "image",
+    src: "/media/slide-21.jpg",
+  },
+  {
+    id: "slide-31",
+    type: "image",
+    src: "/media/slide-31.jpg",
+  },
+  {
+    id: "slide-41",
+    type: "image",
+    src: "/media/slide-41.jpg",
   }
 ];
 

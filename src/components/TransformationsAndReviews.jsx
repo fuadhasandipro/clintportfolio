@@ -249,7 +249,7 @@ export default function TransformationsAndReviews() {
               <div className="p-5 sm:p-8 space-y-5">
                 <div className="rounded-2xl overflow-hidden border border-stone-200 bg-black flex items-center justify-center">
                   {currentSlide.type === 'gallery' ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-stone-900 w-full">
+                    <div className={`grid grid-cols-1 ${(currentSlide.images || []).length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 p-4 bg-stone-900 w-full`}>
                       {(currentSlide.images || []).map((imgSrc, i) => (
                         <div key={i} className="rounded-xl overflow-hidden bg-black flex items-center justify-center">
                           <img
