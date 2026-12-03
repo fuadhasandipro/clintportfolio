@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { ContentProvider } from './context/ContentContext';
-import VisualStudioDrawer from './components/VisualStudioDrawer';
-import AdminEditorToolbar from './components/AdminEditorToolbar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PainPoints from './components/PainPoints';
@@ -45,10 +43,6 @@ export default function App() {
   return (
     <ContentProvider>
       <div className="min-h-screen bg-[#faf9f6] text-[#1c1917] selection:bg-[#cda24f] selection:text-stone-950">
-
-        {/* Admin Professional Studio Drawer & Auth Gate */}
-        <AdminEditorToolbar />
-        <VisualStudioDrawer />
 
         {/* Hidden Audio Element for Pre-Recorded Studio Voice with Autoplay */}
         <audio

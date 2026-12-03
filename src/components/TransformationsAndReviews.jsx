@@ -104,19 +104,39 @@ export default function TransformationsAndReviews() {
               {/* Slide Content */}
               <div className="p-6 sm:p-10">
                 {(() => {
-                  const hasMedia = Boolean(currentTesti.video || currentTesti.image);
+                  const hasMedia = Boolean(currentTesti.video || currentTesti.image || (currentTesti.images && currentTesti.images.length > 0));
                   return (
                     <div className={`flex flex-col ${hasMedia ? 'lg:flex-row items-center gap-8 lg:gap-10' : 'items-center text-center max-w-3xl mx-auto'}`}>
                       {currentTesti.video ? (
                         <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-black">
                           <video
                             key={currentTesti.video}
-                            src={currentTesti.video}
                             controls
                             playsInline
-                            preload="metadata"
+                            preload="auto"
+                            poster={currentTesti.poster}
                             className="w-full h-auto max-h-[460px] object-contain block mx-auto"
-                          />
+                          >
+                            <source src={currentTesti.video} type="video/mp4" />
+                            Your browser does not support the video tag.
+                          </video>
+                        </div>
+                      ) : currentTesti.images && currentTesti.images.length > 0 ? (
+                        <div className="w-full lg:w-5/12 shrink-0 grid grid-cols-3 lg:grid-cols-2 gap-2.5">
+                          {currentTesti.images.map((imgSrc, i) => (
+                            <div
+                              key={i}
+                              className={`rounded-xl overflow-hidden border border-stone-200 bg-white ${
+                                currentTesti.images.length === 3 && i === 2 ? 'lg:col-span-2' : ''
+                              }`}
+                            >
+                              <img
+                                src={imgSrc}
+                                alt={currentTesti.title ? `${currentTesti.title} ${i + 1}` : `Client Transformation ${i + 1}`}
+                                className="w-full h-40 sm:h-48 object-cover block"
+                              />
+                            </div>
+                          ))}
                         </div>
                       ) : currentTesti.image ? (
                         <div className="w-full lg:w-5/12 shrink-0 rounded-2xl overflow-hidden border border-stone-200 bg-white">

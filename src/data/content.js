@@ -155,12 +155,13 @@ export const testimonials = [
   {
     id: "detangling-wash-n-go",
     image: "/media/pdf_assets/page_17_img_1.jpeg",
-    quote: "I tried this keratin treatment and my hair feels super soft, smooth, and much easier to detangle now. It made brushing so much quicker and way less frustrating."
+    quote: "I tried this keratin treatment and my hair feels super soft, smooth, and much easier to detangle now. It made brushing so much quicker and way less frustrating.\n\nFrom Mom: I noticed it was easier to manage even while she was swimming a lot. And it made it so much easier for her to handle and do her own hair."
   },
   {
     id: "summer-heat",
-    image: "/media/pdf_assets/page_19_img_1.jpeg",
-    quote: ". My hair has stayed looking fabulous all summer even throughout the swiltering heat. I'm still able to workout and be outside without it reverting."
+    video: "/media/adia-testimonial.mp4",
+    poster: "/media/adia-testimonial-thumb.jpg",
+    quote: "My hair has stayed looking fabulous all summer even throughout the swiltering heat. I'm still able to workout and be outside without it reverting."
   },
   {
     id: "track-athlete",
@@ -182,6 +183,34 @@ export const testimonials = [
     id: "sharon",
     title: "Sharon’s testimony:",
     quote: "My keratin treatment has been really remarkable for me because it helped me to manage my gray hair, making it look neat and allowing me to feel confident with my gray hair.\n\nAlso, when I shampoo and condition my hair, I can literally comb through it, without it tangling. up on me. I can freely wear any style I want without it reverting due to heat or humidity, and I can manage my hair on my own if needed, without relying on a hairdresser, because it's that manageable. This was very difficult to do before the keratin treatment.\n\nI truly believe that the sky is the limit for me.\n\nThe keratin treatment has changed the feel of my hair. It feels different—plump and full. Right now, even though it’s a rainy and cloudy day, my curls are still locked in, and my hair remains bouncy and well-behaved.\n\nI would suggest to anyone give it a chance because it will do remarkable things for you and with any type of hair.\n\nLastly, I’m so, so glad that I trusted Clint whom I’ve been going to for more than 15 years to do this keratin treatment on my hair. What a success story this is.\n\nthanks, Clint for giving me this opportunity to tell my story 😋"
+  },
+  {
+    id: "adia-full",
+    title: "Adia's Testimonial",
+    quote: "The results of the keratin treatment have completely exceeded my expectations. My hair is dramatically softer, shinier, and easier to manage while still feeling healthy and full. Wash days and blow dries are so much faster now, detangling is easier, and I’ve noticed significantly less shedding overall. My curls have retained most of their coils, surprisingly. The treatment didn't overstretch my curls to the point of them being too straight.\n\nThe treatment also completely elevated my styling results. My silk presses have so much movement and shine without feeling stiff or heavy, and my flexi rod sets come out incredibly smooth, bouncy, and defined with amazing hold. The curls last longer, stay soft, and look polished without needing a ton of product.\n\nOverall, the keratin treatment made my hair more manageable, healthier-looking, and much easier to style while still maintaining body and versatility!"
+  },
+  {
+    id: "jackie-c",
+    title: "Jackie C., Client, Los Angeles, CA",
+    quote: "Before my keratin treatment, my hair grew but was prone to breakage and brittleness. It struggled to absorb moisture properly. After my keratin treatment, my hair became noticeably stronger, grew faster, and retained its length. It now stays moisturized, feels thicker, and has improved significantly within just six months after a single treatment. I plan to continue keratin treatments every six months, as my hair remains manageable with minimal shedding or breakage even after five months."
+  },
+  {
+    id: "patricia",
+    title: "Patricia's Testimonial",
+    quote: "My name is Patricia, I’m a client of Clint’s. Prior to getting a keratin treatment I was always challenged with what to do with my hair in the summer heat. Like any woman I want my hair to look nice and attractive in all seasons. Perms worked for a while but eventually resulted in hair damage, breakage and concern about absorption of chemicals through my scalp. So I tried braids, knotless braids. Both caused damage to my hairline even though I did my best Caring for my braided hair. Then my daughter suggested asking Clint about keratin, So I did. I have had two treatments. My hair feels soft, it’s flowing, does not look dry and is manageable. I can workout in the gym and go to an event the later that night and my hair looks great! In between seeing Clint it is much easier for me to do my own hair and it looks so nice. I don’t have to worry about traveling and having my hair only look nice for a few days, this is such a relief!\n\nI recommend keratin to all black women, we finally have an answer to beautiful healthy hair no matter what the weather or activity."
+  },
+  {
+    id: "transformed-curls",
+    quote: "I can honestly say this keratin treatment has completely transformed my hair in the best way! Before getting it done, my curls were very tight and tangled very easily no matter how careful and gentle I was. I tried so many different products and moisturizers, hoping something would make my hair more manageable but nothing really worked. Since getting the treatment I have noticed a huge difference my hair is so much smoother, softer, and easier to manage on a daily basis.\n\nThis treatment truly gave me the results I had been searching for all along. It’s made my routine easier and my hair so much more enjoyable to wear. I couldn’t be happier with the results."
+  },
+  {
+    id: "loving-hair",
+    images: [
+      "/media/loving-hair-1.jpg",
+      "/media/loving-hair-2.jpg",
+      "/media/loving-hair-3.jpg"
+    ],
+    quote: "I’ve been loving my hair since getting the keratin treatment! It’s so much more manageable & doesn’t frizz or puff up nearly as easily as it used to. It’s made taking care of my hair so much easier. I’ve also noticed that both my hair & my daughter’s have been growing, which makes me even happier! Thank you, Clint, for taking such good care of our hair 🥰"
   }
 ];
 
@@ -222,6 +251,16 @@ export const transformationSlides = [
     id: "page-17",
     type: "image",
     src: "/media/pdf_assets/page_17_img_1.jpeg",
+  },
+  {
+    id: "short-hair-split-1",
+    type: "image",
+    src: "/media/short-hair-split-1.jpg",
+  },
+  {
+    id: "short-hair-split-2",
+    type: "image",
+    src: "/media/short-hair-split-2.jpg",
   }
 ];
 
