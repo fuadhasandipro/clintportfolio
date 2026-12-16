@@ -1,4 +1,4 @@
-export const _schemaVersion = 2;
+export const _schemaVersion = 3;
 
 export const siteConfig = {
   businessName: "Clint Portfolio",
@@ -16,6 +16,15 @@ export const siteConfig = {
   tiktokHandle: "@ctosy3h",
   location: "Washington, DC / DMV Area",
   serviceNote: "Serving Washington, DC & the DMV • Clients Travel Nationwide & From New York",
+
+  // SEO & Brand Assets
+  seoTitle: "Clint Portfolio | One Treatment + Black Women's Hair Will Never Be The Same Again",
+  seoDescription: "Experience healthy hair liberation with Clint Portfolio. Formaldehyde-free Glyoxylic Carbocysteine & pure Keratin treatment with exclusive Abaco Neem Oil. Humidity-proof, sweat-proof, effortless wash days.",
+  logoTransparent: "/media/clint-logo-transparent.png",
+  logoLight: "/media/clintportfolio-logo-light.png",
+  favicon: "/media/brand-symbol.png",
+  voiceoverAudio: "/media/tagline-voice.mp3",
+  voiceoverLabel: "Clint's Voice",
 
   // PDF Page 1
   taglineKicker: "The Revolution in Black Haircare",
@@ -41,6 +50,10 @@ export const siteConfig = {
 
   // PDF Page 9
   expectationsTitle: 'So, What will this "One Treatment" do for me, you ask?',
+
+  // Testimonials Slider Headings
+  testimonialsHeading: "Testimonial",
+  testimonialsClosingQuote: "All these beautiful Black women can't be wrong",
 
   themeColors: {
     primary: "#cda24f",
@@ -289,25 +302,130 @@ export const transformationSlides = [
 
 export const headerConfig = {
   announcement: "100% Formaldehyde-Free Glyoxylic Keratin • Washington, DC",
+  promoBadgeMobile: "🎉 $50 OFF",
+  promoBadgeDesktop: "🎉 $50 OFF • First 100 Clients",
+  whatsappPrefill: "Hi Clint, I'd like to claim the $50 OFF discount for first 100 customers",
   phone: "(202) 567-1190",
   whatsappText: "WhatsApp",
   digitalCardBtn: "Digital Card",
   ctaBtn: "Book Now",
+  mobileSlideshowBtn: "View Results Slideshow",
+  navLinks: [
+    { name: "The Struggles", href: "#struggles" },
+    { name: "Testimonials", href: "#testimonials" },
+    { name: "Slideshow", href: "#transformations" },
+    { name: "What to Expect", href: "#expectations" },
+    { name: "Questionnaire", href: "#questionnaire" },
+  ],
+};
+
+export const promoVideoConfig = {
+  badge: "🎉 $50 Discount for First 100 Clients",
+  heading: "See How One Treatment Evens & Transforms Two-Textured Hair",
+  description: "Watch Clint demonstrate the curl pattern created from root to ends—so you can wear your natural Wash-n-Go curls without puffing at the root, or wear your hair straight and work out without worrying about sweating it out or reverting.",
+  audioHint: "Tap the speaker icon on the video to hear Clint explain",
+};
+
+export const contactIntervalConfig = {
+  badge: "🎉 $50 Discount for First 100 Clients",
+  title: "Your next step to Beautiful, Healthy Hair",
+  whatsappBtn: "WhatsApp",
+  bookBtn: "Book Now",
+};
+
+export const questionnaireConfig = {
+  kicker: "Quick Consultation Questionnaire",
+  promoBadge: "🎉 $50 OFF First 100 Customers Special",
+  title: "Tell Clint About Your Hair",
+  subtitle: "Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals — and claim your $50 OFF discount.",
+  q1Title: "What are your Hair struggles?",
+  q1Subtitle: "Select all that apply to you:",
+  q1OtherPlaceholder: "Other struggles (optional)...",
+  struggleOptions: [
+    "Silk press reverts from humidity or summer heat",
+    "Not wanting to workout / sweat because of reverting hair",
+    "Painful, exhausting wash days & detangling tears (you or kids)",
+    'Wash-n-Go confirms extreme shrinkage ("Shrinkage is real")',
+    "Dryness, breakage, hair never seems to grow past shoulders",
+    "Defaulting to tight braids or wigs that tear up hairline",
+    "Menopause hot flashes & heat sensitivity",
+  ],
+  q2Title: "What services do you currently and consistently do to your Hair?",
+  q2Subtitle: "Select your regular maintenance styles:",
+  q2OtherPlaceholder: "Other services you currently do...",
+  serviceOptions: [
+    "Silk Press / Thermal Flat Ironing",
+    "Wash-n-Go with heavy creams & gels",
+    "Box Braids / Knotless / Protective Styles",
+    "Wigs / Weaves / Lace Fronts",
+    "Relaxers / Texturizers / Perms",
+    "Coloring / Highlights / Bleach",
+    "Strict DIY Natural Hair Care",
+  ],
+  q3Title: "If you had to fit your Perfect Hair into your lifestyle, what would that be and look like?",
+  q3Subtitle: "PS: You can describe your dream everyday styling freedom, gym workouts, or hair goals:",
+  q3Placeholder: "e.g., I want to exercise 4 days a week, wash my hair in 30 minutes without crying or heavy creams, and rock defined curls or silky straight styles without summer frizz...",
+  contactHeading: "Where should Clint reply to you?",
+  submitBtn: "Submit Questionnaire via WhatsApp",
+  thankYouTitle: "Thank You! Your Answers Are Ready",
+  thankYouSubtitle: "Clint looks forward to connecting with you. If your WhatsApp did not open automatically, click the button below to send your responses directly.",
 };
 
 export const bookingConfig = {
+  promoBadge: "🎉 $50 Discount for First 100 Clients",
   kicker: "Your next step to Beautiful, Healthy Hair",
   title: "Book Your Consultation",
   subtitle: "Send your details directly to Clint McPherson on WhatsApp to schedule your appointment.",
   specialistTitle: "Clint McPherson",
-  specialistSub: "Master Healthy Hair Specialist • 20+ Years"
+  specialistSub: "Master Healthy Hair Specialist • 20+ Years",
+  digitalCardBtn: "Save Digital Business Card",
+  submitBtn: "Book via WhatsApp",
+  hairTypeOptions: [
+    "Natural / Coily (4A-4C)",
+    "Curly / Wavy (3A-3C)",
+    "Two-Textured / Transitioning",
+    "Gray / Coarse Hair",
+    "Child / Teen Hair (10+)",
+  ],
+  goalOptions: [
+    "Silk Press & Wash-n-Go Freedom",
+    "Workout / Sweat-Proof Hair",
+    "Eliminate Shrinkage & Heavy Products",
+    "Easier Wash Days & Length Growth",
+  ],
+};
+
+export const digitalCardConfig = {
+  badge: "Digital Business Card",
+  locationSuffix: "(Serving DC & Nationwide)",
+  tagline: '"One Treatment + Black Women\'s Hair Will Never Be The Same Again"',
+  subTagline: "Formaldehyde-Free Glyoxylic Keratin & Abaco Neem Oil",
+  websiteUrl: "https://ctosy.com",
+  vcardNote: "One Treatment & Black Women's Hair Will Never Be The Same Again. Formaldehyde-Free Keratin Transformation Specialist.",
 };
 
 export const footerConfig = {
   quote: '"One Treatment" & My "Black Women, your “HAIR” will never be the same again!"',
   description: "Powered by Glyoxylic Carbocysteine Technology, Keratin Protein, Certified Organic Neem Oil, Vitamins, Shea Butter, and so much more.",
   cardButton: "Save Clint's Digital Business Card",
-  copyright: "© 2026 Clint Portfolio • Clint McPherson. All Rights Reserved."
+  quickNavHeading: "Quick Navigation",
+  quickLinks: [
+    { name: "Ladies, Do You Identify With These?", href: "#struggles" },
+    { name: "Client Testimonials", href: "#testimonials" },
+    { name: "Transformations Slideshow", href: "#transformations" },
+    { name: "What You Can Expect", href: "#expectations" },
+  ],
+  inquiriesHeading: "Direct Inquiries",
+  copyright: "© 2026 Clint Portfolio • Clint McPherson. All Rights Reserved.",
+  bottomLocation: "Washington, DC",
+  bottomLinkText: "Client Testimonials",
+};
+
+export const floatingBarConfig = {
+  callLabel: "Call",
+  whatsappLabel: "WhatsApp",
+  cardLabel: "Card",
+  bookLabel: "Book",
 };
 
 export const sectionStyles = {

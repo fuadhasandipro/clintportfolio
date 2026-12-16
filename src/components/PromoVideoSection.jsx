@@ -5,6 +5,7 @@ import { useContent } from '../context/ContentContext';
 export default function PromoVideoSection() {
   const { content } = useContent();
   const cfg = content.siteConfig || {};
+  const promoCfg = content.promoVideoConfig || {};
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
@@ -51,16 +52,16 @@ export default function PromoVideoSection() {
               href="#booking"
               className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
             >
-              🎉 $50 Discount for First 100 Clients
+              {promoCfg.badge || '🎉 $50 Discount for First 100 Clients'}
             </a>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
-              See How One Treatment Evens &amp; Transforms Two-Textured Hair
+              {promoCfg.heading || 'See How One Treatment Evens & Transforms Two-Textured Hair'}
             </h3>
             <p className="text-stone-700 text-base sm:text-lg leading-relaxed">
-              Watch Clint demonstrate the curl pattern created from root to ends—so you can wear your natural Wash-n-Go curls without puffing at the root, or wear your hair straight and work out without worrying about sweating it out or reverting.
+              {promoCfg.description || 'Watch Clint demonstrate the curl pattern created from root to ends—so you can wear your natural Wash-n-Go curls without puffing at the root, or wear your hair straight and work out without worrying about sweating it out or reverting.'}
             </p>
             <p className="text-xs font-semibold uppercase tracking-wider text-[#cda24f]">
-              Tap the speaker icon on the video to hear Clint explain
+              {promoCfg.audioHint || 'Tap the speaker icon on the video to hear Clint explain'}
             </p>
           </div>
         </div>

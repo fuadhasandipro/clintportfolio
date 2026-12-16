@@ -22,7 +22,7 @@ export default function Navbar({ onOpenCard }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
+  const navLinks = headerCfg.navLinks || [
     { name: 'The Struggles', href: '#struggles' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Slideshow', href: '#transformations' },
@@ -59,8 +59,8 @@ export default function Navbar({ onOpenCard }) {
               }}
               className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#cda24f] text-stone-950 font-bold text-[10px] sm:text-xs tracking-wide hover:bg-[#b88f3e] transition-colors whitespace-nowrap shrink-0"
             >
-              <span className="sm:hidden">🎉 $50 OFF</span>
-              <span className="hidden sm:inline">🎉 $50 OFF • First 100 Clients</span>
+              <span className="sm:hidden">{headerCfg.promoBadgeMobile || '🎉 $50 OFF'}</span>
+              <span className="hidden sm:inline">{headerCfg.promoBadgeDesktop || '🎉 $50 OFF • First 100 Clients'}</span>
             </a>
           </div>
 
@@ -84,7 +84,7 @@ export default function Navbar({ onOpenCard }) {
             </a>
             <span className="text-stone-600">|</span>
             <a
-              href={isEditMode ? undefined : `https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=Hi%20Clint,%20I'd%20like%20to%20claim%20the%20$50%20OFF%20discount%20for%20first%20100%20customers`}
+              href={isEditMode ? undefined : `https://wa.me/${cfg.whatsappNumber || '12025671190'}?text=${encodeURIComponent(headerCfg.whatsappPrefill || "Hi Clint, I'd like to claim the $50 OFF discount for first 100 customers")}`}
               onClick={(e) => {
                 if (isEditMode) {
                   e.preventDefault();
@@ -122,8 +122,8 @@ export default function Navbar({ onOpenCard }) {
           {/* Official Transparent Logo */}
           <a href="#" className="flex items-center group relative -top-1 sm:-top-1.5 py-0.5">
             <img
-              src="/media/clint-logo-transparent.png"
-              alt="Clint Portfolio"
+              src={cfg.logoTransparent || "/media/clint-logo-transparent.png"}
+              alt={cfg.businessName || "Clint Portfolio"}
               className="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-2xs"
             />
           </a>
@@ -221,7 +221,7 @@ export default function Navbar({ onOpenCard }) {
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center py-2.5 bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 font-bold text-sm rounded-lg"
             >
-              View Results Slideshow
+              {headerCfg.mobileSlideshowBtn || 'View Results Slideshow'}
             </a>
             <div className="grid grid-cols-2 gap-2">
               <a

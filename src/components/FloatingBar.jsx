@@ -5,6 +5,7 @@ import { useContent } from '../context/ContentContext';
 export default function FloatingBar({ onOpenCard }) {
   const { content } = useContent();
   const cfg = content.siteConfig || {};
+  const barCfg = content.floatingBarConfig || {};
 
   return (
     <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 p-2 sm:hidden shadow-lg font-sans">
@@ -16,7 +17,7 @@ export default function FloatingBar({ onOpenCard }) {
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-[10px] font-bold"
         >
           <Phone className="w-4 h-4 mb-0.5 text-[#cda24f]" />
-          <span>Call</span>
+          <span>{barCfg.callLabel || 'Call'}</span>
         </a>
 
         {/* WhatsApp */}
@@ -27,7 +28,7 @@ export default function FloatingBar({ onOpenCard }) {
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-emerald-50 text-emerald-800 text-[10px] font-bold border border-emerald-200"
         >
           <MessageCircle className="w-4 h-4 mb-0.5 text-emerald-600" />
-          <span>WhatsApp</span>
+          <span>{barCfg.whatsappLabel || 'WhatsApp'}</span>
         </a>
 
         {/* Digital Card */}
@@ -36,7 +37,7 @@ export default function FloatingBar({ onOpenCard }) {
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-[10px] font-bold cursor-pointer"
         >
           <CreditCard className="w-4 h-4 mb-0.5 text-[#cda24f]" />
-          <span>Card</span>
+          <span>{barCfg.cardLabel || 'Card'}</span>
         </button>
 
         {/* Book */}
@@ -45,7 +46,7 @@ export default function FloatingBar({ onOpenCard }) {
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-[#cda24f] hover:bg-[#b88f3e] text-stone-950 text-[10px] font-bold shadow-xs"
         >
           <ClipboardList className="w-4 h-4 mb-0.5" />
-          <span>Book</span>
+          <span>{barCfg.bookLabel || 'Book'}</span>
         </a>
 
       </div>

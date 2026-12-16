@@ -28,8 +28,8 @@ export default function Footer({ onOpenCard }) {
           <div className="lg:col-span-5 flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <img 
-                src="/media/clintportfolio-logo-light.png" 
-                alt="Clint Portfolio" 
+                src={cfg.logoLight || "/media/clintportfolio-logo-light.png"} 
+                alt={cfg.businessName || "Clint Portfolio"} 
                 className="h-10 sm:h-12 w-auto object-contain"
               />
             </div>
@@ -76,52 +76,32 @@ export default function Footer({ onOpenCard }) {
           {/* Quick Navigation (3 cols) */}
           <div className="lg:col-span-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Quick Navigation
+              {footerCfg.quickNavHeading || 'Quick Navigation'}
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-400">
-              <li>
-                <a 
-                  href={isEditMode ? undefined : "#struggles"} 
-                  onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
-                  className="hover:text-white transition-colors"
-                >
-                  Ladies, Do You Identify With These?
-                </a>
-              </li>
-              <li>
-                <a 
-                  href={isEditMode ? undefined : "#testimonials"} 
-                  onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
-                  className="hover:text-white transition-colors"
-                >
-                  Client Testimonials
-                </a>
-              </li>
-              <li>
-                <a 
-                  href={isEditMode ? undefined : "#transformations"} 
-                  onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
-                  className="hover:text-white transition-colors"
-                >
-                  Transformations Slideshow
-                </a>
-              </li>
-              <li>
-                <a 
-                  href={isEditMode ? undefined : "#expectations"} 
-                  onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
-                  className="hover:text-white transition-colors"
-                >
-                  What You Can Expect
-                </a>
-              </li>
+              {(footerCfg.quickLinks || [
+                { name: 'Ladies, Do You Identify With These?', href: '#struggles' },
+                { name: 'Client Testimonials', href: '#testimonials' },
+                { name: 'Transformations Slideshow', href: '#transformations' },
+                { name: 'What You Can Expect', href: '#expectations' },
+              ]).map((link, i) => (
+                <li key={i}>
+                  <a
+                    href={isEditMode ? undefined : link.href}
+                    onClick={(e) => { if (isEditMode) { e.preventDefault(); e.stopPropagation(); } }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Direct Contacts & Location (4 cols) */}
           <div className="lg:col-span-4 space-y-3.5 text-xs">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Direct Inquiries
+              {footerCfg.inquiriesHeading || 'Direct Inquiries'}
             </h4>
 
             <a 
@@ -205,9 +185,9 @@ export default function Footer({ onOpenCard }) {
             />
           </p>
           <div className="flex items-center gap-2">
-            <span>Washington, DC</span>
+            <span>{footerCfg.bottomLocation || 'Washington, DC'}</span>
             <span>•</span>
-            <a href="#testimonials" className="hover:text-stone-300">Client Testimonials</a>
+            <a href="#testimonials" className="hover:text-stone-300">{footerCfg.bottomLinkText || 'Client Testimonials'}</a>
           </div>
         </div>
 

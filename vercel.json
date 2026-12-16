@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "admin-credentials.txt"
+    }
+  },
   "headers": [
     {
       "source": "/media/(.*)",
@@ -16,9 +21,12 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets|media|favicon.svg|icons.svg|.*\\..*).*)",
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/((?!api|assets|media|favicon.svg|icons.svg|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
 }
-

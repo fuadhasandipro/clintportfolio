@@ -1,5 +1,6 @@
 import React from 'react';
 import { Play, Pause, Volume2, RotateCcw } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 
 export default function FloatingAudioButton({
   isPlaying,
@@ -9,6 +10,8 @@ export default function FloatingAudioButton({
   currentTime,
   duration
 }) {
+  const { content } = useContent();
+  const voiceLabel = content?.siteConfig?.voiceoverLabel || "Clint's Voice";
   const isEnded = duration > 0 && currentTime >= duration;
 
   return (
@@ -58,7 +61,7 @@ export default function FloatingAudioButton({
         {/* Text Details */}
         <div className="text-left hidden xs:block sm:block pr-1 select-none">
           <span className="text-[10px] uppercase font-bold tracking-wider text-[#cda24f] block leading-none">
-            Clint's Voice
+            {voiceLabel}
           </span>
           <span className="text-xs font-semibold text-stone-200 leading-tight block mt-0.5">
             {isEnded

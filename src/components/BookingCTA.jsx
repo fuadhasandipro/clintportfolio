@@ -8,11 +8,25 @@ export default function BookingCTA({ onOpenCard }) {
   const cfg = content.siteConfig || {};
   const bookingCfg = content.bookingConfig || {};
 
+  const hairTypeOptions = bookingCfg.hairTypeOptions || [
+    'Natural / Coily (4A-4C)',
+    'Curly / Wavy (3A-3C)',
+    'Two-Textured / Transitioning',
+    'Gray / Coarse Hair',
+    'Child / Teen Hair (10+)',
+  ];
+  const goalOptions = bookingCfg.goalOptions || [
+    'Silk Press & Wash-n-Go Freedom',
+    'Workout / Sweat-Proof Hair',
+    'Eliminate Shrinkage & Heavy Products',
+    'Easier Wash Days & Length Growth',
+  ];
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    hairType: 'Natural / Coily (4A-4C)',
-    goal: 'Silk Press & Wash-n-Go Freedom',
+    hairType: hairTypeOptions[0] || 'Natural / Coily (4A-4C)',
+    goal: goalOptions[0] || 'Silk Press & Wash-n-Go Freedom',
     message: ''
   });
 
@@ -50,7 +64,7 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300">
-            🎉 $50 Discount for First 100 Clients
+            {bookingCfg.promoBadge || '🎉 $50 Discount for First 100 Clients'}
           </span>
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#cda24f]">
             <EditableText
@@ -139,7 +153,7 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
                 className="w-full py-3 px-4 rounded-xl bg-stone-900 hover:bg-black text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <CreditCard className="w-4 h-4 text-[#cda24f]" />
-                <span>Save Digital Business Card</span>
+                <span>{bookingCfg.digitalCardBtn || 'Save Digital Business Card'}</span>
               </button>
             )}
           </div>
@@ -204,11 +218,9 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
                       onChange={(e) => setFormData({ ...formData, hairType: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-[#faf9f6] text-stone-900 text-sm focus:outline-none focus:border-[#cda24f]"
                     >
-                      <option>Natural / Coily (4A-4C)</option>
-                      <option>Curly / Wavy (3A-3C)</option>
-                      <option>Two-Textured / Transitioning</option>
-                      <option>Gray / Coarse Hair</option>
-                      <option>Child / Teen Hair (10+)</option>
+                      {hairTypeOptions.map((opt, idx) => (
+                        <option key={idx} value={opt}>{opt}</option>
+                      ))}
                     </select>
                   </div>
                   <div>
@@ -220,10 +232,9 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
                       onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-[#faf9f6] text-stone-900 text-sm focus:outline-none focus:border-[#cda24f]"
                     >
-                      <option>Silk Press & Wash-n-Go Freedom</option>
-                      <option>Workout / Sweat-Proof Hair</option>
-                      <option>Eliminate Shrinkage & Heavy Products</option>
-                      <option>Easier Wash Days & Length Growth</option>
+                      {goalOptions.map((opt, idx) => (
+                        <option key={idx} value={opt}>{opt}</option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -246,7 +257,7 @@ Notes: ${formData.message || 'Looking forward to speaking with you!'}`;
                   className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  <span>Book via WhatsApp</span>
+                  <span>{bookingCfg.submitBtn || 'Book via WhatsApp'}</span>
                 </button>
               </form>
             )}

@@ -11,6 +11,7 @@ import { EditableText, EditableSection } from './EditableComponents';
 export default function Questionnaire() {
   const { content } = useContent();
   const cfg = content.siteConfig || {};
+  const qCfg = content.questionnaireConfig || {};
 
   const [struggles, setStruggles] = useState([]);
   const [customStruggle, setCustomStruggle] = useState('');
@@ -24,7 +25,7 @@ export default function Questionnaire() {
   const [city, setCity] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const struggleOptions = [
+  const struggleOptions = qCfg.struggleOptions || [
     'Silk press reverts from humidity or summer heat',
     'Not wanting to workout / sweat because of reverting hair',
     'Painful, exhausting wash days & detangling tears (you or kids)',
@@ -34,7 +35,7 @@ export default function Questionnaire() {
     'Menopause hot flashes & heat sensitivity'
   ];
 
-  const serviceOptions = [
+  const serviceOptions = qCfg.serviceOptions || [
     'Silk Press / Thermal Flat Ironing',
     'Wash-n-Go with heavy creams & gels',
     'Box Braids / Knotless / Protective Styles',
@@ -101,29 +102,29 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cda24f]/15 text-stone-900 text-xs font-bold uppercase tracking-wider border border-[#cda24f]/30">
               <ClipboardList className="w-3.5 h-3.5 text-[#cda24f]" />
               <EditableText
-                path="siteConfig.questionnaireKicker"
-                defaultValue="Quick Consultation Questionnaire"
+                path="questionnaireConfig.kicker"
+                defaultValue={qCfg.kicker || "Quick Consultation Questionnaire"}
               />
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300">
               <EditableText
-                path="siteConfig.questionnairePromo"
-                defaultValue="🎉 $50 OFF First 100 Customers Special"
+                path="questionnaireConfig.promoBadge"
+                defaultValue={qCfg.promoBadge || "🎉 $50 OFF First 100 Customers Special"}
               />
             </div>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1c1917]">
             <EditableText
-              path="siteConfig.questionnaireTitle"
-              defaultValue="Tell Clint About Your Hair"
+              path="questionnaireConfig.title"
+              defaultValue={qCfg.title || "Tell Clint About Your Hair"}
             />
           </h2>
 
           <p className="text-stone-600 text-base max-w-2xl mx-auto">
             <EditableText
-              path="siteConfig.questionnaireSubtitle"
-              defaultValue="Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals — and claim your $50 OFF discount."
+              path="questionnaireConfig.subtitle"
+              defaultValue={qCfg.subtitle || "Answer these 3 quick questions so Master Specialist Clint McPherson can understand your struggles, current routine, and hair lifestyle goals — and claim your $50 OFF discount."}
               multiline={true}
             />
           </p>
@@ -136,11 +137,11 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
             </div>
 
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
-              Thank You! Your Answers Are Ready
+              {qCfg.thankYouTitle || 'Thank You! Your Answers Are Ready'}
             </h3>
 
             <p className="text-stone-600 max-w-lg mx-auto text-sm sm:text-base">
-              Clint looks forward to connecting with you. If your WhatsApp did not open automatically, click the button below to send your responses directly.
+              {qCfg.thankYouSubtitle || 'Clint looks forward to connecting with you. If your WhatsApp did not open automatically, click the button below to send your responses directly.'}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
@@ -181,15 +182,15 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
                   <EditableText
-                    path="siteConfig.q1Title"
-                    defaultValue="What are your Hair struggles?"
+                    path="questionnaireConfig.q1Title"
+                    defaultValue={qCfg.q1Title || "What are your Hair struggles?"}
                   />
                 </h3>
               </div>
               <p className="text-xs text-stone-500 ml-10">
                 <EditableText
-                  path="siteConfig.q1Subtitle"
-                  defaultValue="Select all that apply to you:"
+                  path="questionnaireConfig.q1Subtitle"
+                  defaultValue={qCfg.q1Subtitle || "Select all that apply to you:"}
                 />
               </p>
 
@@ -220,7 +221,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
               <div className="ml-0 sm:ml-10">
                 <input
                   type="text"
-                  placeholder="Other struggles (optional)..."
+                  placeholder={qCfg.q1OtherPlaceholder || "Other struggles (optional)..."}
                   value={customStruggle}
                   onChange={(e) => setCustomStruggle(e.target.value)}
                   className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#cda24f]"
@@ -236,15 +237,15 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
                   <EditableText
-                    path="siteConfig.q2Title"
-                    defaultValue="What services do you currently and consistently do to your Hair?"
+                    path="questionnaireConfig.q2Title"
+                    defaultValue={qCfg.q2Title || "What services do you currently and consistently do to your Hair?"}
                   />
                 </h3>
               </div>
               <p className="text-xs text-stone-500 ml-10">
                 <EditableText
-                  path="siteConfig.q2Subtitle"
-                  defaultValue="Select your regular maintenance styles:"
+                  path="questionnaireConfig.q2Subtitle"
+                  defaultValue={qCfg.q2Subtitle || "Select your regular maintenance styles:"}
                 />
               </p>
 
@@ -275,7 +276,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
               <div className="ml-0 sm:ml-10">
                 <input
                   type="text"
-                  placeholder="Other services you currently do..."
+                  placeholder={qCfg.q2OtherPlaceholder || "Other services you currently do..."}
                   value={customService}
                   onChange={(e) => setCustomService(e.target.value)}
                   className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#cda24f]"
@@ -291,22 +292,22 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
                   <EditableText
-                    path="siteConfig.q3Title"
-                    defaultValue="If you had to fit your Perfect Hair into your lifestyle, what would that be and look like?"
+                    path="questionnaireConfig.q3Title"
+                    defaultValue={qCfg.q3Title || "If you had to fit your Perfect Hair into your lifestyle, what would that be and look like?"}
                   />
                 </h3>
               </div>
               <p className="text-xs text-stone-500 ml-10">
                 <EditableText
-                  path="siteConfig.q3Subtitle"
-                  defaultValue="PS: You can describe your dream everyday styling freedom, gym workouts, or hair goals:"
+                  path="questionnaireConfig.q3Subtitle"
+                  defaultValue={qCfg.q3Subtitle || "PS: You can describe your dream everyday styling freedom, gym workouts, or hair goals:"}
                 />
               </p>
 
               <div className="ml-0 sm:ml-10">
                 <textarea
                   rows="3"
-                  placeholder="e.g., I want to exercise 4 days a week, wash my hair in 30 minutes without crying or heavy creams, and rock defined curls or silky straight styles without summer frizz..."
+                  placeholder={qCfg.q3Placeholder || "e.g., I want to exercise 4 days a week, wash my hair in 30 minutes without crying or heavy creams, and rock defined curls or silky straight styles without summer frizz..."}
                   value={lifestyleVision}
                   onChange={(e) => setLifestyleVision(e.target.value)}
                   className="w-full text-xs sm:text-sm bg-white border border-stone-200 rounded-xl p-4 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#cda24f] leading-relaxed"
@@ -317,7 +318,7 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
             {/* Contact Details Capture */}
             <div className="space-y-4 pt-6 border-t border-stone-200/80">
               <h4 className="font-serif text-lg font-bold text-stone-900">
-                Where should Clint reply to you?
+                {qCfg.contactHeading || 'Where should Clint reply to you?'}
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -377,8 +378,8 @@ ${lifestyleVision || 'I would like to know if Clint\'s treatment can help me.'}`
               >
                 <MessageCircle className="w-4 h-4" />
                 <EditableText
-                  path="siteConfig.questionnaireSubmitBtn"
-                  defaultValue="Submit Questionnaire via WhatsApp"
+                  path="questionnaireConfig.submitBtn"
+                  defaultValue={qCfg.submitBtn || "Submit Questionnaire via WhatsApp"}
                 />
               </button>
             </div>

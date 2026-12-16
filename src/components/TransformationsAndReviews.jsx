@@ -6,6 +6,7 @@ import { EditableText, EditableSection } from './EditableComponents';
 export default function TransformationsAndReviews() {
   const { content } = useContent();
 
+  const cfg = content.siteConfig || {};
   const testiList = content.testimonials || [];
   const slides = content.transformationSlides || [];
 
@@ -71,7 +72,7 @@ export default function TransformationsAndReviews() {
         <div id="testimonials" className="space-y-8 scroll-mt-28">
           <div className="text-center">
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1c1917]">
-              Testimonial
+              {cfg.testimonialsHeading || 'Testimonial'}
             </h2>
           </div>
 
@@ -195,7 +196,7 @@ export default function TransformationsAndReviews() {
 
           {/* Bottom Line */}
           <p className="text-center font-serif italic text-xl sm:text-2xl font-bold text-[#cda24f]">
-            &ldquo;All these beautiful Black women can&apos;t be wrong&rdquo;
+            &ldquo;{cfg.testimonialsClosingQuote || "All these beautiful Black women can't be wrong"}&rdquo;
           </p>
         </div>
 

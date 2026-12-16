@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { siteConfig } from '../data/content';
+import { useContent } from '../context/ContentContext';
 import { generateVCard, shareDigitalCard } from '../utils/vcard';
 import { 
   X, Phone, MessageCircle, Mail, MapPin, Download, Share2, 
@@ -8,12 +8,15 @@ import {
 import { InstagramIcon, TikTokIcon } from './Icons';
 
 export default function DigitalBusinessCardModal({ isOpen, onClose }) {
+  const { content } = useContent();
+  const siteConfig = content.siteConfig || {};
+  const cardCfg = content.digitalCardConfig || {};
   const [copied, setCopied] = useState(false);
   const [showQR, setShowQR] = useState(false);
 
   if (!isOpen) return null;
 
-  const homepageUrl = typeof window !== 'undefined' ? (window.location.origin || window.location.href.split('#')[0].split('?')[0]) : 'https://ctosy.com';
+  const homepageUrl = typeof window !== 'undefined' ? (window.location.origin || window.location.href.split('#')[0].split('?')[0]) : (cardCfg.websiteUrl || 'https://ctosy.com');
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(homepageUrl);
@@ -34,7 +37,7 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
         <div className="h-28 bg-gradient-to-r from-[#20151c] via-[#2f1b27] to-[#1c1218] p-4 flex items-start justify-between relative border-b border-[#e5c07b]/20">
           <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#e5c07b] uppercase tracking-wider bg-black/40 px-2.5 py-1 rounded-full border border-[#e5c07b]/30">
             <Sparkles className="w-3 h-3 text-[#f26895]" />
-            <span>Digital Business Card</span>
+            <span>{cardCfg.badge || 'Digital Business Card'}</span>
           </div>
 
           <button
@@ -50,8 +53,8 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
         <div className="px-6 -mt-8 relative z-10 flex items-end justify-between">
           <div className="px-3 py-2 rounded-2xl bg-[#0e0c0d] border border-[#d4af37]/40 shadow-xl flex items-center justify-center">
             <img 
-              src="/media/clintportfolio-logo-light.png" 
-              alt="Clint Portfolio" 
+              src={siteConfig.logoLight || "/media/clintportfolio-logo-light.png"} 
+              alt={siteConfig.businessName || "Clint Portfolio"} 
               className="h-10 w-auto object-contain"
             />
           </div>
@@ -95,17 +98,17 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
                 </p>
                 <p className="text-xs text-[#a89b93] mt-1 flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-[#e5c07b]" />
-                  {siteConfig.location} (Serving DC & Nationwide)
+                  {siteConfig.location} {cardCfg.locationSuffix || '(Serving DC & Nationwide)'}
                 </p>
               </div>
 
               {/* Tagline */}
               <div className="p-3 rounded-xl bg-[#181116] border border-white/5 mb-5 text-center">
                 <p className="font-script text-base text-[#f26895]">
-                  "One Treatment + Black Women's Hair Will Never Be The Same Again"
+                  {cardCfg.tagline || "\"One Treatment + Black Women's Hair Will Never Be The Same Again\""}
                 </p>
                 <p className="text-[11px] text-[#d6c8be] mt-0.5">
-                  Formaldehyde-Free Glyoxylic Keratin & Abaco Neem Oil
+                  {cardCfg.subTagline || 'Formaldehyde-Free Glyoxylic Keratin & Abaco Neem Oil'}
                 </p>
               </div>
 
@@ -156,7 +159,7 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
 
           {/* Big "Save Contact to Phone" Download Button */}
           <button
-            onClick={generateVCard}
+            onClick={() => generateVCard(siteConfig, cardCfg)}
             className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#e5c07b] via-[#f3d08a] to-[#d4af37] text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl hover:shadow-[#e5c07b]/30 hover:scale-[1.02] active:scale-[0.98] transition-all mb-3"
           >
             <Download className="w-4 h-4" />
@@ -166,7 +169,7 @@ export default function DigitalBusinessCardModal({ isOpen, onClose }) {
           {/* Secondary Actions: Share Card & Copy Link */}
           <div className="flex items-center gap-2">
             <button
-              onClick={shareDigitalCard}
+              onClick={() => shareDigitalCard(siteConfig, cardCfg)}
               className="flex-1 py-2 px-3 rounded-xl bg-[#1d161c] hover:bg-[#261d25] border border-white/10 text-xs font-semibold text-[#f5efe6] flex items-center justify-center gap-1.5 transition-colors"
             >
               <Share2 className="w-3.5 h-3.5 text-[#f26895]" />
